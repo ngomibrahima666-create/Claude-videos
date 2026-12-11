@@ -2,3 +2,4 @@ renders/
 snaps/
 preview/snap/
 node_modules/
+.hyperframes/
