@@ -189,7 +189,7 @@ S(c("mom's") - 0.06, "yard", "rain", 44, Cm("yard", [-1, 5.6, 9], [-8, 4.0, -4.5
   return [{ who: mom, text: "STILL WET?!", at: 0.3 }];
 });
 // 15 — "The mailman delivers by boat now": flooded street, mailman rowing, letter to a mailbox
-S(c("the", 2) - 0.06, "town", "rain", 46, Cm("town", [-8.6, 6.4, 12.8], [-7, 2.0, 0.5], [-7, 6.2, 12.5], [-5, 2.0, 0.5]), (lt) => {
+S(c("the", 2) - 0.06, "town", "rain", 52, Cm("town", [-10.5, 11, 7.4], [-10.8, 2.4, 0.4], [-8.3, 10.8, 7.4], [-8.6, 2.4, 0.4]), (lt) => {
   const wy = 1.4; flood("town", wy); rainBox(X.town - 6, 2, wy, lt, 1, 40, 30, 24);
   rowBoat("town", -10 + lt * 1.6, wy, 0.5, 0, mailman, lt); mailman.face({ eyes: "happy", mouth: "smile" });
   mailman.arms[1].rotation.set(-1.6, 0, 0.2); mailman.root.updateMatrixWorld(true); const h = handOf(mailman); LETTER.visible = true; LETTER.position.set(h.x, h.y + 0.1, h.z); LETTER.rotation.set(0, 0, 0);
