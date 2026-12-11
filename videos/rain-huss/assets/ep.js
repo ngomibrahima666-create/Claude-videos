@@ -128,7 +128,7 @@ const crowdTown = (lt, fn) => { const spots = [[-6, 2.6], [-3, 3.6], [0, 2.4], [
 
 // ===================== P1 =====================
 // 1 — "In this town": aerial town, a dark cloud follows HUSS down the street, rain under it
-S(0, "town", "day", 48, Cm("town", [-10, 11, 13], [-18, 2.5, 0], [-11, 10, 12], [-16, 2.5, 0]), (lt) => {
+S(0, "town", "day", 48, Cm("town", [-7, 8, 3.5], [-19, 2.5, 0], [-8, 7.5, 3.0], [-17, 2.5, 0]), (lt) => {
   put(hero, "town", -22 + lt * 2.6, 0.03, 0.8, Math.PI / 2, 0.8); walk(hero, lt, 0.8); dribble(hero, ball(), lt, 2.6); hero.face({ eyes: "happy", mouth: "grin" });
   popCloud(hero, 1, 0, 0.8, 3.6);
   [[-30, -2.6, 0], [-12, -2.8, 1], [-6, 2.6, 2], [-26, 3.0, 3]].forEach(([x, z, i]) => { const p = townies[i]; put(p, "town", x - lt * 1.5, 0.03, z, -Math.PI / 2); walk(p, lt + i, 0.7); holdUmb(p, umb()); });
