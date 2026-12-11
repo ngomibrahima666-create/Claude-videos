@@ -286,12 +286,12 @@ S(c("huss", 8) - 0.06, "gym", "night", 36, (u) => { const k = REF.gymClock.getWo
   const m = Math.min(60, 58 + lt * 4); REF.gymClock.userData.set(7, m);
 });
 // 37 — "grandma fell asleep in her chair": rocking chair, Zzz
-S(c("grandma", 5) - 0.06, "gym", "night", 42, (u) => { const p = REF.rocker.getWorldPosition(new THREE.Vector3()); return { pos: p.clone().add(V(7.5 - u * 0.6, 4.6, 2.8)), look: p.clone().add(V(0, 3.0, 0)) }; }, (lt) => {
+S(c("grandma", 5) - 0.06, "gym", "night", 42, (u) => { const p = REF.rocker.getWorldPosition(new THREE.Vector3()); return { pos: p.clone().add(V(11.5 - u * 0.8, 6.2, 4.2)), look: p.clone().add(V(0, 3.4, 0)) }; }, (lt) => {
   crowd(lt, 0.2); sitIn(gpro, REF.rocker, Math.sin(lt * 2.2) * 0.08); gpro.face({ eyes: "closed", mouth: "o" }); gpro.neck.rotation.x = 0.35;
   return [{ who: gpro, text: "Zzz...", at: 0.35, size: 46 }];
 });
 // 38 — "I took one shot": HUSS shoots, swish
-S(c("i", 5) - 0.06, "gym", "night", 46, Cm("gym", [3, 5, -3], [0, 7, -20], [2.8, 5.4, -4], [0, 7.6, -21]), (lt) => {
+S(c("i", 5) - 0.06, "gym", "night", 52, Cm("gym", [3.5, 5.5, 1], [0, 5.5, -18], [3.2, 6, 0], [0, 6.5, -19]), (lt) => {
   crowd(lt, 0.4); put(hero, "gym", 0, lerp(0, 1.0, Math.sin(Math.PI * seg(lt, 0, 0.45))), -12, Math.PI, 0.8); hero.arms[0].rotation.set(-2.9, 0, -0.1); hero.arms[1].rotation.set(-2.9, 0, 0.1); hero.face({ eyes: "squint", mouth: "smirk" });
   const r = REF.gymRim, b = ball(), u = seg(lt, 0.12, 0.5);
   if (u <= 0) { const h = handOf(hero); b.position.set(h.x, h.y, h.z); } else if (u < 1) shootArc(b, handOf(hero), V(X.gym + r.x, r.y + 0.2, r.z), u, 3.5); else b.position.set(X.gym + r.x, Math.max(0, r.y - (lt - 0.62) * 9), r.z);
