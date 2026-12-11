@@ -8,7 +8,8 @@ export const lerp = (a, b, u) => a + (b - a) * u;
 export const seg = (t, a, d) => clamp((t - a) / d, 0, 1);
 export const eio = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 export const eout = (u) => 1 - Math.pow(1 - u, 3);
-export function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }// ---------------- materials / textures ----------------
+export function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+// ---------------- materials / textures ----------------
 const matCache = new Map();
 export function std(c, o = {}) {
   const k = c + JSON.stringify(o);
@@ -54,13 +55,13 @@ function drawFace(g, W, H, e) {
   for (const s of [-1, 1]) {
     const x = cx + s * dx;
     const kind = e.eyes || "open";
-    if (kind === "happy") { g.beginPath(); g.arc(x, ey + 22, 40, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); continue; }
+    if (kind === "happy") { g.beginPath(); g.arc(x, ey + 22, 40, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); continue;
+}
     if (kind === "closed") { g.beginPath(); g.arc(x, ey - 10, 40, Math.PI * 0.15, Math.PI * 0.85); g.stroke(); continue; }
     const rx = kind === "wide" ? 54 : 44, ry = kind === "wide" ? 64 : kind === "squint" ? 22 : 54;
     g.fillStyle = "#fff"; g.beginPath(); g.ellipse(x, ey, rx, ry, 0, 0, Math.PI * 2); g.fill(); g.stroke();
     const pr = kind === "wide" ? 18 : kind === "squint" ? 20 : 30;
-    const px = x + look[0] * 16 + s * (kind === "wide" ? 0 : 4), py = ey + look[1] * 14 + (kind === "squint" ? 0 :
-6);
+    const px = x + look[0] * 16 + s * (kind === "wide" ? 0 : 4), py = ey + look[1] * 14 + (kind === "squint" ? 0 : 6);
     g.fillStyle = "#111"; g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.fill();
     if (kind === "sparkle") { g.fillStyle = "#fff"; g.beginPath(); g.arc(px - 10, py - 10, 12, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(px + 12, py + 10, 6, 0, Math.PI * 2); g.fill(); }
     else { g.fillStyle = "#fff"; g.beginPath(); g.arc(px - 9, py - 10, 8, 0, Math.PI * 2); g.fill(); }
@@ -152,8 +153,7 @@ export function makeChar(o) {
   const hm = new THREE.Mesh(new THREE.LatheGeometry(prof, 40), skin); hm.castShadow = true; hm.receiveShadow = true; head.add(hm);
   // face decal: front half cylinder (straight part)
   const faceMat = new THREE.MeshStandardMaterial({ map: faceTex({}), emissive: "#ffffff", emissiveMap: faceTex({}), emissiveIntensity: 0.32, transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 });
-  const fg = new THREE.CylinderGeometry(R + 0.004, R + 0.004, HH - 2 * rr + 0.06, 40, 1, true, -Math.PI / 2, Math.P
-I);
+  const fg = new THREE.CylinderGeometry(R + 0.004, R + 0.004, HH - 2 * rr + 0.06, 40, 1, true, -Math.PI / 2, Math.PI);
   const fm = new THREE.Mesh(fg, faceMat); fm.position.y = HH / 2; head.add(fm);
   // hair
   const hairM = std(o.hairColor || "#3b2414", { roughness: 0.55, noCache: true });
@@ -227,8 +227,7 @@ export function woodTex(c1 = "#a8743f", c2 = "#8d5f31") {
     const r = rng(3); g.fillStyle = c1; g.fillRect(0, 0, w, h);
     for (let y = 0; y < 8; y++) { const off = (y % 2) * 150; for (let x = -1; x < 4; x++) {
       g.fillStyle = r() > 0.5 ? c1 : c2; g.fillRect(x * 180 + off, y * 64, 178, 62);
-      g.strokeStyle = "rgba(0,0,0,0.15)"; g.lineWidth = 1; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(x * 180 + off, y * 64 + 10 + k * 13 + r() * 4); g.lineTo(x * 180 + off + 178, y * 64 + 10 + k * 13 + r() * 4); g.stroke
-(); }
+      g.strokeStyle = "rgba(0,0,0,0.15)"; g.lineWidth = 1; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(x * 180 + off, y * 64 + 10 + k * 13 + r() * 4); g.lineTo(x * 180 + off + 178, y * 64 + 10 + k * 13 + r() * 4); g.stroke(); }
     } }
   }, { repeat: [1, 1] });
 }
@@ -239,8 +238,7 @@ export function stripeTex(c1, c2, n = 16) {
   return ctex(256, 256, (g, w, h) => { const s = w / n; for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? c1 : c2; g.fillRect(i * s, 0, s, h); } });
 }
 export function floorPlane(w, d, tex, rep = [4, 4], y = 0) {
-  const t = tex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep
-[1]);
+  const t = tex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]);
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: t, roughness: 0.6
 }));
   m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; return m;

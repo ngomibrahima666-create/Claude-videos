@@ -4,7 +4,8 @@ import { RoundedBoxGeometry } from "three/addons/RoundedBoxGeometry.js";
 import { faceTex, clamp, rng, lerp } from "./sb.js";
 const plastic = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.42, metalness: 0, envMapIntensity: 0.6, ...o });
 function rb(w, h, d, m, r = 0.12) { const x = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, r), m); x.castShadow = x.receiveShadow = true; return x; }
-function cv(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+function cv(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+return t; }
 function shade(hex, k) { const c = new THREE.Color(hex); c.offsetHSL(0, 0, k); return "#" + c.getHexString(); }
 // tapered tube along a curve (hair strands)
 export function strand(pts, r0, r1, mat, segs = 18, radial = 10) {
@@ -118,8 +119,10 @@ export function makeChar(o) {
   const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   // style: L(a) = length below the crown ring at azimuth a (0 = front), flare(a), bumps
   const S = {
-    long:     { L: (a) => { const f = Math.abs(a); return lerp(0.1 + 0.05 * Math.sin(a * 9) + (a > 0 ? 0.06 : 0), 1.25, ss(0.75, 1.25, f)) + 0.55 * ss(1.6, 2.8, f); }, flare: (a) => 0.16 * ss(1.0, 2.4, Math.abs(a)), grooves: 0.014 },    pigtails: { L: (a) => { const f = Math.abs(a); return lerp(0.12 + 0.05 * Math.sin(a * 10) + (a < 0 ? 0.05 : 0), 0.5, ss(0.75, 1.3, f)); }, flare: () => 0, grooves: 0.012 },
-    short:    { L: (a) => { const f = Math.abs(a); return lerp(0.1 + 0.04 * Math.sin(a * 11), 0.55, ss(0.8, 1.4, f)); }, flare: () => 0.02, grooves: 0.014 },
+    long:     { L: (a) => { const f = Math.abs(a); return lerp(0.1 + 0.05 * Math.sin(a * 9) + (a > 0 ? 0.06 : 0), 1.25, ss(0.75, 1.25, f)) + 0.55 * ss(1.6, 2.8, f); }, flare: (a) => 0.16 * ss(1.0, 2.4, Math.abs(a)), grooves: 0.014 },
+    pigtails: { L: (a) => { const f = Math.abs(a); return lerp(0.12 + 0.05 * Math.sin(a * 10) + (a < 0 ? 0.05 : 0), 0.5, ss(0.75, 1.3, f)); }, flare: () => 0, grooves: 0.012 },
+    short:    { L: (a) => { const f = Math.abs(a); return lerp(0.1 + 0.04 * Math.sin(a * 11), 0.55, ss(0.8, 1.4, f));
+}, flare: () => 0.02, grooves: 0.014 },
     spiky:    { L: (a) => { const f = Math.abs(a); return lerp(0.12 + 0.06 * Math.abs(Math.sin(a * 8)), 0.5, ss(0.8, 1.4, f)); }, flare: () => 0.02, grooves: 0.018 },
     curly:    { L: (a) => { const f = Math.abs(a); return lerp(0.12, 0.6, ss(0.8, 1.4, f)); }, flare: () => 0.06, grooves: 0, bumps: 0.07 },
     bun:      { L: (a) => { const f = Math.abs(a); return lerp(-0.06, 0.55, ss(0.7, 1.4, f)); }, flare: () => 0, grooves: 0.01 },
@@ -154,7 +157,8 @@ export function makeChar(o) {
       for (let i = 0; i < pp.count; i++) { q.fromBufferAttribute(pp, i); const k = (q.y + 0.3) / 0.6; pp.setXYZ(i, q.x * (0.75 + 0.35 * Math.sin(k * Math.PI)), q.y * 1.9, q.z * (0.75 + 0.35 * Math.sin(k * Math.PI))); }
       tail.geometry.computeVertexNormals(); tail.position.set(s * 0.98, 0.72, -0.12); tail.rotation.z = s * 0.35; tail.castShadow = true; hair.add(tail);
       const tie = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.06, 10, 20), bm); tie.position.set(s * 0.8, 1.12, -0.12); tie.rotation.set(0, Math.PI / 2, s * 0.35); hair.add(tie);
-      for (const t of [-1, 1]) { const cn = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), bm); cn.scale.set(1.5, 1, 0.6); cn.position.set(s * 0.8, 1.22 + t * 0.0, -0.12 + t * 0.2); cn.rotation.y = Math.PI / 2; hair.add(cn); }
+      for (const t of [-1, 1]) { const cn = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), bm); cn.scale.set(1.5, 1, 0.6); cn.position.set(s * 0.8, 1.22 + t * 0.0, -0.12 + t * 0.2); cn.rotation.y = Math.PI / 2; hair.add(cn);
+}
     }
   } else if (H === "spiky") {
     for (let i = 0; i < 7; i++) {

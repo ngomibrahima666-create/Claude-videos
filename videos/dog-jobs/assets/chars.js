@@ -5,7 +5,8 @@ import { makeChar } from "./char.js";
 const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, ...o });
 const rb = (w, h, d, m, r = 0.06) => { const x = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001)), m); x.castShadow = x.receiveShadow = true; return x; };
 const cyl = (rt, rbm, h, m, s = 24) => { const x = new THREE.Mesh(new THREE.CylinderGeometry(rt, rbm, h, s), m); x.castShadow = true; return x; };
-function ctex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+function ctex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
 const hairOf = (ch) => ch.head.children[2];
 const HH = 1.22; // head height (char.js)
 // gold letters with dark outline + small stars
@@ -17,14 +18,12 @@ function beanie(ch, col, letterCol = "#f5c542") {
   hairOf(ch).visible = false;
   const g = new THREE.Group(); ch.head.add(g);
   const knit = ctex(256, 128, (c, w, h) => { c.fillStyle = col; c.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 8) { c.fillStyle = "rgba(0,0,0,0.10)"; c.fillRect(x, 0, 3, h); } });
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.76, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), M("#fff", { map: knit, roughness: 0.85 })); dome.scale.set(1, 0.82, 1); dome.position.y = 0.98; dome.castShadow = true; g.add(dom
-e);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.76, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), M("#fff", { map: knit, roughness: 0.85 })); dome.scale.set(1, 0.82, 1); dome.position.y = 0.98; dome.castShadow = true; g.add(dome);
   const cuffT = ctex(256, 64, (c, w, h) => { c.fillStyle = col; c.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 10) { c.fillStyle = "rgba(0,0,0,0.16)"; c.fillRect(x, 0, 4, h); } });
   cuffT.wrapS = THREE.RepeatWrapping; cuffT.repeat.set(4, 1);
   const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.79, 0.79, 0.36, 40, 1, true), M("#fff", { map: cuffT, roughness: 0.85, side: THREE.DoubleSide })); cuff.position.y = 1.08; cuff.castShadow = true; g.add(cuff);
   const rimTop = new THREE.Mesh(new THREE.TorusGeometry(0.79, 0.05, 8, 40), M(col, { roughness: 0.85 })); rimTop.rotation.x = Math.PI / 2; rimTop.position.y = 1.26; g.add(rimTop);
-  const H = ctex(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.font = "900 200px Georgia, serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 14; c.strokeStyle = "#6b4a12"; c.strokeText("H", w / 2, h / 2 +
-8); c.fillStyle = letterCol; c.fillText("H", w / 2, h / 2 + 8); });
+  const H = ctex(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.font = "900 200px Georgia, serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 14; c.strokeStyle = "#6b4a12"; c.strokeText("H", w / 2, h / 2 + 8); c.fillStyle = letterCol; c.fillText("H", w / 2, h / 2 + 8); });
   const dec = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.42, 32, 1, true, -0.42, 0.84), new THREE.MeshStandardMaterial({ map: H, transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 }));
   dec.position.y = 1.08; g.add(dec);
   return g;
@@ -38,8 +37,7 @@ function hoodieExtras(ch, col, pocket = false, strings = true) {
 }
 function whistle(ch) {
   const lan = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.03, 6, 30, Math.PI), M("#d62d20")); lan.rotation.set(0, 0, Math.PI); lan.position.set(0, 1.98, 0.5); ch.hips.add(lan);
-  const w = rb(0.3, 0.18, 0.22, M("#c9ced6", { metalness: 0.9, roughness: 0.2 }), 0.06); w.position.set(0, 1.42, 0.
-6); ch.hips.add(w);
+  const w = rb(0.3, 0.18, 0.22, M("#c9ced6", { metalness: 0.9, roughness: 0.2 }), 0.06); w.position.set(0, 1.42, 0.6); ch.hips.add(w);
 }
 function cap(ch, col) {
   hairOf(ch).visible = false;
@@ -69,10 +67,8 @@ export function friend() {
   hoodieExtras(ch, "#2fae6a", true, false); ch.name = "friend"; return ch;
 }
 export function coach() {
-  const ch = makeChar({ skin: "#d9a57c", hair: "short", hairColor: "#3a2a1a", shirtColor: "#c62828", sleeves: "shor
-t", pants: "#3c3f46", shoes: "#222", seed: 9,
-    shirt: (g, w, h) => { g.fillStyle = "#ffffff"; g.beginPath(); g.moveTo(w / 2 - 40, 0); g.lineTo(w / 2, 50); g.lineTo(w / 2 + 40, 0); g.fill(); g.font = "900 44px sans-serif"; g.textAlign = "center"; g.fillText("COACH", w / 2, 15
-0); } });
+  const ch = makeChar({ skin: "#d9a57c", hair: "short", hairColor: "#3a2a1a", shirtColor: "#c62828", sleeves: "short", pants: "#3c3f46", shoes: "#222", seed: 9,
+    shirt: (g, w, h) => { g.fillStyle = "#ffffff"; g.beginPath(); g.moveTo(w / 2 - 40, 0); g.lineTo(w / 2, 50); g.lineTo(w / 2 + 40, 0); g.fill(); g.font = "900 44px sans-serif"; g.textAlign = "center"; g.fillText("COACH", w / 2, 150); } });
   cap(ch, "#c62828"); whistle(ch); ch.name = "coach"; return ch;
 }
 export function mom() {
@@ -91,8 +87,7 @@ export function referee() {
   whistle(ch); ch.name = "ref"; return ch;
 }
 export function mayor() {
-  const ch = makeChar({ skin: "#efc39b", hair: "slick", hairColor: "#b9b9c0", shirtColor: "#1e2433", pants: "#1e243
-3", shoes: "#111", seed: 19,
+  const ch = makeChar({ skin: "#efc39b", hair: "slick", hairColor: "#b9b9c0", shirtColor: "#1e2433", pants: "#1e2433", shoes: "#111", seed: 19,
     shirt: (g, w, h) => { g.fillStyle = "#fff"; g.beginPath(); g.moveTo(w / 2 - 44, 0); g.lineTo(w / 2, 110); g.lineTo(w / 2 + 44, 0); g.fill(); g.fillStyle = "#c62828"; g.beginPath(); g.moveTo(w / 2 - 12, 16); g.lineTo(w / 2 + 12, 16); g.lineTo(w / 2 + 16, 140); g.lineTo(w / 2, 160); g.lineTo(w / 2 - 16, 140); g.fill(); } });
   topHat(ch); sash(ch); ch.name = "mayor"; return ch;
 }

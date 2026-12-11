@@ -12,7 +12,8 @@
       @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
-      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif;
+}
       .clip { position: absolute; inset: 0; overflow: hidden; }
       #gl { display: block; width: 1080px; height: 1920px; }
       /* @synelite1 caption: ONE word at a time, bold white, soft shadow, a bit below centre */

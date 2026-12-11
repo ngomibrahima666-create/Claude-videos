@@ -24,7 +24,8 @@ def clap():
     e = env(n, 0.001, 0.07); e[: int(0.012 * SR)] *= 1 + 0.6 * np.sin(np.linspace(0, 12, int(0.012 * SR)))
     return x * e * 0.35
 def hat(open_=False):
-    n = int((0.18 if open_ else 0.05) * SR); x = rng.normal(0, 1, n); x = x - np.convolve(x, np.ones(3) / 3, "same")    return x * env(n, 0.0005, 0.06 if open_ else 0.015) * 0.16
+    n = int((0.18 if open_ else 0.05) * SR); x = rng.normal(0, 1, n); x = x - np.convolve(x, np.ones(3) / 3, "same")
+    return x * env(n, 0.0005, 0.06 if open_ else 0.015) * 0.16
 def bass(f, dur):
     n = int(dur * SR); t = np.arange(n) / SR
     return (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)) * env(n, 0.005, dur * 0.6) * 0.35
@@ -65,8 +66,7 @@ while t < DUR + 0.5:
 fade = int(1.2 * SR); music[-fade:] *= np.linspace(1, 0, fade)
 # ---------- voice + sidechain-style duck ----------
 vo = read_wav("vo/vo.wav"); voice = np.zeros(N); i0 = int(OFF * SR); voice[i0:i0 + len(vo)] = vo[: N - i0]
-envv = np.convolve(np.abs(voice), np.ones(2205) / 2205, "same"); duck = 1 - 0.55 * np.clip(envv / (envv.max() * 0.2
-5), 0, 1)
+envv = np.convolve(np.abs(voice), np.ones(2205) / 2205, "same"); duck = 1 - 0.55 * np.clip(envv / (envv.max() * 0.25), 0, 1)
 mix = voice * 1.0 + music * 0.2 * duck
 # ---------- SFX: a bounce on every "Huss" word + swish on the winning basket ----------
 W = json.load(open("vo/vo.words.json", encoding="utf8")); B = bounce()
@@ -77,4 +77,5 @@ SWISH_AT = None  # e.g. 34.8 — copy the start time of the "ball through the ne
 if SWISH_AT: place(mix, swish(), SWISH_AT, 0.35)
 mix = mix / (np.abs(mix).max() + 1e-9) * 0.89
 with wave.open("assets/audio/mix_raw.wav", "wb") as w:
-    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())print("mix_raw.wav", round(len(mix) / SR, 2), "s")
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
+print("mix_raw.wav", round(len(mix) / SR, 2), "s")

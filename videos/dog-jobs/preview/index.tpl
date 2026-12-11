@@ -9,9 +9,11 @@
       { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
     </script>
     <style>
-      * { margin: 0; padding: 0; } html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }      #root { position: relative; width: 1080px; height: 1920px; }
+      * { margin: 0; padding: 0; } html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; }
       .clip { position: absolute; inset: 0; }
-      #lab { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font: 700 54px sans-serif; color: #223; }
+      #lab { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font: 700 54px sans-serif; color:
+#223; }
     </style>
   </head>
   <body>

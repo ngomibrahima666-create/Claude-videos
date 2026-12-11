@@ -24,10 +24,10 @@ export function bleachers(len = 40, rows = 7, seed = 3, density = 0.85) {
   const headI = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.62, 0.62, 1.2, 20), M("#ffffff", { roughness: 0.5 }), N);
   const faceI = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.95, 0.95), new THREE.MeshStandardMaterial({ map: faceT, transparent: true, roughness: 0.6 }), N);
   const hairI = new THREE.InstancedMesh(new THREE.SphereGeometry(0.68, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), M("#ffffff", { roughness: 0.55 }), N);
-  const armI = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 2, 0.9), M("#ffffff", { roughness: 0.6 }), N * 2);  const shirts = ["#e53935", "#1e88e5", "#43a047", "#fdd835", "#8e24aa", "#fb8c00", "#ffffff", "#ec407a", "#00897b"], skins = ["#f2c8a0", "#d9a57c", "#8a5a3c", "#f6d5b5", "#b97a50"], hairs = ["#2b1a10", "#5b3421", "#111111", "#e0b04a", "#9a9aa2", "#8a3a1a"];
+  const armI = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 2, 0.9), M("#ffffff", { roughness: 0.6 }), N * 2);
+  const shirts = ["#e53935", "#1e88e5", "#43a047", "#fdd835", "#8e24aa", "#fb8c00", "#ffffff", "#ec407a", "#00897b"], skins = ["#f2c8a0", "#d9a57c", "#8a5a3c", "#f6d5b5", "#b97a50"], hairs = ["#2b1a10", "#5b3421", "#111111", "#e0b04a", "#9a9aa2", "#8a3a1a"];
   const col = new THREE.Color();
-  people.forEach((p, k) => { const r2 = rnd(((seed * 7919 + k * 104729) ^ 0x5bd1e995) >>> 0); r2(); r2(); r2(); torsoI.setColorAt(k, col.set(shirts[Math.floor(r2() * shirts.length)])); const sk = skins[Math.floor(r2() * skins.lengt
-h)]; headI.setColorAt(k, col.set(sk)); armI.setColorAt(2 * k, col.set(sk)); armI.setColorAt(2 * k + 1, col.set(sk)); hairI.setColorAt(k, col.set(hairs[Math.floor(r2() * hairs.length)])); faceI.setColorAt(k, col.set("#ffffff")); });
+  people.forEach((p, k) => { const r2 = rnd(((seed * 7919 + k * 104729) ^ 0x5bd1e995) >>> 0); r2(); r2(); r2(); torsoI.setColorAt(k, col.set(shirts[Math.floor(r2() * shirts.length)])); const sk = skins[Math.floor(r2() * skins.length)]; headI.setColorAt(k, col.set(sk)); armI.setColorAt(2 * k, col.set(sk)); armI.setColorAt(2 * k + 1, col.set(sk)); hairI.setColorAt(k, col.set(hairs[Math.floor(r2() * hairs.length)])); faceI.setColorAt(k, col.set("#ffffff")); });
   for (const m of [torsoI, headI, hairI, armI]) { m.castShadow = true; m.receiveShadow = true; g.add(m); }
   g.add(faceI);
   const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), S = new THREE.Vector3(), P = new THREE.Vector3();
@@ -51,7 +51,8 @@ h)]; headI.setColorAt(k, col.set(sk)); armI.setColorAt(2 * k, col.set(sk)); armI
 export function scoreboard() {
   const g = new THREE.Group();
   const frame = rb(9, 4.6, 1.2, M("#1a1d24", { roughness: 0.4 }), 0.15); g.add(frame);
-  const cnv = document.createElement("canvas"); cnv.width = 900; cnv.height = 460; const ctx = cnv.getContext("2d");  const t = new THREE.CanvasTexture(cnv); t.colorSpace = THREE.SRGBColorSpace;
+  const cnv = document.createElement("canvas"); cnv.width = 900; cnv.height = 460; const ctx = cnv.getContext("2d");
+  const t = new THREE.CanvasTexture(cnv); t.colorSpace = THREE.SRGBColorSpace;
   const face = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 4.2), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); face.position.z = 0.61; g.add(face);
   const back = face.clone(); back.rotation.y = Math.PI; back.position.z = -0.61; g.add(back);
   for (const x of [-3, 3]) { const cab = cy(0.04, 0.04, 6, M("#444"), 6); at(cab, x, 5, 0); g.add(cab); }
@@ -100,8 +101,7 @@ export function dollhouse() {
     const wf = new THREE.Mesh(new THREE.RingGeometry(0.75, 0.85, 4, 1), trim); at(wf, s * (W / 4), 0.3 + f * FH + FH * 0.6, -D / 2 + 0.19, 0, 0, Math.PI / 4); wf.scale.set(1.05, 0.9, 1); g.add(wf);
     // mini furniture
     const by = 0.3 + f * FH;
-    if (k === 0) { const sofa = rb(2.4, 0.9, 1.0, M("#4f6fae"), 0.2); at(sofa, s * 3.6, by + 0.45, -1.3); g.add(sof
-a); const tv = rb(1.4, 0.9, 0.15, M("#111"), 0.04); at(tv, s * 1.6, by + 1.4, -2.2); g.add(tv); }
+    if (k === 0) { const sofa = rb(2.4, 0.9, 1.0, M("#4f6fae"), 0.2); at(sofa, s * 3.6, by + 0.45, -1.3); g.add(sofa); const tv = rb(1.4, 0.9, 0.15, M("#111"), 0.04); at(tv, s * 1.6, by + 1.4, -2.2); g.add(tv); }
     if (k === 1) { const tbl = cy(0.8, 0.8, 0.12, M("#c08a52"), 20); at(tbl, s * 3, by + 1.0, -0.6); g.add(tbl); const leg = cy(0.08, 0.08, 1.0, M("#8a5a30"), 8); at(leg, s * 3, by + 0.5, -0.6); g.add(leg); }
     if (k === 2 || k === 3) { const bed = rb(2.4, 0.6, 1.3, M(k === 2 ? "#ff8fbf" : "#8fd3ff"), 0.15); at(bed, s * 3.2, by + 0.3, -1.4); g.add(bed); const pil = rb(0.7, 0.25, 1.0, M("#ffffff"), 0.1); at(pil, s * 4.2, by + 0.7, -1.4); g.add(pil); }
     if (k === 4) { const hoopB = rb(1.2, 0.8, 0.08, M("#ffffff"), 0.03); at(hoopB, s * 3, by + 2.6, -2.25); g.add(hoopB); const r = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.04, 6, 20), M("#e8401c")); at(r, s * 3, by + 2.25, -1.95, Math.PI / 2); g.add(r); }

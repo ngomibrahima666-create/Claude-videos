@@ -47,11 +47,13 @@ export function seatOf(chair) {
   pts.sort((a, b) => a[1] - b[1]);
   const med = pts[Math.floor(pts.length / 2)] || [0, H * 0.45, 0];
   const seat = pts.filter((p) => Math.abs(p[1] - med[1]) < 0.25);
-  const cx = seat.reduce((a, p) => a + p[0], 0) / seat.length, cz = seat.reduce((a, p) => a + p[2], 0) / seat.length;  return { y: Math.max(...seat.map((p) => p[1])), x: cx, z: cz };
+  const cx = seat.reduce((a, p) => a + p[0], 0) / seat.length, cz = seat.reduce((a, p) => a + p[2], 0) / seat.length;
+  return { y: Math.max(...seat.map((p) => p[1])), x: cx, z: cz };
 }
 // ---------------- textures ----------------
 export function cvTex(w, h, draw, rep) {
-  const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h);  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
   return t;
 }
@@ -84,8 +86,7 @@ export function outsideTex(mode, kind = "street") {
     else { sky.addColorStop(0, "#5fb2f0"); sky.addColorStop(1, "#c9ecff"); }
     g.fillStyle = sky; g.fillRect(0, 0, w, h);
     if (mode === "night") { g.fillStyle = "#fff"; for (let i = 0; i < 90; i++) { g.globalAlpha = 0.4 + r() * 0.6; g.fillRect(r() * w, r() * h * 0.55, 2, 2); } g.globalAlpha = 1; g.fillStyle = "#fff8d8"; g.beginPath(); g.arc(780, 90, 42, 0, 7); g.fill(); g.fillStyle = "rgba(255,248,216,0.15)"; g.beginPath(); g.arc(780, 90, 80, 0, 7); g.fill(); }
-    else { g.fillStyle = "rgba(255,255,255,0.9)"; for (let i = 0; i < 6; i++) { const x = r() * w, y = 40 + r() * 120; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(x + k * 26, y + Math.sin(k) * 8, 22 + r() * 14, 0, 7); g.fill
-(); } } }
+    else { g.fillStyle = "rgba(255,255,255,0.9)"; for (let i = 0; i < 6; i++) { const x = r() * w, y = 40 + r() * 120; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(x + k * 26, y + Math.sin(k) * 8, 22 + r() * 14, 0, 7); g.fill(); } } }
     // far trees
     const tree = mode === "night" ? "#1b3a2c" : mode === "morning" ? "#5d9a4e" : "#4caf50";
     for (let i = 0; i < 22; i++) { g.fillStyle = tree; g.beginPath(); g.arc(i * 50 + r() * 20, 330 + r() * 20, 40 + r() * 20, 0, 7); g.fill(); }
@@ -94,8 +95,7 @@ export function outsideTex(mode, kind = "street") {
     const dim = mode === "night" ? 0.35 : mode === "morning" ? 0.85 : 1;
     for (let i = 0; i < 6; i++) {
       const x = 20 + i * 175, y = 300, bw = 140, bh = 110;
-      const c = new THREE.Color(hc[i % 5]).multiplyScalar(dim), rcol = new THREE.Color(rc[i % 5]).multiplyScalar(di
-m);
+      const c = new THREE.Color(hc[i % 5]).multiplyScalar(dim), rcol = new THREE.Color(rc[i % 5]).multiplyScalar(dim);
       g.fillStyle = "#" + c.getHexString(); g.fillRect(x, y, bw, bh);
       g.fillStyle = "#" + rcol.getHexString(); g.beginPath(); g.moveTo(x - 12, y); g.lineTo(x + bw / 2, y - 60); g.lineTo(x + bw + 12, y); g.fill();
       for (const [wx, wy] of [[x + 18, y + 25], [x + 88, y + 25]]) { g.fillStyle = mode === "night" ? (r() > 0.35 ? "#ffd77a" : "#223") : "#bfe3ff"; g.fillRect(wx, wy, 34, 30); g.strokeStyle = "#fff"; g.lineWidth = 3; g.strokeRect(wx, wy, 34, 30); }
@@ -119,12 +119,12 @@ function boxM(w, h, d, m, r = 0) {
   const x = new THREE.Mesh(g, m); x.castShadow = false; x.receiveShadow = true; return x;
 }
 function panelDoorTex(c) {
-  return cvTex(256, 512, (g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); g.strokeStyle = "rgba(0,0,0,0.16)"; g.lineWidth = 6; for (const [x, y, ww, hh] of [[30, 30, 196, 190], [30, 260, 196, 220]]) { g.strokeRect(x, y, ww, h
-h); g.strokeStyle = "rgba(255,255,255,0.35)"; g.strokeRect(x + 8, y + 8, ww - 16, hh - 16); g.strokeStyle = "rgba(0,0,0,0.16)"; } });
+  return cvTex(256, 512, (g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); g.strokeStyle = "rgba(0,0,0,0.16)"; g.lineWidth = 6; for (const [x, y, ww, hh] of [[30, 30, 196, 190], [30, 260, 196, 220]]) { g.strokeRect(x, y, ww, hh); g.strokeStyle = "rgba(255,255,255,0.35)"; g.strokeRect(x + 8, y + 8, ww - 16, hh - 16); g.strokeStyle = "rgba(0,0,0,0.16)"; } });
 }
 /**
  * room(parent, o) — fully closed room centred at (o.cx, o.cz).
- * o = { cx, cz, w, d, h, floor, wall, low (wainscot material), lowH, ceil, trim, openings: [{wall:'N'|'S'|'W'|'E', at (world coord along the wall), w, h, y0, kind:'window'|'door'|'gap', open (rad), door colour, curtains, outside}] } */
+ * o = { cx, cz, w, d, h, floor, wall, low (wainscot material), lowH, ceil, trim, openings: [{wall:'N'|'S'|'W'|'E', at (world coord along the wall), w, h, y0, kind:'window'|'door'|'gap', open (rad), door colour, curtains, outside}] }
+ */
 export function room(parent, o) {
   const g = new THREE.Group(); g.position.set(o.cx || 0, 0, o.cz || 0); parent.add(g);
   const { w, d, h } = o;
@@ -151,7 +151,8 @@ export function room(parent, o) {
       }
     };
     let u = -L / 2 - T;
-    for (const p of ops) { rect(u, p.u0, 0, h); rect(p.u0, p.u1, 0, p.y0); rect(p.u0, p.u1, p.y0 + p.h, h); u = p.u1; }
+    for (const p of ops) { rect(u, p.u0, 0, h); rect(p.u0, p.u1, 0, p.y0); rect(p.u0, p.u1, p.y0 + p.h, h); u = p.u1;
+}
     rect(u, L / 2 + T, 0, h);
     // baseboard + crown (skip door spans)
     let bu = -L / 2;
@@ -167,8 +168,7 @@ export function room(parent, o) {
       const cw = 0.35;
       const sides = [[p.u0 - cw / 2, p.y0 + p.h / 2, cw, p.h + cw], [p.u1 + cw / 2, p.y0 + p.h / 2, cw, p.h + cw], [cu, p.y0 + p.h + cw / 2, p.w + cw * 2, cw]];
       if (p.kind === "window") sides.push([cu, p.y0 - 0.15, p.w + 0.9, 0.3]);
-      for (const [x, y, ww, hh] of sides) { const c = boxM(ww, hh, 0.22, trimM); c.position.set(x, y, 0.11); wg.add
-(c); }
+      for (const [x, y, ww, hh] of sides) { const c = boxM(ww, hh, 0.22, trimM); c.position.set(x, y, 0.11); wg.add(c); }
       // reveal (jambs inside the wall thickness)
       for (const [x, ww] of [[p.u0 + 0.04, 0.08], [p.u1 - 0.04, 0.08]]) { const j = boxM(ww, p.h, T, trimM); j.position.set(x, p.y0 + p.h / 2, -T / 2); wg.add(j); }
       const top = boxM(p.w, 0.08, T, trimM); top.position.set(cu, p.y0 + p.h - 0.04, -T / 2); wg.add(top);
@@ -216,7 +216,8 @@ function limbPoints(limb, len, n) {
   return pts;
 }
 function hits(pts, r, solids) {
-  for (const b of solids) for (const p of pts) if (p.x > b.min.x - r && p.x < b.max.x + r && p.y > b.min.y - r && p.y < b.max.y + r && p.z > b.min.z - r && p.z < b.max.z + r) return true;
+  for (const b of solids) for (const p of pts) if (p.x > b.min.x - r && p.x < b.max.x + r && p.y > b.min.y - r && p.y
+< b.max.y + r && p.z > b.min.z - r && p.z < b.max.z + r) return true;
   return false;
 }
 export function resolveLimbs(ch, solids) {
@@ -234,8 +235,7 @@ export function resolveLimbs(ch, solids) {
     const bx = arm.rotation.x, bz = arm.rotation.z, side = arm.position.x > 0 ? 1 : -1;
     if (!hits(limbPoints(arm, 1.95, 7), r, solids)) continue;
     let best = null;
-    for (let k = 1; k <= 40 && !best; k++) for (const [dx, dz] of [[-1, 0], [1, 0], [0, 1], [-1, 1], [1, 1], [0, -
-1]]) {
+    for (let k = 1; k <= 40 && !best; k++) for (const [dx, dz] of [[-1, 0], [1, 0], [0, 1], [-1, 1], [1, 1], [0, -1]]) {
       arm.rotation.x = bx + dx * k * 0.04; arm.rotation.z = bz + side * dz * k * 0.04;
       if (!hits(limbPoints(arm, 1.95, 7), r, solids)) { best = [arm.rotation.x, arm.rotation.z]; break; }
     }

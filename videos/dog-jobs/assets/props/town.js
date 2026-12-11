@@ -22,21 +22,20 @@ export function house(v = 0, lit = false) {
   const g = new THREE.Group(), W = 12, D = 9, H = 8.4;
   const wm = M("#ffffff", { map: siding(wall), roughness: 0.75 });
   const body = bx(W, H, D, wm); at(body, 0, H / 2 + 0.6, 0); g.add(body);
-  const found = rb(W + 0.3, 0.6, D + 0.3, M("#9a9a94", { roughness: 0.9 }), 0.05); at(found, 0, 0.3, 0); g.add(foun
-d);
+  const found = rb(W + 0.3, 0.6, D + 0.3, M("#9a9a94", { roughness: 0.9 }), 0.05); at(found, 0, 0.3, 0); g.add(found);
   // gable roof with overhang
   const tri = new THREE.Shape(); tri.moveTo(-W / 2 - 0.7, 0); tri.lineTo(0, 4.4); tri.lineTo(W / 2 + 0.7, 0); tri.lineTo(-W / 2 - 0.7, 0);
   const roofM = M("#ffffff", { map: shingles(roofC), roughness: 0.7 });
   const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: D + 1.4, bevelEnabled: false }), [roofM, M(shade(roofC, -0.12))]);
   roof.position.set(0, H + 0.6, -D / 2 - 0.7); roof.castShadow = true; g.add(roof);
   const gable = new THREE.Shape(); gable.moveTo(-W / 2, 0); gable.lineTo(0, 4.0); gable.lineTo(W / 2, 0); gable.lineTo(-W / 2, 0);
-  const gm = new THREE.Mesh(new THREE.ShapeGeometry(gable), wm); gm.position.set(0, H + 0.6, D / 2 + 0.01); g.add(g
-m);
+  const gm = new THREE.Mesh(new THREE.ShapeGeometry(gable), wm); gm.position.set(0, H + 0.6, D / 2 + 0.01); g.add(gm);
   const trim = M("#ffffff", { roughness: 0.4 });
   for (const s of [-1, 1]) { const fascia = rb(Math.hypot(W / 2 + 0.7, 4.4) + 0.1, 0.3, 0.3, trim, 0.05); fascia.position.set(s * (W / 4 + 0.35), H + 0.6 + 2.2, D / 2 + 0.72); fascia.rotation.z = -s * Math.atan2(4.4, W / 2 + 0.7); g.add(fascia); }
   const roundW = new THREE.Mesh(new THREE.CircleGeometry(0.7, 28), M(lit ? "#ffd98a" : "#9fcbe8", { emissive: lit ? "#ffcf6a" : "#000", emissiveIntensity: lit ? 0.6 : 0, roughness: 0.1 })); at(roundW, 0, H + 2.4, D / 2 + 0.04); g.add(roundW);
   const rr = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.1, 8, 28), trim); at(rr, 0, H + 2.4, D / 2 + 0.06); g.add(rr);
-  const chim = rb(1.3, 3.4, 1.3, M("#a0523d", { roughness: 0.8 }), 0.05); at(chim, 3.2, H + 3.6, -1.5); g.add(chim);  const cap = rb(1.6, 0.25, 1.6, M("#6b6b6b"), 0.04); at(cap, 3.2, H + 5.35, -1.5); g.add(cap);
+  const chim = rb(1.3, 3.4, 1.3, M("#a0523d", { roughness: 0.8 }), 0.05); at(chim, 3.2, H + 3.6, -1.5); g.add(chim);
+  const cap = rb(1.6, 0.25, 1.6, M("#6b6b6b"), 0.04); at(cap, 3.2, H + 5.35, -1.5); g.add(cap);
   // corner boards
   for (const x of [-W / 2, W / 2]) { const cb = bx(0.3, H, 0.3, trim); at(cb, x, H / 2 + 0.6, D / 2); g.add(cb); }
   // door + porch
@@ -52,8 +51,7 @@ m);
   for (const x of [-4.9, -0.3]) { const col = cy(0.16, 0.16, 6.2, trim, 12); at(col, x, 4.15, D / 2 + 2.7); g.add(col); }
   const lamp = sp(0.18, M("#fff4d0", { emissive: "#ffd88a", emissiveIntensity: lit ? 1.2 : 0.2 }), 12, 8); at(lamp, -0.8, 3.8, D / 2 + 0.25); g.add(lamp);
   // windows
-  for (const [x, y] of [[2.6, 2.9], [2.6, 7.0], [-2.6, 7.0]]) { const wu = windowUnit(2.2, 2.0, accent, lit && x >
-0); at(wu, x, y, D / 2 + 0.01); g.add(wu); }
+  for (const [x, y] of [[2.6, 2.9], [2.6, 7.0], [-2.6, 7.0]]) { const wu = windowUnit(2.2, 2.0, accent, lit && x > 0); at(wu, x, y, D / 2 + 0.01); g.add(wu); }
   for (const z of [-1.5, 1.8]) { const wu = windowUnit(1.6, 1.8, null, lit); at(wu, W / 2 + 0.01, 4.6, z, 0, Math.PI / 2); g.add(wu); }
   // bushes + flowers
   const R = rnd(v + 3);
@@ -88,8 +86,7 @@ export function mailbox(col = "#2b6cb0") {
   const post = rb(0.25, 2.6, 0.25, M("#6b4a2f"), 0.04); at(post, 0, 1.3, 0); g.add(post);
   const box = new THREE.Group(); at(box, 0, 2.85, 0); g.add(box);
   const b1 = rb(0.8, 0.6, 1.3, M(col, { roughness: 0.4 }), 0.06); box.add(b1);
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 1.3, 20, 1, false, 0, Math.PI), M(col, { roughness: 0.4 })); at(top, 0, 0.3, 0, Math.PI / 2, 0, Math.PI / 2); top.rotation.set(Math.PI / 2, Math.PI / 2, 0); box.add(to
-p);
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 1.3, 20, 1, false, 0, Math.PI), M(col, { roughness: 0.4 })); at(top, 0, 0.3, 0, Math.PI / 2, 0, Math.PI / 2); top.rotation.set(Math.PI / 2, Math.PI / 2, 0); box.add(top);
   const flag = rb(0.06, 0.5, 0.25, M("#e53935"), 0.02); at(flag, 0.45, 0.35, -0.2); box.add(flag);
   return g;
 }
@@ -101,7 +98,8 @@ export function car(col = "#e8473a") {
   const win = rb(4.35, 1.15, 3.36, glass, 0.42); at(win, -0.5, 3.0, 0); g.add(win);
   const pillar = rb(0.25, 1.2, 3.38, paint, 0.08); at(pillar, -0.4, 3.0, 0); g.add(pillar);
   for (const s of [-1, 1]) {
-    for (const x of [-2.7, 2.7]) { const tyre = cy(0.78, 0.78, 0.65, dark, 22); at(tyre, x, 0.78, s * 1.6, Math.PI / 2); g.add(tyre); const hub = cy(0.42, 0.42, 0.68, chrome, 16); at(hub, x, 0.78, s * 1.6, Math.PI / 2); g.add(hub); }    const hl = rb(0.12, 0.45, 0.8, M("#fff8e0", { emissive: "#fff0c0", emissiveIntensity: 0.3 }), 0.06); at(hl, 4.18, 1.75, s * 1.15); g.add(hl);
+    for (const x of [-2.7, 2.7]) { const tyre = cy(0.78, 0.78, 0.65, dark, 22); at(tyre, x, 0.78, s * 1.6, Math.PI / 2); g.add(tyre); const hub = cy(0.42, 0.42, 0.68, chrome, 16); at(hub, x, 0.78, s * 1.6, Math.PI / 2); g.add(hub); }
+    const hl = rb(0.12, 0.45, 0.8, M("#fff8e0", { emissive: "#fff0c0", emissiveIntensity: 0.3 }), 0.06); at(hl, 4.18, 1.75, s * 1.15); g.add(hl);
     const tl = rb(0.12, 0.4, 0.7, M("#d32f2f", { emissive: "#a00", emissiveIntensity: 0.3 }), 0.06); at(tl, -4.18, 1.8, s * 1.2); g.add(tl);
     const mirror = rb(0.4, 0.3, 0.3, paint, 0.08); at(mirror, 1.6, 2.5, s * 1.95); g.add(mirror);
     const handle = rb(0.5, 0.08, 0.06, chrome, 0.02); at(handle, 0.2, 2.0, s * 1.82); g.add(handle);

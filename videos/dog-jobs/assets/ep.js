@@ -29,7 +29,8 @@ composer.addPass(gtao); composer.addPass(new OutputPass());
 const hemi = new THREE.HemisphereLight("#eef6ff", "#a08a70", 1.0); scene.add(hemi);
 const key = new THREE.DirectionalLight("#fff4e0", 2.0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0003; key.shadow.normalBias = 0.04;
 scene.add(key); scene.add(key.target);
-function shadowBox(r) { Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: 260 }); key.shadow.camera.updateProjectionMatrix(); }
+function shadowBox(r) { Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: 260
+}); key.shadow.camera.updateProjectionMatrix(); }
 // ---------------- cast ----------------
 const hero = C.hero(), friend = C.friend(), coach = C.coach(), mom = C.mom(), ref = C.referee(), mayor = C.mayor(), teacher = C.teacher(), grandma = C.grandma();
 const giants = ["21", "7", "11", "3", "9"].map((n) => C.giant(n));
@@ -89,28 +90,26 @@ S(0, "town", "day", 50, Cm("town", [8, 21, 13], [5, 0, -3], [11, 19, 12], [8, 0,
 });
 // 2 â€” every huss: close on the ball hitting the asphalt
 S(c("every") - 0.08, "town", "day", 40, (u) => { const p = headC(hero); const q = hero.root.position; return { pos: q.clone().add(V(4.6, 2.4, 5.4)), look: q.clone().add(V(0.5, 1.7, 0.2)) }; }, (lt) => {
-  put(hero, "town", 0, 0.03, 0, 0.3, 0.8); dribble(hero, ball(), lt, 2.6); hero.face({ eyes: "squint", mouth: "smirk" });
+  put(hero, "town", 0, 0.03, 0, 0.3, 0.8); dribble(hero, ball(), lt, 2.6); hero.face({ eyes: "squint", mouth: "smirk"
+});
 });
 // 3 â€” one inch shorter: hero shrinks against the height chart
 S(c("one") - 0.1, "town", "day", 42, (u) => { const b = REF.chartPos; return { pos: V(b.x + 1.2, 3.6, b.z + 8.5), look: V(b.x - 0.4, 2.8, b.z) }; }, (lt, d) => {
   const b = REF.chartPos; put(hero, "town", b.x - X.town, 0.31, b.z, 0.15, shrink(lt, 0.8, 0.62, 0.1, d - 0.2)); hero.face({ eyes: "wide", mouth: "o", brows: "up" }); idle(hero, lt);
 });
 // 4-6 â€” HUSS x3 (quick angles)
-for (const [k, n] of [[0, 1], [1, 2], [2, 3]]) S(c("huss", n + 1) - 0.06, "court", "day", 40 + k * 6, F(hero, { d:
-[3.2, 4.4, 3.6][k], yaw: [0.5, -0.6, 0.15][k], dy: [-0.4, 0.4, 1.4][k], ly: -0.9 }), (lt) => {
+for (const [k, n] of [[0, 1], [1, 2], [2, 3]]) S(c("huss", n + 1) - 0.06, "court", "day", 40 + k * 6, F(hero, { d: [3.2, 4.4, 3.6][k], yaw: [0.5, -0.6, 0.15][k], dy: [-0.4, 0.4, 1.4][k], ly: -0.9 }), (lt) => {
   put(hero, "court", 0, 0, 4, [0.3, -0.4, 0][k], 0.8); dribble(hero, ball(), lt + k * 0.2, 3.0, k === 1 ? -1 : 1); hero.face({ eyes: "squint", mouth: "grin" }); hero.hips.position.y = 2 - 0.12;
   return [{ word: true }];
 });
 // 7 â€” best hooper in town: dunk-ish jump at the outdoor hoop
-S(c("you", 2) - 0.05, "court", "day", 46, Cm("court", [7.5, 6, -9], [0, 8, -20.5], [6.5, 6.8, -10.5], [0, 8.6, -20.
-5]), (lt, d) => {
-  const j = Math.sin(Math.min(1, lt / d) * Math.PI); put(hero, "court", 0, j * 4.6, -18.3, Math.PI, 0.8); hero.arms
-[1].rotation.set(-3.0, 0, 0.1); hero.arms[0].rotation.set(-0.6, 0, -0.4); hero.legs[0].rotation.x = 0.4; hero.legs
-[1].rotation.x = -0.3; hero.face({ eyes: "happy", mouth: "grin" });
+S(c("you", 2) - 0.05, "court", "day", 46, Cm("court", [7.5, 6, -9], [0, 8, -20.5], [6.5, 6.8, -10.5], [0, 8.6, -20.5]), (lt, d) => {
+  const j = Math.sin(Math.min(1, lt / d) * Math.PI); put(hero, "court", 0, j * 4.6, -18.3, Math.PI, 0.8); hero.arms[1].rotation.set(-3.0, 0, 0.1); hero.arms[0].rotation.set(-0.6, 0, -0.4); hero.legs[0].rotation.x = 0.4; hero.legs[1].rotation.x = -0.3; hero.face({ eyes: "happy", mouth: "grin" });
   hero.root.updateMatrixWorld(true); const b = ball(); const h = hero.arms[1].localToWorld(tmp.set(0, -2.3, 0)); b.position.set(h.x, h.y - 0.62, h.z);
 });
 // 8 â€” ten thousand husses a day: wide court, golden afternoon, fast dribble
-S(c("10") - 0.1, "court", "morning", 44, Cm("court", [-12, 7, 18], [0, 2.4, 2], [-9, 6, 14], [0, 2.4, 2]), (lt) => {  put(hero, "court", 0, 0, 2, -0.5, 0.8); run(hero, lt, 1.2); hero.root.position.x = X.court + Math.sin(lt * 2) * 2.5; dribble(hero, ball(), lt, 4.0); hero.face({ eyes: "squint", mouth: "grin" });
+S(c("10") - 0.1, "court", "morning", 44, Cm("court", [-12, 7, 18], [0, 2.4, 2], [-9, 6, 14], [0, 2.4, 2]), (lt) => {
+  put(hero, "court", 0, 0, 2, -0.5, 0.8); run(hero, lt, 1.2); hero.root.position.x = X.court + Math.sin(lt * 2) * 2.5; dribble(hero, ball(), lt, 4.0); hero.face({ eyes: "squint", mouth: "grin" });
   for (let i = 0; i < 5; i++) { const b = ball(); b.position.set(X.court - 8 + i * 1.6, 0, 8 + (i % 2) * 1.3); }
 });
 // 9 â€” smaller than my own basketball (low camera)
@@ -155,16 +154,19 @@ S(c("but") - 0.06, "gym", "day", 40, (u) => { const p = hero.root.position; retu
   put(hero, "gym", 2, 0, 6, 0.6, 0.2); tinyDribble(hero, ball(), lt); hero.face({ eyes: "squint", mouth: "grin" });
 });
 // 16-17 â€” HUSS HUSS
-for (const [k, n] of [[0, 6], [1, 7]]) S(c("huss", n) - 0.06, "gym", "day", 42, (u) => { const p = hero.root.position; const f = fwd(hero), rg = V(f.z, 0, -f.x).multiplyScalar(k ? -3.6 : 3.6); return { pos: p.clone().add(rg).addScaledVector(f, 0.6).add(V(0, k ? 1.8 : 0.9, 0)), look: p.clone().addScaledVector(f, 0.55).add(V(0, 0.8, 0)) }; }, (lt) => {
+for (const [k, n] of [[0, 6], [1, 7]]) S(c("huss", n) - 0.06, "gym", "day", 42, (u) => { const p = hero.root.position; const f = fwd(hero), rg = V(f.z, 0, -f.x).multiplyScalar(k ? -3.6 : 3.6); return { pos: p.clone().add(rg).addScaledVector(f, 0.6).add(V(0, k ? 1.8 : 0.9, 0)), look: p.clone().addScaledVector(f, 0.55).add(V(0, 0.8, 0)) }; }, (lt) =>
+{
   put(hero, "gym", 2, 0, 6, 0.6, 0.2); tinyDribble(hero, ball(), lt + 0.3, 2.8); hero.face({ eyes: "squint", mouth: "laugh" });
 });
 // 18 â€” then came the final (packed gym)
-S(c("then") - 0.08, "gym", "night", 52, Cm("gym", [18, 15, 30], [0, 3, -2], [15, 13.5, 26], [0, 3.5, -3]), (lt) => {  REF.crowdW.userData.setPose(lt + 3, 1); REF.crowdE.userData.setPose(lt, 1); REF.scoreboard.userData.set(58, 60, 4, "0:12");
+S(c("then") - 0.08, "gym", "night", 52, Cm("gym", [18, 15, 30], [0, 3, -2], [15, 13.5, 26], [0, 3.5, -3]), (lt) => {
+  REF.crowdW.userData.setPose(lt + 3, 1); REF.crowdE.userData.setPose(lt, 1); REF.scoreboard.userData.set(58, 60, 4, "0:12");
   giants.forEach((g, i) => { put(g, "gym", -6 + i * 3, 0, -6 - (i % 2) * 2, 0, 1.7); idle(g, lt + i); g.face({ eyes: "squint", mouth: "smirk", brows: "angry" }); });
   put(hero, "gym", 0, 0, 6, Math.PI, 0.2);
 });
 // 19 â€” the tallest team in the state (giants walk in)
-S(c("other") - 0.08, "gym", "night", 46, Cm("gym", [9, 4.2, 15], [0, 5.6, -3], [8, 4.4, 13.5], [0, 5.8, -3]), (lt) => {
+S(c("other") - 0.08, "gym", "night", 46, Cm("gym", [9, 4.2, 15], [0, 5.6, -3], [8, 4.4, 13.5], [0, 5.8, -3]), (lt) =>
+{
   REF.crowdW.userData.setPose(lt, 0.4); REF.crowdE.userData.setPose(lt, 0.4);
   giants.forEach((g, i) => { put(g, "gym", -6 + i * 3, 0, -6 + lt * 1.2 - (i % 2) * 1.5, 0, 1.7); walk(g, lt + i * 0.2, 0.6); g.face({ eyes: "squint", mouth: "smirk", brows: "angry" }); });
 });
@@ -196,9 +198,11 @@ S(c("nobody") - 0.06, "gym", "night", 48, Cm("gym", [0.6, 15, 3.2], [0.4, 0, 0.2
   const b = ball(); b.position.set(hero.root.position.x + 0.9, 0, 0.6); b.userData.ball.rotation.z = -lt * 6;
 });
 // 25 â€” I ran between his legs
-S(c("i", 5) - 0.04, "gym", "night", 46, Cm("gym", [0, 1.0, 7], [0, 1.6, -2], [0, 0.9, 6], [0, 1.6, -2]), (lt, d) => {  put(giants[0], "gym", 0, 0, 0, Math.PI, 2.0); giants[0].legs[0].rotation.z = -0.28; giants[0].legs[1].rotation.z = 0.28; giants[0].root.position.y = -0.15; giants[0].face({ eyes: "wide", mouth: "o" });
+S(c("i", 5) - 0.04, "gym", "night", 46, Cm("gym", [0, 1.0, 7], [0, 1.6, -2], [0, 0.9, 6], [0, 1.6, -2]), (lt, d) => {
+  put(giants[0], "gym", 0, 0, 0, Math.PI, 2.0); giants[0].legs[0].rotation.z = -0.28; giants[0].legs[1].rotation.z = 0.28; giants[0].root.position.y = -0.15; giants[0].face({ eyes: "wide", mouth: "o" });
   put(hero, "gym", 0, 0, lerp(4, -4, lt / d), Math.PI, 0.2); run(hero, lt, 2);
-  const b = ball(); b.position.set(X.gym + 0.5, 0, hero.root.position.z - 0.8); b.userData.ball.rotation.x = -lt * 8;});
+  const b = ball(); b.position.set(X.gym + 0.5, 0, hero.root.position.z - 0.8); b.userData.ball.rotation.x = -lt * 8;
+});
 // 26 â€” under the bench
 S(c("under") - 0.06, "gym", "night", 44, Cm("gym", [-11.2, 1.7, 0.2], [-14.2, 1.0, -7.5], [-11.4, 1.6, -0.6], [-14.2, 1.0, -8.5]), (lt, d) => {
   put(hero, "gym", -14.2, 0, lerp(-3.0, -12.0, lt / d), Math.PI, 0.2); run(hero, lt, 2); hero.face({ eyes: "squint", mouth: "grin" });
@@ -206,11 +210,9 @@ S(c("under") - 0.06, "gym", "night", 44, Cm("gym", [-11.2, 1.7, 0.2], [-14.2, 1.
   giants.slice(1, 4).forEach((g, i) => { put(g, "gym", -7.4, 0, -12 + i * 3.4, -Math.PI / 2, 1.7); g.face({ eyes: "wide", mouth: "o" }); g.neck.rotation.x = 0.5; });
 });
 // 27 â€” up the referee's back
-S(c("up") - 0.06, "gym", "night", 42, (u) => { const p = headC(ref); return { pos: p.clone().add(V(-3.2, -0.6, -5.
-2)), look: p.clone().add(V(0, -1.4, 0)) }; }, (lt, d) => {
+S(c("up") - 0.06, "gym", "night", 42, (u) => { const p = headC(ref); return { pos: p.clone().add(V(-3.2, -0.6, -5.2)), look: p.clone().add(V(0, -1.4, 0)) }; }, (lt, d) => {
   put(ref, "gym", 6, 0, -4, 0.2); ref.face({ eyes: "wide", mouth: "o", brows: "up" }); ref.arms[0].rotation.set(-0.3, 0, -0.3);
-  ref.root.updateMatrixWorld(true); const p = ref.root.localToWorld(tmp.set(0.3, lerp(1.4, 3.6, eout(lt / d)), -0.6
-2)).clone();
+  ref.root.updateMatrixWorld(true); const p = ref.root.localToWorld(tmp.set(0.3, lerp(1.4, 3.6, eout(lt / d)), -0.62)).clone();
   put(hero, "gym", 0, 0, 0, 0.2 + Math.PI, 0.2); hero.root.position.copy(p); hero.arms[0].rotation.set(-3.0 + Math.sin(lt * 12) * 0.4, 0, -0.2); hero.arms[1].rotation.set(-3.0 - Math.sin(lt * 12) * 0.4, 0, 0.2); hero.legs[0].rotation.x = Math.sin(lt * 12) * 0.5; hero.legs[1].rotation.x = -Math.sin(lt * 12) * 0.5; hero.face({ eyes: "squint", mouth: "grin" });
 });
 // 28 â€” I climbed the net and dropped the ball right in
@@ -221,21 +223,24 @@ S(c("then", 2) - 0.06, "gym", "night", 44, (u) => { const r = REF.gymRim; return
   REF.crowdW.userData.setPose(lt, 0.4); REF.crowdE.userData.setPose(lt, 0.4);
 });
 // 29 â€” we won by one point (scoreboard + crowd)
-S(c("we", 1) - 0.06, "gym", "night", 44, Cm("gym", [0, 17, 15], [0, 21.5, 0], [0, 17.4, 13.5], [0, 21.5, 0]), (lt) => {
+S(c("we", 1) - 0.06, "gym", "night", 44, Cm("gym", [0, 17, 15], [0, 21.5, 0], [0, 17.4, 13.5], [0, 21.5, 0]), (lt) =>
+{
   REF.scoreboard.userData.set(61, 60, 4, "0:00"); REF.crowdW.userData.setPose(lt, 1); REF.crowdE.userData.setPose(lt, 1);
 });
 // 30 â€” next morning, the whole town started hussing
 S(c("the", 12) - 0.06, "town", "morning", 50, Cm("town", [-1, 10, 1.5], [10, 1.6, -1], [1, 9.4, 1.5], [12, 1.6, -1]), (lt) => { street(lt); });
 // 31 â€” the mayor
 S(c("mayor") - 0.1, "town", "morning", 40, F(mayor, { d: 4.6, d1: 4.1, yaw: 0.35, dy: -0.2, ly: -1.2 }), (lt) => {
-  put(mayor, "town", -4, 0.31, 6.2, 0.2); dribble(mayor, ball(), lt, 2.2); mayor.face({ eyes: "happy", mouth: "grin" }); idle(mayor, lt);
+  put(mayor, "town", -4, 0.31, 6.2, 0.2); dribble(mayor, ball(), lt, 2.2); mayor.face({ eyes: "happy", mouth: "grin"
+}); idle(mayor, lt);
 });
 // 32 â€” the teacher
 S(c("teacher") - 0.08, "court", "morning", 40, F(teacher, { d: 4.4, d1: 4.0, yaw: -0.4, dy: -0.2, ly: -1.2 }), (lt) => {
   put(teacher, "court", -3, 0, 6, -0.2); dribble(teacher, ball(), lt, 2.6); teacher.face({ eyes: "happy", mouth: "laugh" });
 });
 // 33 â€” even grandma (on her porch)
-S(c("even", 2) - 0.06, "town", "morning", 40, F(grandma, { d: 6.4, d1: 5.8, yaw: 0.04, dy: -0.4, ly: -1.9 }), (lt) => {
+S(c("even", 2) - 0.06, "town", "morning", 40, F(grandma, { d: 6.4, d1: 5.8, yaw: 0.04, dy: -0.4, ly: -1.9 }), (lt) =>
+{
   const h = REF.houseN6.position; put(grandma, "town", h.x - 2.6, 1.1, h.z + 4.5 + 0.5, 0); dribble(grandma, ball(), lt, 1.8, 1, 1.1); grandma.face({ eyes: "happy", mouth: "grin" });
 });
 // 34-36 â€” HUSS x3: each of them shrinks
@@ -261,16 +266,15 @@ S(c("and", 3) - 0.06, "bed", "day", 46, Cm("bed", [-2, 6.2, -6.9], [-2, 5.5, 6],
   dog.visible = true; dog.scale.setScalar(2.2); dog.position.set(X.bed - 2, 0, 5.5 - lt * 0.4); dog.rotation.y = Math.PI; dog.userData.tail.rotation.z = Math.sin(lt * 18) * 0.6; dog.userData.head.rotation.x = 0.25;
 });
 // 40 â€” HUSS (dog bounces the ball with his nose)
-S(c("huss", 14) - 0.06, "bed", "day", 44, (u) => { const p = dog.position; return { pos: V(p.x - 3.2, 4.4, p.z + 8.
-2), look: V(p.x, 3.0, p.z + 1.2) }; }, (lt) => {
+S(c("huss", 14) - 0.06, "bed", "day", 44, (u) => { const p = dog.position; return { pos: V(p.x - 3.2, 4.4, p.z + 8.2), look: V(p.x, 3.0, p.z + 1.2) }; }, (lt) => {
   dog.visible = true; dog.scale.setScalar(1.4); dog.position.set(X.bed + 2, 0, 3); dog.rotation.y = -0.5; dog.userData.tail.rotation.z = Math.sin(lt * 18) * 0.7; const ph = Math.abs(Math.sin(lt * 7)); dog.userData.head.rotation.x = -0.3 * ph;
-  dog.updateMatrixWorld(true); const n = dog.userData.head.localToWorld(tmp.set(0, 0, 1.6)).clone(); const b = ball
-(); b.position.set(n.x, ph * (n.y + 0.4), n.z + 0.4);
+  dog.updateMatrixWorld(true); const n = dog.userData.head.localToWorld(tmp.set(0, 0, 1.6)).clone(); const b = ball(); b.position.set(n.x, ph * (n.y + 0.4), n.z + 0.4);
 });
 SH.sort((a, b) => a.t - b.t);
 // ---------------- captions: one word at a time; "Huss" at sentence start = "HUSS!" ----------------
 const capEl = document.getElementById("cap");
-const W2 = []; for (const w of W) { const raw = w.w.trim(); if (/^,\d/.test(raw) && W2.length) { W2[W2.length - 1] = { ...W2[W2.length - 1], w: W2[W2.length - 1].w + raw, e: w.e }; } else W2.push(w); }
+const W2 = []; for (const w of W) { const raw = w.w.trim(); if (/^,\d/.test(raw) && W2.length) { W2[W2.length - 1] =
+{ ...W2[W2.length - 1], w: W2[W2.length - 1].w + raw, e: w.e }; } else W2.push(w); }
 const words = W2.map((w) => { const raw = w.w.trim(); let t = raw.replace(/[.!?;:"]/g, "").replace(/,$/, ""); if (/^Huss[.!]?$/.test(raw)) t = "HUSS!"; else if (/^bro,?$/i.test(raw)) t = "bro,"; return { s: w.s, e: w.e, t }; });
 function caption(t) { let g = null; for (const x of words) { if (x.s - 0.03 <= t) g = x; else break; } capEl.textContent = g && t < g.e + 0.6 ? g.t : g ? g.t : ""; capEl.style.fontSize = g && g.t === "HUSS!" ? "70px" : "58px"; }
 const bubLayer = document.getElementById("bubbles"), BUBS = [];
@@ -293,10 +297,10 @@ function renderAt(t) {
   const vis = CH.filter((c2) => c2.root.visible);
   for (const ch of vis) ch.root.updateMatrixWorld(true);
   const solids = SETS[sh.set].userData.solids || [];
-  for (const ch of vis) if (ch.scale >= 0.5) resolveLimbs(ch, [...solids, ...vis.filter((o) => o !== ch && o.scale >= 0.5).flatMap((o) => [new THREE.Box3().setFromObject(o.torso), new THREE.Box3().setFromObject(o.head.children[0])])]);  const u = eio(clamp(lt / d, 0, 1)), cm = sh.cam(u);
+  for (const ch of vis) if (ch.scale >= 0.5) resolveLimbs(ch, [...solids, ...vis.filter((o) => o !== ch && o.scale >= 0.5).flatMap((o) => [new THREE.Box3().setFromObject(o.torso), new THREE.Box3().setFromObject(o.head.children[0])])]);
+  const u = eio(clamp(lt / d, 0, 1)), cm = sh.cam(u);
   camera.fov = sh.fov; camera.position.copy(cm.pos); camera.position.x += Math.sin(t * 1.3) * 0.015; camera.position.y += Math.sin(t * 1.7 + 1) * 0.012;
-  camera.lookAt(cm.look); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); key.target.updateMatrixWorld
-();
+  camera.lookAt(cm.look); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); key.target.updateMatrixWorld();
   composer.render();
   let n = 0;
   for (const b of res) {
@@ -313,4 +317,5 @@ function renderAt(t) {
   caption(t);
 }
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
-(async () => { await buildSets(scene); await document.fonts.ready; ready = true; renderAt(window.__hfThreeTime || 0); window.__sceneReady && window.__sceneReady(); })();
+(async () => { await buildSets(scene); await document.fonts.ready; ready = true; renderAt(window.__hfThreeTime || 0);
+window.__sceneReady && window.__sceneReady(); })();

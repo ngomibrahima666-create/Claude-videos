@@ -11,7 +11,8 @@ function addSet(scene, name) { const g = new THREE.Group(); g.position.x = X[nam
 function lamp(S, x, y, z, color, power, dist, modes) { const l = new THREE.PointLight(color, 0, dist, 1.5); l.position.set(x, y, z); S.add(l); S.userData.lamps.push({ l, power, modes }); return l; }
 function sky(top, bottom) { return new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, toneMapped: false, map: tex(16, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, top); gr.addColorStop(0.55, bottom); gr.addColorStop(1, bottom); g.fillStyle = gr; g.fillRect(0, 0, w, h); }) })); }
 function clouds(S, n, seed) { let s = seed; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); const m = M("#ffffff", { roughness: 1, emissive: "#ffffff", emissiveIntensity: 0.25 }); for (let i = 0; i < n; i++) { const c = new THREE.Group(); for (let k = 0; k < 5; k++) { const b = sp(3 + r() * 2.5, m, 16, 12); b.position.set(k * 3.2 - 6, r() * 1.5, r() * 2); b.scale.y = 0.65; b.castShadow = false; c.add(b); } c.position.set(-150 + r() * 300, 60 + r() * 25, -120 - r() * 80); S.add(c); } }
-function grass(S, w, d, z = 0) { const t = tex(256, 256, (g, W, H) => { g.fillStyle = "#6bbf4a"; g.fillRect(0, 0, W, H); let s = 2; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); for (let i = 0; i < 1800; i++) { g.fillStyle = r() > 0.5 ? "#5fb240" : "#79cd58"; g.fillRect(r() * W, r() * H, 3, 6); } }, [w / 8, d / 8]); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M("#fff", { map: t, roughness: 0.95 })); m.rotation.x = -Math.PI / 2; m.position.z = z; m.receiveShadow = true; S.add(m); }
+function grass(S, w, d, z = 0) { const t = tex(256, 256, (g, W, H) => { g.fillStyle = "#6bbf4a"; g.fillRect(0, 0, W, H); let s = 2; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); for (let i = 0; i < 1800; i++)
+{ g.fillStyle = r() > 0.5 ? "#5fb240" : "#79cd58"; g.fillRect(r() * W, r() * H, 3, 6); } }, [w / 8, d / 8]); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M("#fff", { map: t, roughness: 0.95 })); m.rotation.x = -Math.PI / 2; m.position.z = z; m.receiveShadow = true; S.add(m); }
 export async function buildSets(scene) {
   await loadModels(["kitchenCabinet", "kitchenSink", "kitchenStove", "kitchenFridge", "kitchenCabinetUpper", "hoodModern", "kitchenMicrowave", "kitchenCoffeeMachine", "toaster", "tableCloth", "chairCushion", "pottedPlant", "rugRectangle", "rugRound", "bedSingle", "sideTableDrawers", "lampSquareTable", "bookcaseOpen", "bear", "plantSmall1", "desk", "chairDesk", "trashcan"]);
   // ===== TOWN: road along x, houses both sides =====
@@ -28,7 +29,8 @@ export async function buildSets(scene) {
     for (let i = 0; i < 12; i++) { const f = T.fence(9, "#ffffff"); at(f, -92 + i * 16, 0, -10.6); S.add(f); }
     const c1 = T.car("#e8473a"); at(c1, 14, 0, 2.2); S.add(c1); const c2 = T.car("#3b82f6"); at(c2, -50, 0, -2.2, 0, Math.PI); S.add(c2); const c3 = T.car("#f5c542"); at(c3, 46, 0, 2.2); S.add(c3);
     // height chart painted on house N5 side for the "one inch shorter" gag (wall x)
-    const chart = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 6), M("#fff", { map: tex(128, 480, (g, w, h) => { g.fillStyle = "#fffdf4"; g.fillRect(0, 0, w, h); g.strokeStyle = "#333"; g.fillStyle = "#333"; g.font = "bold 22px sans-serif"; for (let i = 0; i <= 24; i++) { const y = h - (i / 24) * h; g.lineWidth = i % 4 ? 2 : 4; g.beginPath(); g.moveTo(i % 4 ? 70 : 50, y); g.lineTo(w, y); g.stroke(); if (i % 4 === 0 && i) g.fillText(String(i / 4) + "'", 6, y + 8); } }), roughness: 0.8 }));
+    const chart = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 6), M("#fff", { map: tex(128, 480, (g, w, h) => { g.fillStyle = "#fffdf4"; g.fillRect(0, 0, w, h); g.strokeStyle = "#333"; g.fillStyle = "#333"; g.font = "bold 22px sans-serif"; for (let i = 0; i <= 24; i++) { const y = h - (i / 24) * h; g.lineWidth = i % 4 ? 2 : 4; g.beginPath(); g.moveTo(i % 4 ? 70 : 50, y); g.lineTo(w, y); g.stroke(); if (i % 4 === 0 && i) g.fillText(String(i / 4) + "'", 6, y + 8); }
+}), roughness: 0.8 }));
     at(chart, -24.5, 3.6, -7.55); S.add(chart); const board = rb(1.9, 6.4, 0.18, M("#8a5a30", { roughness: 0.7 }), 0.05); at(board, -24.5, 3.6, -7.7); S.add(board); const stake = rb(0.3, 1.2, 0.3, M("#6b4a2f"), 0.05); at(stake, -24.5, 0.4, -7.75); S.add(stake); REF.chartPos = new THREE.Vector3(-23.3, 0, -7.0);
   }
   // ===== OUTDOOR COURT =====
@@ -52,7 +54,8 @@ export async function buildSets(scene) {
       openings: [{ wall: "N", at: -4.66, w: 5.2, h: 4.2, y0: 5.0, kind: "window" }, { wall: "E", at: -4, w: 5, h: 5, y0: 3.4, kind: "window", curtains: "#ffd6a5" }, { wall: "W", at: 6, w: 3.8, h: 8, kind: "door" }] });
     const kz = -12 + 1.96;
     model(S, "kitchenFridge", { s: 8.7, x: -12.2, z: -12 + 1.3, solid: true });
-    model(S, "kitchenCabinet", { s: 8.7, x: -8.4, z: kz, solid: true }); model(S, "kitchenSink", { s: 8.7, x: -4.66, z: kz, solid: true }); model(S, "kitchenStove", { s: 8.7, x: -0.92, z: kz, solid: true }); model(S, "kitchenCabinet", { s: 8.7, x: 2.82, z: kz, solid: true });
+    model(S, "kitchenCabinet", { s: 8.7, x: -8.4, z: kz, solid: true }); model(S, "kitchenSink", { s: 8.7, x: -4.66, z: kz, solid: true }); model(S, "kitchenStove", { s: 8.7, x: -0.92, z: kz, solid: true }); model(S, "kitchenCabinet",
+{ s: 8.7, x: 2.82, z: kz, solid: true });
     model(S, "kitchenCabinetUpper", { s: 8.7, x: -8.4, y: 7.2, z: -12 + 0.96 }); model(S, "kitchenCabinetUpper", { s: 8.7, x: 2.82, y: 7.2, z: -12 + 0.96 }); model(S, "hoodModern", { s: 8.7, x: -0.92, y: 6.9, z: -12 + 1.25 });
     model(S, "kitchenMicrowave", { s: 8.7, x: -8.4, y: 3.92, z: kz - 0.2 }); model(S, "kitchenCoffeeMachine", { s: 8.7, x: 3.3, y: 3.92, z: kz - 0.4 }); model(S, "toaster", { s: 8.7, x: 1.4, y: 3.92, z: kz });
     const bs = new THREE.Mesh(new THREE.PlaneGeometry(18.6, 3.2), new THREE.MeshStandardMaterial({ map: tiles("#e7f1f4", null, 6, "#c3cfd5", [6, 1]), roughness: 0.3 })); bs.position.set(-4.7, 5.5, -11.98); S.add(bs);
@@ -79,7 +82,8 @@ export async function buildSets(scene) {
     const sb2 = sb.clone(); // second face is part of the same board (two sided)
     const benchH = L.bench(10, "#2b59c3"); at(benchH, -14.2, 0, 8, 0, Math.PI / 2); S.add(benchH); REF.benchHome = benchH; S.userData.solids.push(new THREE.Box3().setFromObject(benchH));
     const benchA = L.bench(10, "#d62d20"); at(benchA, -14.2, 0, -8, 0, Math.PI / 2); S.add(benchA);
-    for (const [x, z, t, col] of [[-37.6, -20, "CHAMPIONS", "#d62d20"], [-37.6, 0, "HUSS CITY", "#2a3f9e"], [-37.6, 20, "GO HUSS!", "#f5a623"], [37.6, -20, "2026", "#2a3f9e"], [37.6, 0, "FINALS", "#d62d20"], [37.6, 20, "STATE", "#2f7a4a"]]) { const bnr = G.banner(t, col, 7, 3.4); at(bnr, x, 21, z, 0, x < 0 ? Math.PI / 2 : -Math.PI / 2); S.add(bnr); }
+    for (const [x, z, t, col] of [[-37.6, -20, "CHAMPIONS", "#d62d20"], [-37.6, 0, "HUSS CITY", "#2a3f9e"], [-37.6, 20, "GO HUSS!", "#f5a623"], [37.6, -20, "2026", "#2a3f9e"], [37.6, 0, "FINALS", "#d62d20"], [37.6, 20, "STATE", "#2f7a4a"]]) { const bnr = G.banner(t, col, 7, 3.4); at(bnr, x, 21, z, 0, x < 0 ? Math.PI / 2 : -Math.PI / 2); S.add(bnr);
+}
     for (const x of [-12, 0, 12]) for (const z of [-24, -8, 8, 24]) { const gl = G.gymLight(); at(gl, x, H - 0.4, z); S.add(gl); }
     for (const z of [-24, 0, 24]) lamp(S, 0, H - 3, z, "#fff6e6", 900, 90, ["day", "night", "morning"]);
     const mic = L.microscope(); at(mic, -12.3, 0, 13.2, 0, Math.PI / 2); mic.scale.setScalar(1); S.add(mic); REF.microscope = mic;
@@ -109,8 +113,7 @@ export function lightRig(renderer, scene, hemi, key, setName, mode) {
   if (outdoor) {
     scene.background = new THREE.Color("#9fd4ff");
     if (mode === "morning") { hemi.color.set("#ffe8cc"); hemi.groundColor.set("#7a8a5a"); hemi.intensity = 1.05; key.color.set("#ffd9a8"); key.intensity = 2.0; key.position.set(x - 40, 30, 40); }
-    else { hemi.color.set("#e6f2ff"); hemi.groundColor.set("#7aa860"); hemi.intensity = 1.0; key.color.set("#fff4e
-2"); key.intensity = 2.2; key.position.set(x + 30, 50, 40); }
+    else { hemi.color.set("#e6f2ff"); hemi.groundColor.set("#7aa860"); hemi.intensity = 1.0; key.color.set("#fff4e2"); key.intensity = 2.2; key.position.set(x + 30, 50, 40); }
     key.target.position.set(x, 0, 0); scene.environmentIntensity = 0.35;
   } else {
     scene.background = new THREE.Color("#000");
