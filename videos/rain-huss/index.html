@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>In this town every huss makes it rain</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; 
+}
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* @synelite1 caption: ONE word at a time, bold white, soft shadow, a bit below centre */
+      #cap { position: absolute; left: 60px; width: 960px; top: 1090px; text-align: center; font-weight: 800; font-size: 58px; line-height: 1.15;
+        color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+        border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="51.64" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="51.64" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="51.64" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="51.64" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="51.64" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="51.64" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = (function () {
+        const W = [{"w": "In", "s": 0.15, "e": 0.31}, {"w": "this", "s": 0.31, "e": 0.45}, {"w": "town,", "s": 0.45, "e": 0.67}, {"w": "every", "s": 0.97, "e": 1.15}, {"w": "huss", "s": 1.15, "e": 1.33}, {"w": "makes", "s": 1.33, "e": 1.55}, {"w": "it", "s": 1.55, "e": 1.71}, {"w": "rain.", "s": 1.71, "e": 1.91}, {"w": "Huss,", "s": 2.33, "e": 2.51}, {"w": "huss,", "s": 2.69, "e": 2.97}, {"w": "huss,", "s": 3.15, "e": 3.41}, {"w": "you", "s": 3.61, "e": 3.67}, {"w": "see,", "s": 3.67, "e": 3.85}, {"w": "I'm", "s": 4.13, "e": 4.27}, {"w": "the", "s": 4.27, "e": 4.33}, {"w": "best", "s": 4.33, "e": 4.55}, {"w": "dribbler", "s": 4.55, "e": 4.83}, {"w": "in", "s": 4.83, "e": 4.93}, {"w": "town.", "s": 4.93, "e": 5.19}, {"w": "But", "s": 5.47, "e": 5.55}, {"w": "every", "s": 5.55, "e": 5.81}, {"w": "time", "s": 5.81, "e": 5.99}, {"w": "I", "s": 5.99, "e": 6.15}, {"w": "huss,", "s": 6.15, "e": 6.39}, {"w": "a", "s": 6.61, "e": 6.67}, {"w": "little", "s": 6.67, "e": 6.85}, {"w": "cloud", "s": 6.85, "e": 7.13}, {"w": "pops", "s": 7.13, "e": 7.39}, {"w": "up.", "s": 7.39, "e": 7.59}, {"w": "And", "s": 7.89, "e": 7.97}, {"w": "then", "s": 7.97, "e": 8.11}, {"w": "it", "s": 8.11, "e": 8.25}, {"w": "rains", "s": 8.25, "e": 8.45}, {"w": "everywhere.", "s": 8.45, "e": 9.21}, {"w": "Mom's", "s": 9.67, "e": 9.91}, {"w": "laundry", "s": 9.91, "e": 10.17}, {"w": "never", "s": 10.17, "e": 10.45}, {"w": "dries.", "s": 10.45, "e": 10.77}, {"w": "The", "s": 11.11, "e": 11.17}, {"w": "mailman", "s": 11.17, "e": 11.49}, {"w": "delivers", "s": 11.49, "e": 11.77}, {"w": "by", "s": 11.77, "e": 12.01}, {"w": "boat", "s": 12.01, "e": 12.27}, {"w": "now.", "s": 12.27, "e": 12.49}, {"w": "The", "s": 12.81, "e": 12.87}, {"w": "teacher", "s": 12.87, "e": 13.13}, {"w": "teaches", "s": 13.13, "e": 13.39}, {"w": "in", "s": 13.39, "e": 13.59}, {"w": "a", "s": 13.59, "e": 13.67}, {"w": "raincoat.", "s": 13.67, "e": 14.07}, {"w": "The", "s": 14.41, "e": 14.47}, {"w": "dog", "s": 14.47, "e": 14.73}, {"w": "learned", "s": 14.73, "e": 14.97}, {"w": "how", "s": 14.97, "e": 15.13}, {"w": "to", "s": 15.13, "e": 15.23}, {"w": "swim.", "s": 15.23, "e": 15.49}, {"w": "Coach", "s": 15.85, "e": 16.07}, {"w": "bought", "s": 16.07, "e": 16.21}, {"w": "a", "s": 16.21, "e": 16.33}, {"w": "giant", "s": 16.33, "e": 16.65}, {"w": "umbrella.", "s": 16.65, "e": 16.99}, {"w": "The", "s": 17.41, "e": 17.49}, {"w": "mayor's", "s": 17.49, "e": 17.85}, {"w": "car", "s": 17.85, "e": 18.05}, {"w": "is", "s": 18.05, "e": 18.25}, {"w": "a", "s": 18.25, "e": 18.33}, {"w": "fish", "s": 18.33, "e": 18.61}, {"w": "tank.", "s": 18.61, "e": 18.83}, {"w": "Huss,", "s": 19.17, "e": 19.41}, {"w": "huss,", "s": 19.59, "e": 19.89}, {"w": "so", "s": 20.07, "e": 20.15}, {"w": "the", "s": 20.15, "e": 20.23}, {"w": "town", "s": 20.23, "e": 20.37}, {"w": "made", "s": 20.37, "e": 20.51}, {"w": "a", "s": 20.51, "e": 20.61}, {"w": "new", "s": 20.61, "e": 20.73}, {"w": "rule.", "s": 20.73, "e": 20.95}, {"w": "No", "s": 21.31, "e": 21.43}, {"w": "hussing,", "s": 21.43, "e": 21.79}, {"w": "ever.", "s": 21.97, "e": 22.15}, {"w": "The", "s": 22.51, "e": 22.57}, {"w": "mayor", "s": 22.57, "e": 22.73}, {"w": "locked", "s": 22.73, "e": 22.95}, {"w": "my", "s": 22.95, "e": 23.11}, {"w": "ball", "s": 23.11, "e": 23.29}, {"w": "in", "s": 23.29, "e": 23.41}, {"w": "his", "s": 23.41, "e": 23.51}, {"w": "office.", "s": 23.51, "e": 23.71}, {"w": "The", "s": 24.11, "e": 24.19}, {"w": "sun", "s": 24.19, "e": 24.37}, {"w": "came", "s": 24.37, "e": 24.51}, {"w": "out", "s": 24.51, "e": 24.67}, {"w": "for", "s": 24.67, "e": 24.81}, {"w": "a", "s": 24.81, "e": 24.93}, {"w": "whole", "s": 24.93, "e": 25.07}, {"w": "month.", "s": 25.07, "e": 25.31}, {"w": "Then", "s": 25.59, "e": 25.67}, {"w": "everything", "s": 25.67, "e": 26.07}, {"w": "dried", "s": 26.07, "e": 26.35}, {"w": "up.", "s": 26.35, "e": 26.55}, {"w": "The", "s": 26.81, "e": 26.89}, {"w": "grass", "s": 26.89, "e": 27.07}, {"w": "turned", "s": 27.07, "e": 27.31}, {"w": "yellow.", "s": 27.31, "e": 27.55}, {"w": "The", "s": 27.83, "e": 27.95}, {"w": "pool", "s": 27.95, "e": 28.15}, {"w": "turned", "s": 28.15, "e": 28.37}, {"w": "into", "s": 28.37, "e": 28.53}, {"w": "sand.", "s": 28.53, "e": 28.77}, {"w": "The", "s": 28.77, "e": 29.23}, {"w": "fish", "s": 29.23, "e": 29.45}, {"w": "moved", "s": 29.45, "e": 29.67}, {"w": "out", "s": 29.67, "e": 29.81}, {"w": "of", "s": 29.81, "e": 29.87}, {"w": "the", "s": 29.87, "e": 29.95}, {"w": "mayor's", "s": 29.95, "e": 30.23}, {"w": "car.", "s": 30.23, "e": 30.41}, {"w": "Then", "s": 30.69, "e": 30.87}, {"w": "the", "s": 30.87, "e": 31.01}, {"w": "mayor", "s": 31.01, "e": 31.17}, {"w": "came", "s": 31.17, "e": 31.35}, {"w": "to", "s": 31.35, "e": 31.45}, {"w": "my", "s": 31.45, "e": 31.57}, {"w": "house", "s": 31.57, "e": 31.81}, {"w": "crying", "s": 31.81, "e": 32.29}, {"w": "begging", "s": 32.29, "e": 32.83}, {"w": "for", "s": 32.83, "e": 33.03}, {"w": "water.", "s": 33.03, "e": 33.39}, {"w": "Bro,", "s": 33.65, "e": 33.81}, {"w": "now", "s": 34.07, "e": 34.27}, {"w": "you", "s": 34.27, "e": 34.43}, {"w": "want", "s": 34.43, "e": 34.59}, {"w": "rain?", "s": 34.59, "e": 34.81}, {"w": "So", "s": 35.21, "e": 35.31}, {"w": "he", "s": 35.31, "e": 35.41}, {"w": "gave", "s": 35.41, "e": 35.55}, {"w": "my", "s": 35.55, "e": 35.75}, {"w": "ball", "s": 35.75, "e": 35.97}, {"w": "back.", "s": 35.97, "e": 36.25}, {"w": "Huss,", "s": 36.49, "e": 36.69}, {"w": "the", "s": 36.99, "e": 37.11}, {"w": "clouds", "s": 37.11, "e": 37.37}, {"w": "came", "s": 37.37, "e": 37.59}, {"w": "back.", "s": 37.59, "e": 37.91}, {"w": "Huss,", "s": 38.19, "e": 38.43}, {"w": "huss,", "s": 38.61, "e": 38.89}, {"w": "it", "s": 39.17, "e": 39.27}, {"w": "started", "s": 39.27, "e": 39.57}, {"w": "pouring.", "s": 39.57, "e": 39.93}, {"w": "The", "s": 40.33, "e": 40.39}, {"w": "whole", "s": 40.39, "e": 40.59}, {"w": "town", "s": 40.59, "e": 40.87}, {"w": "danced", "s": 40.87, "e": 41.21}, {"w": "in", "s": 41.21, "e": 41.37}, {"w": "the", "s": 41.37, "e": 41.45}, {"w": "rain.", "s": 41.45, "e": 41.67}, {"w": "Now", "s": 42.07, "e": 42.21}, {"w": "I", "s": 42.21, "e": 42.33}, {"w": "have", "s": 42.33, "e": 42.43}, {"w": "a", "s": 42.43, "e": 42.51}, {"w": "real", "s": 42.51, "e": 42.65}, {"w": "job.", "s": 42.65, "e": 42.87}, {"w": "Official", "s": 43.17, "e": 43.45}, {"w": "town", "s": 43.45, "e": 43.71}, {"w": "rainmaker.", "s": 43.71, "e": 44.19}, {"w": "The", "s": 44.51, "e": 44.57}, {"w": "flowers", "s": 44.57, "e": 44.85}, {"w": "love", "s": 44.85, "e": 45.11}, {"w": "me.", "s": 45.11, "e": 45.29}, {"w": "The", "s": 45.53, "e": 45.59}, {"w": "farmers", "s": 45.59, "e": 45.89}, {"w": "love", "s": 45.89, "e": 46.11}, {"w": "me.", "s": 46.11, "e": 46.27}, {"w": "The", "s": 46.51, "e": 46.59}, {"w": "pool", "s": 46.59, "e": 46.85}, {"w": "loves", "s": 46.85, "e": 47.11}, {"w": "me.", "s": 47.11, "e": 47.27}, {"w": "Even", "s": 47.53, "e": 47.69}, {"w": "the", "s": 47.69, "e": 47.85}, {"w": "cactus", "s": 47.85, "e": 48.11}, {"w": "is", "s": 48.11, "e": 48.27}, {"w": "happy.", "s": 48.27, "e": 48.51}, {"w": "And", "s": 48.83, "e": 48.91}, {"w": "the", "s": 48.91, "e": 48.99}, {"w": "mayor,", "s": 48.99, "e": 49.25}, {"w": "he", "s": 49.47, "e": 49.65}, {"w": "bought", "s": 49.65, "e": 49.83}, {"w": "a", "s": 49.83, "e": 49.97}, {"w": "boat.", "s": 49.97, "e": 50.13}, {"w": "Huss.", "s": 50.41, "e": 50.63}];
+        // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+        const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+        function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+        return { W, cue, DUR: 51.64 };
+      })();
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>

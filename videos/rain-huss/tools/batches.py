@@ -1,5 +1,27 @@
-# prints snapshot times (shot midpoints) in batches of 7
-starts=[0,0.93,1.53,2.43,2.81,3.21,3.80,4.86,5.81,7.27,8.73,9.99,10.87,11.93,12.87,14.19,15.55,16.79,17.69,18.77,19.15,19.73,20.97,21.93,22.71,24.11,25.89,26.83,27.43,28.87,29.69,31.19,32.21,33.15,34.61,36.25,37.81,39.35,40.15,41.57,43.39,44.21,45.01,46.04,46.34,46.65,47.05,48.87,50.35,51.03,52.51,53.56]
-mids=[round((a+b)/2,2) for a,b in zip(starts,starts[1:])]
+# prints snapshot times (shot midpoints) in batches of 7, computed from the S(...) starts in assets/ep.js
+import json, re, unicodedata
+W = json.load(open("vo/vo.words.json", encoding="utf8")); DUR = json.load(open("tools/timing.json"))["DUR"]
+def norm(s):
+    s = unicodedata.normalize("NFD", s); s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+    return re.sub(r"[^a-z0-9']", "", s.replace("’", "'").lower())
+def cue(word, n=1):
+    k = 0
+    for w in W:
+        if norm(w["w"]) == word:
+            k += 1
+            if k == n: return w["s"] + 0.15
+    raise SystemExit(f"cue {word} {n} missing")
+src = open("assets/ep.js", encoding="utf8").read()
+starts = []
+for line in src.split("\n"):
+    m = re.match(r'for \(const \[k, n\] of (\[\[.*?\]\])\) S\(c\("(\w+)", n\) - ([\d.]+)', line)
+    if m:
+        for k, n in json.loads(m.group(1)): starts.append(cue(m.group(2), n) - float(m.group(3)))
+        continue
+    m = re.match(r'S\((?:c\("([^"]+)"(?:, (\d+))?\) - ([\d.]+)|([\d.]+)),', line)
+    if m: starts.append(float(m.group(4)) if m.group(4) else cue(m.group(1), int(m.group(2) or 1)) - float(m.group(3)))
+starts.append(DUR)
+mids = [round((a + b) / 2, 2) for a, b in zip(starts, starts[1:])]
 import sys
-for i in range(0,len(mids),7): print(",".join(map(str,mids[i:i+7])))
+if "-n" in sys.argv: print(len(mids), "shots")
+for i in range(0, len(mids), 7): print(",".join(map(str, mids[i:i + 7])))

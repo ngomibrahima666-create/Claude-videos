@@ -1,4 +1,4 @@
-// GRANDMA HUSS — "In this town, grandma is the best hooper" (@synelite1 format)
+// RAIN HUSS — "In this town, every huss makes it rain" (@synelite1 format)
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -11,7 +11,7 @@ import { resolveLimbs, topAt } from "./world.js";
 import * as C from "./chars.js";
 import * as L from "./props/lib.js";
 import * as T from "./props/town.js";
-import * as GM from "./props/gma.js";
+import * as R from "./props/rain.js";
 import { buildSets, lightRig, SETS, REF, X } from "./sets.js";
 const { W, cue, DUR } = window.EP;
 // ---------------- renderer (crisp: exposure 0.95, GTAO) ----------------
@@ -31,21 +31,6 @@ const hemi = new THREE.HemisphereLight("#eef6ff", "#a08a70", 1.0); scene.add(hem
 const key = new THREE.DirectionalLight("#fff4e0", 2.0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0003; key.shadow.normalBias = 0.04;
 scene.add(key); scene.add(key.target);
 function shadowBox(r) { Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: 260 }); key.shadow.camera.updateProjectionMatrix(); }
-// ---------------- cast ----------------
-const hero = C.hero(), friend = C.friend(), coach = C.coach(), ref = C.referee(), mayor = C.mayor(), teacher = C.teacher(), grandma = C.grandma(), gpro = C.grandmaPro();
-const TOWNIE = [["#e53935", "#2f4b7a", "short", "#2b1a10"], ["#fdd835", "#3a3a3a", "long", "#e0b04a"], ["#8e24aa", "#2c2c35", "curly", "#111"], ["#00897b", "#4a3f35", "spiky", "#5b3421"], ["#fb8c00", "#2f4b7a", "pigtails", "#8a3a1a"], ["#ec407a", "#33363f", "bun", "#2b1a10"], ["#1e88e5", "#2c2c35", "short", "#9a9aa2"], ["#43a047", "#4a5a8a", "long", "#111"]];
-const SKINS = ["#f2c8a0", "#d9a57c", "#8a5a3c", "#f6d5b5", "#b97a50", "#efc39b", "#a86a45", "#f2c8a0"];
-const townies = TOWNIE.map(([sh, pa, hr, hc], i) => makeChar({ skin: SKINS[i], hair: hr, hairColor: hc, shirtColor: sh, pants: pa, shoes: ["#fff", "#222", "#d23b3b"][i % 3], lashes: hr === "long" || hr === "pigtails" || hr === "bun", seed: 40 + i }));
-const CH = [hero, friend, coach, ref, mayor, teacher, grandma, gpro, ...townies];
-for (const c of CH) scene.add(c.root);
-const dog = L.dog(); scene.add(dog);
-const BALLS = Array.from({ length: 16 }, () => { const b = L.basketball(); scene.add(b); return b; });
-let ballIdx = 0; const ball = () => { const b = BALLS[ballIdx++]; b.visible = true; return b; };
-// cane: hangs from the right hand (arms[1]); grip in the hand, tip pointing along the arm
-function mkCane(ch) { const cn = GM.cane(); const g = cn.userData.grip; cn.position.set(-g.x, -2.05 - g.y, 0.1); cn.visible = false; ch.arms[1].add(cn); return cn; }
-const CANE = { grandma: mkCane(grandma), gpro: mkCane(gpro) };
-// gold key held by the mayor (right hand)
-const KEY = GM.giantKey(); KEY.visible = false; scene.add(KEY);
 // ---------------- pose helpers ----------------
 const tmp = new THREE.Vector3();
 function put(ch, set, x, y, z, ry = 0, s = 1) { ch.root.visible = true; ch.root.position.set(X[set] + x, y, z); ch.root.rotation.y = ry; ch.root.scale.setScalar(s); ch.scale = s; return ch; }
@@ -84,278 +69,323 @@ function Cm(set, p0, l0, p1, l1) { const dx = X[set]; return (u) => ({ pos: V(p0
 const SH = []; const S = (t, set, mode, fov, cam, fn) => SH.push({ t, set, mode, fov, cam, fn });
 const c = cue;
 const handOf = (ch, side = 1) => { ch.root.updateMatrixWorld(true); return ch.arms[side > 0 ? 1 : 0].localToWorld(new THREE.Vector3(0, -2.05, 0.15)); };
-// cane dribble: the ball bounces under the cane tip (cane = CANE.grandma|gpro, arm swings with the bounce)
-function caneDribble(ch, cn, b, t, f = 2.0) {
-  const ph = Math.abs(Math.cos(Math.PI * t * f));
-  cn.visible = true; ch.arms[1].rotation.set(-0.55 - 0.3 * ph, 0, 0.12);
-  ch.root.updateMatrixWorld(true); cn.updateMatrixWorld(true);
-  const tip = cn.localToWorld(new THREE.Vector3(0, 0, 0));
-  const r = 0.62 * b.scale.x, fy = ch.root.position.y;
-  b.position.set(tip.x, fy + Math.max(0, tip.y - 2 * r - fy) * ph, tip.z); b.userData.ball.rotation.x = t * 8;
-  return b;
+// ---------------- cast ----------------
+const hero = C.hero(), friend = C.friend(), coach = C.coach(), mayor = C.mayor(), mom = C.mom(), mailman = C.mailman(), farmer = C.farmer(), teacherR = C.teacherRain();
+const TOWNIE = [["#e53935", "#2f4b7a", "short", "#2b1a10"], ["#fdd835", "#3a3a3a", "long", "#e0b04a"], ["#8e24aa", "#2c2c35", "curly", "#111"], ["#00897b", "#4a3f35", "spiky", "#5b3421"], ["#fb8c00", "#2f4b7a", "pigtails", "#7a3b1d"], ["#3949ab", "#33363f", "short", "#111"], ["#43a047", "#5d4037", "long", "#2b1a10"], ["#ec407a", "#2f4b7a", "bun", "#5b3421"]];
+const SKINS = ["#f2c8a0", "#d9a57c", "#8a5a3c", "#f6d5b5", "#b97a50", "#efc39b", "#a86a45", "#f2c8a0"];
+const townies = TOWNIE.map(([sh, pa, hr, hc], i) => makeChar({ skin: SKINS[i], hair: hr, hairColor: hc, shirtColor: sh, pants: pa, shoes: ["#fff", "#222", "#d23b3b"][i % 3], lashes: hr === "long" || hr === "pigtails" || hr === "bun", seed: 40 + i }));
+const CH = [hero, friend, coach, mayor, mom, mailman, farmer, teacherR, ...townies];
+for (const c of CH) scene.add(c.root);
+const dog = L.dog(); scene.add(dog);
+const BALLS = Array.from({ length: 16 }, () => { const b = L.basketball(); scene.add(b); return b; });
+let ballIdx = 0; const ball = () => { const b = BALLS[ballIdx++]; b.visible = true; return b; };
+// props that move with the story
+const CLOUDS = Array.from({ length: 10 }, (_, i) => { const cl = R.rainCloud(i % 3 ? "#8e98a8" : "#7d8797", i + 3); cl.visible = false; scene.add(cl); return cl; });
+let cloudIdx = 0; const cloud = () => { const cl = CLOUDS[cloudIdx++]; cl.visible = true; cl.scale.setScalar(1); return cl; };
+const UMB = Array.from({ length: 6 }, (_, i) => { const u = R.umbrella(2.2, ["#e53935", "#1e88e5", "#fdd835", "#8e24aa", "#43a047", "#fb8c00"][i], "#ffffff"); u.visible = false; scene.add(u); return u; });
+let umbIdx = 0; const umb = () => { const u = UMB[umbIdx++]; u.visible = true; u.scale.setScalar(1); u.rotation.set(0, 0, 0); return u; };
+const BOAT = R.rowboat("#2f80c9"); BOAT.visible = false; scene.add(BOAT);
+const FISH = ["#ff8a1f", "#ffd23a", "#ff5252"].map((c2) => { const f = R.fish(c2); f.visible = false; scene.add(f); return f; });
+const LETTER = (() => { const g = new THREE.Group(); const e = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.7, 0.05), new THREE.MeshStandardMaterial({ color: "#fffdf4", roughness: 0.6 })); g.add(e); const st = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.26, 0.06), new THREE.MeshStandardMaterial({ color: "#e53935" })); st.position.set(0.36, 0.17, 0.01); g.add(st); g.visible = false; scene.add(g); return g; })();
+// ---------------- rain: streaks in a box (global) and under each small cloud (local) ----------------
+const hsh = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+function mkRain(n, col, op) { const pos = new Float32Array(n * 6); const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); const ls = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: op, depthWrite: false })); ls.frustumCulled = false; ls.visible = false; scene.add(ls); return ls; }
+const RAIN = mkRain(2600, "#dbe8f7", 0.55), LRAIN = mkRain(900, "#cfe2f7", 0.7);
+// global rain around a point: w x d box, from ground y0 to y0+h; amount 0..1
+function rainBox(cx, cz, y0, t, amt = 1, w = 44, d = 44, h = 30) {
+  const p = RAIN.geometry.attributes.position.array, n = Math.floor(2600 * amt), sp = 38, len = 1.1;
+  for (let i = 0; i < 2600; i++) { const o = i * 6; if (i >= n) { p.fill(0, o, o + 6); p[o + 1] = p[o + 4] = -999; continue; }
+    const x = cx + (hsh(i, 1) - 0.5) * w, z = cz + (hsh(i, 2) - 0.5) * d, y = y0 + ((hsh(i, 3) * h - t * sp) % h + h) % h;
+    p[o] = x; p[o + 1] = y; p[o + 2] = z; p[o + 3] = x + 0.08; p[o + 4] = y + len; p[o + 5] = z; }
+  RAIN.geometry.attributes.position.needsUpdate = true; RAIN.visible = amt > 0;
 }
-// sit in the rocking chair (chair faces its +z, rotated by ry)
-function sitIn(ch, chair, rock = 0) {
-  const ry = chair.rotation.y, p = chair.getWorldPosition(new THREE.Vector3()).add(V(Math.sin(ry) * 0.15, 0, Math.cos(ry) * 0.15));
-  chair.userData.rock.rotation.x = rock;
-  ch.root.position.set(p.x, chair.userData.seatY - 1.5, p.z); ch.root.rotation.y = ry; ch.root.visible = true; ch.scale = 1;
-  ch.legs[0].rotation.x = ch.legs[1].rotation.x = -Math.PI / 2 + 0.05;
-  ch.arms[0].rotation.set(-0.5, 0, 0.1); ch.arms[1].rotation.set(-0.5, 0, -0.1);
+// local rain under clouds: list of { cl, ground }
+function rainUnder(list, t, amt = 1) {
+  const p = LRAIN.geometry.attributes.position.array, n = list.length ? Math.floor(900 * amt) : 0;
+  for (let i = 0; i < 900; i++) { const o = i * 6; if (i >= n) { p[o + 1] = p[o + 4] = -999; p[o] = p[o + 3] = 0; continue; }
+    const { cl, ground } = list[i % list.length]; cl.updateMatrixWorld(true); const c0 = cl.getWorldPosition(new THREE.Vector3()), s = cl.scale.x;
+    const a = hsh(i, 4) * Math.PI * 2, r = Math.sqrt(hsh(i, 5)) * 2.6 * s, top = c0.y - 0.1 * s, H = Math.max(0.5, top - ground);
+    const x = c0.x + Math.cos(a) * r, z = c0.z + Math.sin(a) * r * 0.6, y = ground + ((hsh(i, 6) * H - t * 24) % H + H) % H, len = Math.min(0.7, top - y);
+    p[o] = x; p[o + 1] = y; p[o + 2] = z; p[o + 3] = x + 0.04; p[o + 4] = y + Math.max(0, len); p[o + 5] = z; }
+  LRAIN.geometry.attributes.position.needsUpdate = true; LRAIN.visible = n > 0;
 }
-const shootArc = (b, p0, p1, u, h = 4) => { b.position.copy(p0).lerp(p1, u); b.position.y += Math.sin(Math.PI * u) * h; b.userData.ball.rotation.x = u * 12; return b; };
-const crowd = (lt, k = 1) => { REF.crowdW.userData.setPose(lt + 3, k); REF.crowdE.userData.setPose(lt, k); };
-const street = (lt, s = 1, mode = "dribble") => { // townsfolk all dribbling along the road
-  const lanes = [[-14, -2.2], [-9, 1.8], [-4, -1.4], [2, 2.4], [7, -2.6], [12, 1.2], [17, -1.0], [22, 2.0]];
-  townies.forEach((p, i) => { const [x, z] = lanes[i]; put(p, "town", x + lt * 2.2, 0.03, z, Math.PI / 2, (i % 3 === 1 ? 0.8 : 1) * s); walk(p, lt + i * 0.3, 0.8); dribble(p, ball(), lt + i * 0.17, 2.4); p.face({ eyes: "happy", mouth: "grin" }); });
-};
+let LIST = [];
+// a small cloud pops above a character's head; returns the cloud
+function popCloud(ch, lt, t0 = 0, s = 0.55, dy = 3.4, dx = 0) { const cl = cloud(); const h = headC(ch); const k = eout(clamp((lt - t0) / 0.25, 0, 1)); cl.scale.setScalar(Math.max(0.001, s * k * (1 + 0.12 * Math.sin(clamp((lt - t0) / 0.25, 0, 1) * Math.PI)))); cl.position.set(h.x + dx, h.y + dy * ch.scale + Math.sin(lt * 2) * 0.08, h.z); if (lt >= t0 + 0.12) LIST.push({ cl, ground: ch.root.position.y }); return cl; }
+// umbrella held in the right hand
+function holdUmb(ch, u, s = 1) { ch.arms[1].rotation.set(-1.25, 0, -0.1); ch.root.updateMatrixWorld(true); const h = handOf(ch); u.scale.setScalar(s); u.position.set(h.x - 0, h.y - 0.6 * s, h.z); return u; }
+// sitting: hips on a seat at height sy (world)
+function sit(ch, set, x, sy, z, ry) { put(ch, set, x, sy - 1.5, z, ry); ch.legs[0].rotation.x = ch.legs[1].rotation.x = -Math.PI / 2 + 0.05; }
+// kneeling: shins flat behind
+function kneel(ch) { ch.root.position.y -= 1.5; ch.legs[0].rotation.x = ch.legs[1].rotation.x = Math.PI / 2; }
+function dance(ch, t, k = 0) { const p = t * 6 + k; ch.arms[0].rotation.set(-2.6 + Math.sin(p) * 0.5, 0, -0.3); ch.arms[1].rotation.set(-2.6 - Math.sin(p) * 0.5, 0, 0.3); ch.hips.position.y = 2 + Math.abs(Math.sin(p)) * 0.35; ch.root.rotation.y += Math.sin(p * 0.5) * 0.4; ch.legs[0].rotation.x = Math.sin(p) * 0.3; ch.legs[1].rotation.x = -Math.sin(p) * 0.3; }
+function swimDog(set, x, wy, z, ry, t) { dog.visible = true; dog.position.set(X[set] + x, wy - 2.35, z); dog.rotation.y = ry; dog.userData.legs.forEach((l, i) => (l.rotation.x = Math.sin(t * 9 + i * 1.6) * 0.8)); dog.userData.head.rotation.x = -0.25; }
+function rowBoat(set, x, wy, z, ry, ch, t) { BOAT.visible = true; BOAT.position.set(X[set] + x, wy - 0.75 + Math.sin(t * 2.2) * 0.06, z); BOAT.rotation.set(Math.sin(t * 1.7) * 0.03, ry, Math.sin(t * 2.2) * 0.03); BOAT.updateMatrixWorld(true);
+  const seat = BOAT.localToWorld(new THREE.Vector3(-1.25, BOAT.userData.seatY, 0)); ch.root.visible = true; ch.root.position.set(seat.x, seat.y - 1.5, seat.z); ch.root.rotation.y = ry + Math.PI / 2; ch.scale = 1;
+  ch.legs[0].rotation.x = ch.legs[1].rotation.x = -Math.PI / 2 + 0.1; const r = Math.sin(t * 4.5); ch.arms[0].rotation.set(-1.3 + r * 0.45, 0, -0.5); ch.arms[1].rotation.set(-1.3 + r * 0.45, 0, 0.5); BOAT.userData.oars.forEach((o, i) => (o.rotation.y = (i ? -1 : 1) * r * 0.45)); }
+const flood = (set, y) => SETS[set].userData.setFlood && SETS[set].userData.setFlood(y);
+const crowdTown = (lt, fn) => { const spots = [[-6, 2.6], [-3, 3.6], [0, 2.4], [3, 3.8], [6, 2.8], [-4.5, 5.4], [1.5, 5.6], [5, 5.2]]; townies.forEach((p, i) => { const [x, z] = spots[i]; fn(p, i, x, z); }); };
 
 // ===================== P1 =====================
-// 1 — "In this town": aerial town, everybody dribbling, grandma leads the street
-S(0, "town", "day", 50, Cm("town", [8, 21, 13], [5, 0, -3], [11, 19, 12], [8, 0, -3]), (lt) => {
-  street(lt); put(grandma, "town", 4 + lt * 2.2, 0.03, 0, Math.PI / 2); walk(grandma, lt, 0.8); dribble(grandma, ball(), lt, 2.4); grandma.face({ eyes: "happy", mouth: "grin" });
+// 1 — "In this town": aerial town, a dark cloud follows HUSS down the street, rain under it
+S(0, "town", "day", 48, Cm("town", [-10, 11, 13], [-18, 2.5, 0], [-11, 10, 12], [-16, 2.5, 0]), (lt) => {
+  put(hero, "town", -22 + lt * 2.6, 0.03, 0.8, Math.PI / 2, 0.8); walk(hero, lt, 0.8); dribble(hero, ball(), lt, 2.6); hero.face({ eyes: "happy", mouth: "grin" });
+  popCloud(hero, 1, 0, 0.8, 3.6);
+  [[-30, -2.6, 0], [-12, -2.8, 1], [-6, 2.6, 2], [-26, 3.0, 3]].forEach(([x, z, i]) => { const p = townies[i]; put(p, "town", x - lt * 1.5, 0.03, z, -Math.PI / 2); walk(p, lt + i, 0.7); holdUmb(p, umb()); });
 });
-// 2 — "grandma": close on grandma, smirk, dribbling on her driveway
-S(c("grandma") - 0.1, "yard", "day", 40, F(grandma, { d: 6.0, d1: 5.4, yaw: 0.35, dy: -0.6, ly: -1.6 }), (lt) => {
-  put(grandma, "yard", 10, 0, 0, -0.15); dribble(grandma, ball(), lt, 2.6); grandma.face({ eyes: "squint", mouth: "smirk", brows: "angry" }); idle(grandma, lt);
+// 2 — "every huss makes it rain": HUSS slams the ball, a cloud pops over his beanie
+S(c("every") - 0.06, "town", "day", 42, F(hero, { d: 6.8, d1: 6.2, yaw: 0.3, dy: -0.4, ly: 1.4 }), (lt) => {
+  put(hero, "town", -20, 0.03, 1.5, 0.2, 0.8); dribble(hero, ball(), lt, 3.0); hero.face({ eyes: "squint", mouth: "grin" }); popCloud(hero, lt, 0.15, 0.6, 3.2);
 });
-// 3 — "is the best hooper": grandma dunks at the outdoor court
-S(c("best") - 0.08, "court", "day", 46, Cm("court", [7.5, 6, -9], [0, 8, -20.5], [6.5, 6.8, -10.5], [0, 8.6, -20.5]), (lt, d) => {
-  const j = Math.sin(Math.min(1, lt / d) * Math.PI); put(grandma, "court", 0, j * 4.6, -18.3, Math.PI); grandma.arms[1].rotation.set(-3.0, 0, 0.1); grandma.arms[0].rotation.set(-0.6, 0, -0.4); grandma.legs[0].rotation.x = 0.4; grandma.legs[1].rotation.x = -0.3; grandma.face({ eyes: "happy", mouth: "grin" });
-  const h = handOf(grandma); const b = ball(); b.position.set(h.x, h.y - 0.62, h.z);
+// 3 — "rain": rain pours on HUSS only, the sun shines on everyone else
+S(c("rain") - 0.06, "town", "day", 46, F(hero, { d: 7.6, d1: 7.0, yaw: 0.55, dy: -0.2, ly: 0.8 }), (lt) => {
+  put(hero, "town", -20, 0.03, 1.5, 0.2, 0.8); dribble(hero, ball(), lt, 2.4); hero.face({ eyes: "squint", mouth: "smile", look: [0, -0.5] }); popCloud(hero, 1, 0, 0.75, 3.4);
+  put(townies[1], "town", -15, 0.03, -2.8, -0.6); idle(townies[1], lt); townies[1].face({ eyes: "wide", mouth: "o" });
 });
-// 4-6 — HUSS x3: HUSS dribbling, quick angles
-for (const [k, n] of [[0, 1], [1, 2], [2, 3]]) S(c("huss", n) - 0.06, "court", "day", 40 + k * 6, F(hero, { d: [3.2, 4.4, 3.6][k], yaw: [0.5, -0.6, 0.15][k], dy: [-0.4, 0.4, 1.4][k], ly: -0.9 }), (lt) => {
+// 4-6 — HUSS x3 on the court: one more cloud each time
+for (const [k, n] of [[0, 2], [1, 3], [2, 4]]) S(c("huss", n) - 0.06, "court", "day", 40 + k * 5, F(hero, { d: [6.6, 7.6, 8.6][k], yaw: [0.5, -0.6, 0.15][k], dy: [0.2, 0.8, 1.6][k], ly: 1.4 }), (lt) => {
   put(hero, "court", 0, 0, 4, [0.3, -0.4, 0][k], 0.8); dribble(hero, ball(), lt + k * 0.2, 3.0, k === 1 ? -1 : 1); hero.face({ eyes: "squint", mouth: "grin" }); hero.hips.position.y = 2 - 0.12;
+  for (let j = 0; j <= k; j++) popCloud(hero, j === k ? lt : 1, 0.05, 0.5, 3.0 + j * 0.5, (j - k / 2) * 2.4);
 });
-// 7 — "You see, I'm the best dribbler in town": HUSS talks to camera, dribbling
-S(c("you") - 0.05, "town", "day", 40, F(hero, { d: 5.6, d1: 5.0, yaw: 0.25, dy: -0.4, ly: -1.4 }), (lt) => {
-  put(hero, "town", -20, 0.03, 1.5, 0.15, 0.8); dribble(hero, ball(), lt, 2.6); talk(hero, lt, { eyes: "happy", mouth: "smile" }); idle(hero, lt);
+// 7 — "You see, I'm the best dribbler in town": sunny court, HUSS talks to camera
+S(c("you") - 0.05, "court", "day", 42, F(hero, { d: 5.8, d1: 5.2, yaw: 0.25, dy: -0.4, ly: -1.4 }), (lt) => {
+  put(hero, "court", 0, 0, 4, 0.15, 0.8); dribble(hero, ball(), lt, 2.6); talk(hero, lt, { eyes: "happy", mouth: "smile" }); idle(hero, lt);
 });
-// 8 — "dribbler in town": fast between-the-legs dribble, wide
-S(c("dribbler") - 0.05, "court", "day", 44, Cm("court", [-9, 5.5, 14], [0, 2.4, 3], [-7, 5, 12], [0, 2.4, 3]), (lt) => {
-  put(hero, "court", Math.sin(lt * 3) * 1.5, 0, 3, -0.5, 0.8); run(hero, lt, 1.2); dribble(hero, ball(), lt, 4.2, Math.sin(lt * 3) > 0 ? 1 : -1); hero.face({ eyes: "squint", mouth: "grin" });
+// 8 — "dribbler in town": crossover, low angle, friends cheering on the bench
+S(c("dribbler") - 0.05, "court", "day", 46, Cm("court", [-8, 3.2, 13], [0, 2.6, 3], [-6, 3.0, 12], [0, 2.6, 3]), (lt) => {
+  put(hero, "court", 0, 0, 3, -0.6, 0.8); dribble(hero, ball(), lt, 3.2, Math.sin(lt * 6) > 0 ? 1 : -1); hero.face({ eyes: "squint", mouth: "grin", brows: "angry" });
+  put(friend, "court", -10, 0, 1, Math.PI / 2 - 0.4); friend.arms[0].rotation.set(-2.8, 0, -0.2); friend.arms[1].rotation.set(-2.8 + Math.sin(lt * 10) * 0.2, 0, 0.2); friend.face({ eyes: "happy", mouth: "laugh" });
 });
-// 9 — "Everybody says I dribble too much": friends roll their eyes around HUSS
-S(c("everybody") - 0.06, "court", "day", 50, Cm("court", [0.5, 5.0, 17.5], [0, 3.0, 2.5], [0.2, 4.8, 16.5], [0, 3.0, 2.5]), (lt) => {
-  put(hero, "court", 0, 0, 3, 0, 0.8); dribble(hero, ball(), lt, 3.0); hero.face({ eyes: "happy", mouth: "grin" });
-  put(friend, "court", -3.4, 0, 2.2, 0.5); friend.face({ eyes: "squint", mouth: "flat", brows: "angry" }); friend.arms[0].rotation.set(-0.9, 0, 0.6); friend.arms[1].rotation.set(-0.9, 0, -0.6);
-  put(coach, "court", 3.5, 0, 2.0, -0.5); talk(coach, lt, { eyes: "squint", mouth: "frown", brows: "angry" }, "open"); coach.arms[1].rotation.set(-1.4 + Math.sin(lt * 8) * 0.2, 0, -0.2);
-  return [{ who: coach, text: "Just SHOOT!", at: 0.15, size: 42 }];
+// 9 — "But every time I...": HUSS freezes, ball in hand, worried look up
+S(c("but") - 0.05, "court", "day", 40, F(hero, { d: 4.4, d1: 4.0, yaw: -0.2, dy: -0.3, ly: -0.6 }), (lt) => {
+  put(hero, "court", 0, 0, 4, 0.1, 0.8); hero.arms[1].rotation.set(-1.0, 0, 0.1); const h = handOf(hero); const b = ball(); b.position.set(h.x, h.y - 1.2, h.z + 0.2); hero.face({ eyes: "open", mouth: "flat", look: [0, 0.8], brows: "up" }); idle(hero, lt);
 });
-// 10 — "but grandma is different": grandma on her porch, sunglasses-free smirk, slow push-in
-S(c("but") - 0.06, "yard", "day", 50, F(grandma, { d: 8.5, d1: 7.8, yaw: -0.45, dy: 0.2, ly: -1.4 }), (lt) => {
-  const h = REF.gHouse.position; put(grandma, "yard", h.x - 2.6, 1.1, h.z + 5.0, 0); grandma.face({ eyes: "squint", mouth: "smirk", brows: "up" }); idle(grandma, lt);
-  CANE.grandma.visible = true; grandma.arms[1].rotation.set(-0.35, 0, 0.12);
+// 10 — "huss": one bounce
+S(c("huss", 5) - 0.05, "court", "day", 50, Cm("court", [5, 1.0, 9], [0, 1.4, 3.4], [4.6, 1.0, 8.6], [0, 1.6, 3.4]), (lt) => {
+  put(hero, "court", 0, 0, 4, 0.5, 0.8); dribble(hero, ball(), lt + 0.25, 2.2); hero.face({ eyes: "squint", mouth: "grin" });
 });
-// 11 — "She dribbles with her cane"
-S(c("she") - 0.06, "yard", "day", 46, Cm("yard", [12, 4.2, 9.5], [2.6, 2.0, 3.6], [11.2, 4.0, 8.8], [2.6, 2.0, 3.6]), (lt) => {
-  put(grandma, "yard", 2, 0, 2.5, 0.25); caneDribble(grandma, CANE.grandma, ball(), lt, 2.2); grandma.face({ eyes: "happy", mouth: "grin" });
+// 11 — "a little cloud pops up": cute small cloud pops over his head
+S(c("little") - 0.05, "court", "day", 38, F(hero, { d: 3.8, d1: 3.6, yaw: 0.1, dy: 1.6, ly: 1.4 }), (lt) => {
+  put(hero, "court", 0, 0, 4, 0.1, 0.8); hero.face({ eyes: "wide", mouth: "o", look: [0, 1] }); const b = ball(); const h = handOf(hero); b.position.set(h.x, h.y - 1.2, h.z);
+  popCloud(hero, lt, 0.4, 0.42, 2.6);
 });
-// 12 — "She crosses up the dog": crossover, the dog spins and falls
-S(c("she", 2) - 0.06, "yard", "morning", 44, Cm("yard", [8, 4.6, 13], [-1, 2.0, 3], [7.4, 4.4, 12.2], [-1, 2.0, 3]), (lt, d) => {
-  const side = lt < 0.45 ? 1 : -1; put(grandma, "yard", lerp(0.8, -2.4, seg(lt, 0.35, 0.4)), 0, 2.6, 0); run(grandma, lt, 0.8); dribble(grandma, ball(), lt, 3.0, side); grandma.face({ eyes: "squint", mouth: "smirk" });
-  dog.visible = true; dog.position.set(X.yard - 2.6, 0, 5.0); dog.rotation.set(0, Math.PI * 0.85 + lerp(0, 2.4, eio(seg(lt, 0.35, 0.5))), lerp(0, 1.45, eio(seg(lt, 0.8, 0.35)))); dog.position.y = lerp(0, 0.6, seg(lt, 0.8, 0.35)); dog.userData.head.rotation.x = 0.2; dog.userData.tail.rotation.z = Math.sin(lt * 18) * 0.6;
+// 12 — "And then it rains": rain on HUSS only, he's soaked
+S(c("and") - 0.05, "court", "day", 42, F(hero, { d: 5.4, d1: 5.0, yaw: 0.35, dy: 0.6, ly: 0.2 }), (lt) => {
+  put(hero, "court", 0, 0, 4, 0.1, 0.8); hero.face({ eyes: "closed", mouth: "flat", brows: "sad" }); hero.arms[0].rotation.z = -0.1; const b = ball(); const h = handOf(hero); b.position.set(h.x, h.y - 1.2, h.z);
+  popCloud(hero, 1, 0, 0.6, 2.8);
 });
-// 13 — "every morning": sunrise wide of the yard, grandma already dribbling, dog dizzy
-S(c("every") - 0.06, "yard", "morning", 50, Cm("yard", [-12, 8, 16], [2, 2, -2], [-10.5, 7.4, 14.5], [2, 2, -2]), (lt) => {
-  put(grandma, "yard", 3, 0, 1, 0.6); dribble(grandma, ball(), lt, 2.4); grandma.face({ eyes: "happy", mouth: "grin" });
-  dog.visible = true; dog.position.set(X.yard - 1.5, 0.6, 3.5); dog.rotation.set(0, 0.6, 1.45); dog.userData.head.rotation.x = 0.2;
+// 13 — "everywhere": aerial town in the rain, puddles, everybody under umbrellas
+S(c("everywhere") - 0.06, "town", "rain", 50, Cm("town", [10, 24, 24], [0, 0, 0], [6, 20, 22], [0, 0, 0]), (lt) => {
+  flood("town", 0.08); rainBox(X.town, 0, 0, lt, 1, 70, 50, 34);
+  const L2 = [[-14, -2.6], [-8, 2.2], [-2, -2.9], [4, 2.6], [10, -2.4], [16, 2.0]];
+  L2.forEach(([x, z], i) => { const p = townies[i]; put(p, "town", x + (i % 2 ? -1 : 1) * lt * 2, 0.03, z, (i % 2 ? -1 : 1) * Math.PI / 2); run(p, lt + i); holdUmb(p, umb()); });
 });
-// 14 — "She dunks over the mailbox": takeoff from the road, over the mailbox, dunk on the driveway hoop
-S(c("she", 3) - 0.06, "yard", "morning", 54, Cm("yard", [25, 6.0, -1.5], [7.5, 5.0, -1.5], [24, 6.2, -1.8], [8.2, 5.6, -2.5]), (lt, d) => {
-  const u = clamp(lt / 0.62, 0, 1), z = lerp(6.5, -7.2, u), x = lerp(6.6, 9.8, u), y = 5.6 * Math.sin(Math.min(1, u * 1.12) * Math.PI / 2);
-  put(grandma, "yard", x, y, z, Math.PI); grandma.legs[0].rotation.x = 0.5; grandma.legs[1].rotation.x = -0.4; grandma.arms[0].rotation.set(-0.8, 0, -0.4); grandma.arms[1].rotation.set(-2.6 - 0.4 * u, 0, 0.1); grandma.face({ eyes: "squint", mouth: "grin", brows: "angry" });
-  const r = REF.yardRim, b = ball(), k = seg(lt, 0.62, 0.3);
-  if (k <= 0) { const h = handOf(grandma); b.position.set(h.x, h.y - 0.62, h.z); }
-  else { b.position.set(X.yard + r.x, r.y - 0.5 - k * k * 9.4, r.z); if (b.position.y < 0) b.position.y = 0; }
+// ---- the escalation ----
+// 14 — "Mom's laundry never dries": mom at the clothesline in the rain, clothes dripping
+S(c("mom's") - 0.06, "yard", "rain", 44, Cm("yard", [-1, 5.6, 9], [-8, 4.0, -4.5], [-1.6, 5.4, 8.2], [-8, 4.0, -4.5]), (lt) => {
+  rainBox(X.yard - 6, 0, 0, lt, 0.9, 40, 30, 26); flood("yard", 0.05);
+  put(mom, "yard", -6.5, 0, -2.6, 0.4); mom.arms[0].rotation.set(-0.2, 0, -0.9); mom.arms[1].rotation.set(-0.2, 0, 0.9); mom.face({ eyes: "sad", mouth: "frown", brows: "angry" }); idle(mom, lt);
+  REF.clothes.userData.cloth.forEach((cl, i) => (cl.rotation.z = Math.sin(lt * 3 + i) * 0.06));
+  return [{ who: mom, text: "STILL WET?!", at: 0.3 }];
 });
-// 15 — "before breakfast": kitchen, grandma at the table with her cereal, ball on the chair
-S(c("before") - 0.06, "kitchen", "morning", 46, Cm("kitchen", [11.5, 5.8, 11.4], [5.2, 3.2, 6.8], [11.1, 5.6, 11.0], [5.2, 3.2, 6.8]), (lt) => {
-  put(grandma, "kitchen", 5.8, 0, 7.4, 0.94); grandma.face({ eyes: "happy", mouth: "grin" }); grandma.arms[1].rotation.set(-1.3 + Math.sin(lt * 6) * 0.15, 0, 0); idle(grandma, lt);
-  const b = ball(); b.position.set(X.kitchen + 7.6, 0, 6.0);
-  return [{ who: grandma, text: "Just a warm-up.", at: 0.15, size: 42 }];
+// 15 — "The mailman delivers by boat now": flooded street, mailman rowing, letter to a mailbox
+S(c("the", 2) - 0.06, "town", "rain", 46, Cm("town", [-2, 6, 12], [-8, 2.0, 0], [0, 5.6, 11], [-5, 2.0, 0]), (lt) => {
+  const wy = 1.4; flood("town", wy); rainBox(X.town - 6, 2, wy, lt, 1, 40, 30, 24);
+  rowBoat("town", -10 + lt * 1.6, wy, 0.5, 0, mailman, lt); mailman.face({ eyes: "happy", mouth: "smile" });
+  mailman.arms[1].rotation.set(-1.6, 0, 0.2); mailman.root.updateMatrixWorld(true); const h = handOf(mailman); LETTER.visible = true; LETTER.position.set(h.x, h.y + 0.1, h.z); LETTER.rotation.set(0, 0, 0);
 });
-// 16 — "Coach tried to guard her once": defensive stance, empty gym
-S(c("coach") - 0.08, "gym", "day", 44, Cm("gym", [9, 4.6, 14], [0, 3, 2.6], [8.4, 4.4, 13.2], [0, 3, 2.6]), (lt) => {
-  put(coach, "gym", 0, 0, 0.8, Math.PI); coach.face({ eyes: "squint", mouth: "flat", brows: "angry" }); coach.hips.position.y = 1.75; coach.legs[0].rotation.z = -0.25; coach.legs[1].rotation.z = 0.25; coach.arms[0].rotation.set(-0.3, 0, -1.2); coach.arms[1].rotation.set(-0.3, 0, 1.2); coach.root.position.x = X.gym + Math.sin(lt * 5) * 0.4;
-  put(gpro, "gym", 0, 0, 4.4, 0); dribble(gpro, ball(), lt, 2.4); gpro.face({ eyes: "squint", mouth: "smirk" });
+// 16 — "The teacher teaches in a raincoat": rain inside the classroom, a cloud under the ceiling
+S(c("the", 3) - 0.06, "class", "day", 50, Cm("class", [9, 8.5, 13], [-1, 4.2, -5], [8.4, 8.2, 12.2], [-1, 4.2, -5]), (lt) => {
+  put(teacherR, "class", 2.5, 0, -8.6, 0.3); teacherR.arms[1].rotation.set(-2.2, 0, -0.3); talk(teacherR, lt, { eyes: "happy", mouth: "smile" }); idle(teacherR, lt);
+  [[-8, 0], [0, 0], [8, 0], [-8, 6], [0, 6], [8, 6]].forEach(([x, z], i) => { const p = townies[i]; sit(p, "class", x, 1.95, z + 1.8, Math.PI); p.arms[0].rotation.set(-1.4, 0, 0.1); p.arms[1].rotation.set(-1.4, 0, -0.1); p.face({ eyes: "squint", mouth: "flat" }); });
+  const cl1 = cloud(); cl1.scale.setScalar(1.4); cl1.position.set(X.class - 3, 8.2, -2); const cl2 = cloud(); cl2.scale.setScalar(1.2); cl2.position.set(X.class + 5, 8.6, 3);
+  LIST.push({ cl: cl1, ground: 0 }, { cl: cl2, ground: 0 });
 });
-// 17 — "He's still on the floor": coach flat on his back, dizzy, grandma walks away
-S(c("he's") - 0.06, "gym", "day", 46, Cm("gym", [7, 9, 6], [-0.5, 0.6, -2.4], [6.4, 8.6, 5.4], [-0.5, 0.6, -2.4]), (lt) => {
-  put(coach, "gym", 0, 0.5, 0, 0); coach.root.rotation.x = -Math.PI / 2; coach.face({ eyes: "closed", mouth: "wobble", brows: "sad" }); coach.arms[0].rotation.set(0, 0, -0.7); coach.arms[1].rotation.set(0, 0, 0.7);
-  put(gpro, "gym", -2.5 - lt * 1.6, 0, 3.5, -Math.PI / 2); walk(gpro, lt, 0.8); dribble(gpro, ball(), lt, 2.4); gpro.face({ eyes: "happy", mouth: "smile" });
-  return [{ fixed: [540, 700], text: "x_x", at: 0.2, size: 56 }];
+// 17 — "raincoat": close on the teacher, dripping, happy
+S(c("raincoat") - 0.05, "class", "day", 40, F(teacherR, { d: 4.8, d1: 4.3, yaw: 0.3, dy: -0.2, ly: -0.8 }), (lt) => {
+  put(teacherR, "class", 2.5, 0, -8.6, 0.3); teacherR.arms[1].rotation.set(-2.2, 0, -0.3); teacherR.face({ eyes: "happy", mouth: "grin" }); idle(teacherR, lt);
+  const cl1 = cloud(); cl1.scale.setScalar(1.1); cl1.position.set(X.class + 2.5, 8.6, -8); LIST.push({ cl: cl1, ground: 0 });
 });
-// 18 — "The mayor even gave her the key to the gym"
-S(c("the", 6) - 0.04, "gym", "day", 46, Cm("gym", [-1, 5.4, 17], [-1, 4.2, 4], [-1, 5.2, 16], [-1, 4.2, 4]), (lt) => {
-  put(mayor, "gym", -3.4, 0, 4, Math.PI / 2 - 0.3); mayor.face({ eyes: "happy", mouth: "grin" }); mayor.arms[1].rotation.set(-1.45, 0, 0);
-  put(gpro, "gym", 1.4, 0, 4, -Math.PI / 2 + 0.3); gpro.face({ eyes: "sparkle", mouth: "laugh" }); gpro.arms[0].rotation.set(-1.4, 0, 0);
-  const h = handOf(mayor); KEY.visible = true; KEY.position.set(h.x + 1.05, h.y - 0.1, h.z + 0.33); KEY.rotation.set(0, -0.3, 0);
-  crowd(lt, 0);
+// 18 — "The dog learned how to swim": dog paddling down the flooded street, ball floating
+S(c("the", 4) - 0.06, "town", "rain", 44, Cm("town", [8, 4.5, 9], [0, 1.4, 0], [7, 4.2, 8], [1.5, 1.4, 0]), (lt) => {
+  const wy = 1.4; flood("town", wy); rainBox(X.town, 2, wy, lt, 1, 36, 30, 24);
+  swimDog("town", -1 + lt * 1.4, wy, 0.6, Math.PI / 2, lt); const b = ball(); b.position.set(X.town + 3.4 + lt * 1.4, wy - 0.45 + Math.sin(lt * 3) * 0.08, 0.2);
 });
-// 19 — "key": close on the giant gold key
-S(c("key") - 0.06, "gym", "day", 36, (u) => { const k = KEY.position; return { pos: k.clone().add(V(0.4, 1.0, 8.5 - u * 0.8)), look: k.clone() }; }, (lt) => {
-  put(mayor, "gym", -3.4, 0, 4, Math.PI / 2 - 0.3); mayor.arms[1].rotation.set(-1.45, 0, 0); mayor.face({ eyes: "happy", mouth: "grin" });
-  put(gpro, "gym", 1.4, 0, 4, -Math.PI / 2 + 0.3); gpro.arms[0].rotation.set(-1.4, 0, 0); gpro.face({ eyes: "sparkle", mouth: "laugh" });
-  const h = handOf(mayor); KEY.visible = true; KEY.position.set(h.x + 1.05, h.y - 0.1 + Math.sin(lt * 3) * 0.05, h.z + 0.33); KEY.rotation.set(0, -0.3, Math.sin(lt * 2) * 0.05);
+// 19 — "Coach bought a giant umbrella": the whole team under one giant umbrella
+S(c("coach") - 0.06, "court", "rain", 50, Cm("court", [12, 3.2, 20], [0, 6, 2], [10, 4.4, 17], [0, 8, 2]), (lt) => {
+  rainBox(X.court, 2, 0, lt, 1, 46, 40, 30); flood("court", 0.05);
+  put(coach, "court", 0, 0, 2, 0.2); coach.face({ eyes: "happy", mouth: "smirk" }); holdUmb(coach, umb(), 3.0);
+  [[-3.2, 0.6, friend], [3.0, 0.8, townies[3]], [-1.8, 4.2, townies[5]], [2.2, 4.4, townies[1]]].forEach(([x, z, p], i) => { put(p, "court", x, 0, z, 0.3 - i * 0.2); idle(p, lt + i); p.face({ eyes: "happy", mouth: "smile" }); });
 });
-// 20-21 — HUSS HUSS: HUSS practising alone, determined
-for (const [k, n] of [[0, 4], [1, 5]]) S(c("huss", n) - 0.06, "gym", "day", 42, F(hero, { d: [3.4, 4.0][k], yaw: [0.6, -0.5][k], dy: [-0.5, 0.6][k], ly: -0.9 }), (lt) => {
-  put(hero, "gym", 4, 0, 8, [0.4, -0.4][k], 0.8); dribble(hero, ball(), lt + k * 0.3, 3.2, k ? -1 : 1); hero.face({ eyes: "squint", mouth: "smirk", brows: "angry" }); hero.hips.position.y = 1.88;
+// 20 — "The mayor's car is a fish tank": fish swimming inside the mayor's car
+S(c("the", 5) - 0.06, "town", "rain", 44, Cm("town", [18, 4.6, 12], [14, 2.6, 2.2], [17, 4.4, 11], [14, 2.8, 2.2]), (lt) => {
+  rainBox(X.town + 14, 4, 0, lt, 0.9, 36, 30, 24); flood("town", 0.08);
+  REF.carTank.visible = true; REF.carTank.userData.fish.forEach((f, i) => { f.position.x = -1.6 + ((lt * 0.8 + i * 1.1) % 3.2); f.rotation.y = 0; });
+  put(mayor, "town", 18.5, 0.03, 5.2, -0.5); mayor.face({ eyes: "wide", mouth: "o", brows: "up" }); mayor.arms[0].rotation.set(-0.3, 0, -1.2); mayor.arms[1].rotation.set(-0.3, 0, 1.2); holdUmb(mayor, umb());
+});
+// 21 — "fish tank": close on the car window, fish swim past
+S(c("fish") - 0.05, "town", "rain", 36, Cm("town", [12.6, 3.2, 8.4], [13.5, 3.0, 2.2], [12.8, 3.2, 8.0], [13.5, 3.0, 2.2]), (lt) => {
+  rainBox(X.town + 13, 5, 0, lt, 0.6, 20, 16, 16);
+  REF.carTank.visible = true; REF.carTank.userData.fish.forEach((f, i) => { f.position.x = -1.8 + ((lt * 1.2 + i * 1.1) % 3.4); });
+});
+// 22-23 — "Huss! Huss!": HUSS dribbles in the downpour, laughing
+for (const [k, n] of [[0, 6], [1, 7]]) S(c("huss", n) - 0.06, "town", "rain", 42 + k * 6, F(hero, { d: [4.6, 6.4][k], yaw: [0.5, -0.5][k], dy: [-0.2, 1.4][k], ly: -0.4 }), (lt) => {
+  flood("town", 0.08); rainBox(X.town - 20, 1.5, 0, lt, 1, 30, 30, 24);
+  put(hero, "town", -20, 0.03, 1.5, [0.2, -0.3][k], 0.8); dribble(hero, ball(), lt + k * 0.3, 3.0); hero.face({ eyes: "happy", mouth: "laugh" });
 });
 
 // ===================== P2 =====================
-// 22 — "Then came the big game": packed gym at night
-S(c("then") - 0.08, "gym", "night", 52, Cm("gym", [18, 15, 30], [0, 3, -2], [15, 13.5, 26], [0, 3.5, -3]), (lt) => {
-  crowd(lt, 1); REF.scoreboard.userData.set(0, 0, 1, "8:00");
-  put(hero, "gym", 0, 0, 3, Math.PI, 0.8); put(gpro, "gym", 0, 0, -1, 0); dribble(gpro, ball(), lt, 2.2); idle(hero, lt);
-  put(ref, "gym", 4, 0, 1, -Math.PI / 2);
+// 24 — "So the town made a new rule": the mayor plants the NO HUSSING sign, townsfolk nod
+S(c("so") - 0.05, "town", "day", 46, Cm("town", [-17, 6, 14], [-26, 4, -4], [-18, 5.6, 13], [-26, 4.2, -4]), (lt) => {
+  REF.noSign.visible = true; put(mayor, "town", -22.6, 0.03, -4.2, -0.4); talk(mayor, lt, { eyes: "squint", mouth: "frown", brows: "angry" }); mayor.arms[1].rotation.set(-1.8, 0, 0.6);
+  [[-29, -1], [-31.5, 0.4], [-27, 1.4]].forEach(([x, z], i) => { const p = townies[i + 2]; put(p, "town", x, 0.03, z, 0.6); p.face({ eyes: "squint", mouth: "flat", brows: "angry" }); p.neck.rotation.x = Math.sin(lt * 6 + i) * 0.15; });
 });
-// 23 — "Me against grandma": face-off over HUSS' shoulder
-S(c("me") - 0.06, "gym", "night", 40, (u) => { const p = headC(hero); return { pos: p.clone().add(V(3.0, 0.2, 3.8 - u * 0.4)), look: headC(gpro).add(V(0, -1.4, 0)) }; }, (lt) => {
-  crowd(lt, 0.4); put(hero, "gym", 0, 0, 2.6, Math.PI, 0.8); hero.face({ eyes: "squint", mouth: "smirk", brows: "angry" }); dribble(hero, ball(), lt, 2.6);
-  put(gpro, "gym", 0, 0, -1.6, 0); gpro.face({ eyes: "squint", mouth: "smirk", brows: "angry" }); gpro.hips.position.y = 1.8; gpro.arms[0].rotation.set(-0.4, 0, -0.9); gpro.arms[1].rotation.set(-0.4, 0, 0.9);
+// 25 — "No hussing, ever": close on the sign, the mayor points at it
+S(c("no") - 0.05, "town", "day", 40, Cm("town", [-23.4, 6.4, 4.2], [-26, 6.0, -6], [-23.6, 6.3, 3.6], [-26, 6.0, -6]), (lt) => {
+  REF.noSign.visible = true; put(mayor, "town", -22.6, 0.03, -4.2, -0.4); mayor.face({ eyes: "squint", mouth: "frown", brows: "angry" }); mayor.arms[1].rotation.set(-1.8, 0, 0.6);
 });
-// 24 — "One on one": side two-shot, low
-S(c("one") - 0.06, "gym", "night", 44, Cm("gym", [15, 3.4, 0.5], [0, 2.8, 0.5], [14, 3.2, 0.6], [0, 2.8, 0.5]), (lt) => {
-  crowd(lt, 0.6); put(hero, "gym", 0, 0, 2.6, Math.PI, 0.8); hero.face({ eyes: "squint", mouth: "smirk" }); dribble(hero, ball(), lt, 2.6, -1);
-  put(gpro, "gym", 0, 0, -1.6, 0); gpro.face({ eyes: "squint", mouth: "grin" }); gpro.hips.position.y = 1.8; gpro.arms[0].rotation.set(-0.4, 0, -0.9); gpro.arms[1].rotation.set(-0.4, 0, 0.9);
+// 26 — "ever": HUSS shocked
+S(c("ever") - 0.04, "town", "day", 38, F(hero, { d: 3.6, d1: 3.3, yaw: 0.1, dy: 0.0, ly: -0.2 }), (lt) => {
+  put(hero, "town", -20, 0.03, 1.5, -0.2, 0.8); hero.face({ eyes: "wide", mouth: "o", brows: "up" }); const b = ball(); const h = handOf(hero); b.position.set(h.x, h.y - 1.2, h.z);
 });
-// 25 — "The whole town came to watch": crowd wide
-S(c("the", 10) - 0.06, "gym", "night", 50, Cm("gym", [10, 9, 14], [-22, 6, 0], [8.5, 8.4, 12], [-22, 6, -3]), (lt) => {
-  crowd(lt * 1.3, 1);
-  put(mayor, "gym", -15.5, 0, -2, Math.PI / 2); mayor.face({ eyes: "happy", mouth: "laugh" }); mayor.arms[1].rotation.set(-2.8 + Math.sin(lt * 9) * 0.3, 0, 0.2);
-  put(teacher, "gym", -15.5, 0, 1.5, Math.PI / 2); teacher.face({ eyes: "happy", mouth: "grin" }); teacher.arms[0].rotation.set(-2.8 + Math.sin(lt * 8) * 0.3, 0, -0.2);
+// 27 — "The mayor locked my ball in his office": mayor puts the ball in the safe and shuts it
+S(c("the", 7) - 0.06, "office", "day", 46, Cm("office", [3, 6.4, 4], [8.5, 2.2, -8.6], [3.6, 6.0, 3.0], [8.5, 2.0, -8.6]), (lt, d) => {
+  const u = clamp(lt / d, 0, 1); REF.safe.userData.open(lerp(1.4, 0, eio(seg(u, 0.45, 0.35))));
+  put(mayor, "office", 6.2, 0, -5.4, Math.PI - 0.5); mayor.face({ eyes: "squint", mouth: "smirk" }); mayor.arms[1].rotation.set(-1.4, 0, 0); mayor.arms[0].rotation.set(-0.8, 0, -0.2);
+  const b = ball(); if (u < 0.45) { const h = handOf(mayor); b.position.set(lerp(h.x, X.office + 8.5, eio(seg(u, 0.1, 0.3))), lerp(h.y - 1.25, 1.0, eio(seg(u, 0.1, 0.3))), lerp(h.z, -8.6, eio(seg(u, 0.1, 0.3)))); } else { b.position.set(X.office + 8.5, 1.0, -8.6); }
+  return [{ who: mayor, text: "MINE NOW.", at: 0.9 }];
 });
-// 26 — "Bro, she's ninety years old": friend in the front row
-S(c("bro") - 0.06, "gym", "night", 40, F(friend, { d: 6.2, d1: 5.6, yaw: 0.5, dy: -0.2, ly: -1.0 }), (lt) => {
-  crowd(lt, 0.5); put(friend, "gym", -15.5, 0, 0, Math.PI / 2); talk(friend, lt, { eyes: "wide", mouth: "o", brows: "up" }, "open"); friend.arms[1].rotation.set(-1.3, 0, -0.4);
-  return [{ who: friend, text: "Bro, she's 90!", at: 0.1, size: 44 }];
+// 28 — "The sun came out for a whole month": scorching sun, HUSS sits on the curb, bored
+S(c("the", 8) - 0.06, "town", "dry", 48, Cm("town", [-16, 2.4, 11], [-20, 7, -2], [-16.6, 2.2, 10.6], [-20, 8.6, -2]), (lt) => {
+  put(hero, "town", -20, -1.02, 1.5, 0.25, 0.8); hero.legs[0].rotation.x = hero.legs[1].rotation.x = -Math.PI / 2 + 0.05; hero.face({ eyes: "sad", mouth: "frown", tears: 0 }); hero.arms[0].rotation.set(-0.9, 0, 0.3); hero.arms[1].rotation.set(-0.9, 0, -0.3);
 });
-// 27 — "Then she scored": grandma's jump shot from deep
-S(c("then", 2) - 0.06, "gym", "night", 58, Cm("gym", [5, 5.5, 2], [-0.5, 5.5, -12], [4.6, 6, 1], [-0.5, 7, -14]), (lt, d) => {
-  crowd(lt, 0.4); put(gpro, "gym", 0, lerp(0, 1.2, Math.sin(Math.PI * seg(lt, 0, 0.5))), -9, Math.PI); gpro.arms[0].rotation.set(-2.9, 0, -0.1); gpro.arms[1].rotation.set(-2.9, 0, 0.1); gpro.face({ eyes: "squint", mouth: "smirk" });
-  const r = REF.gymRim, b = ball(), u = seg(lt, 0.12, 0.55);
-  if (u <= 0) { const h = handOf(gpro); b.position.set(h.x, h.y, h.z); } else if (u < 1) shootArc(b, handOf(gpro), V(X.gym + r.x, r.y + 0.2, r.z), u, 4.5); else b.position.set(X.gym + r.x, Math.max(0, r.y - (lt - 0.67) * 9), r.z);
+// 29 — "whole month": kitchen calendar, the days get crossed out
+S(c("whole") - 0.05, "kitchen", "day", 36, Cm("kitchen", [9.5, 6.4, -4.5], [9.5, 6.4, -11.9], [9.5, 6.4, -5.0], [9.5, 6.4, -11.9]), (lt, d) => {
+  REF.calendar.userData.set(Math.min(31, 1 + (lt / d) * 33));
 });
-// 28 — "ten in a row": scoreboard 0-10
-S(c("row") - 0.06, "gym", "night", 40, Cm("gym", [0, 16.5, 22], [0, 21.5, 0], [0, 16.8, 20.5], [0, 21.5, 0]), (lt) => {
-  crowd(lt, 1); REF.scoreboard.userData.set(0, Math.min(10, 7 + Math.floor(lt * 6)), 4, "7:55");
+// 30 — "Then everything dried up": aerial town, all yellow, the sun beating down
+S(c("then", 2) - 0.06, "town", "dry", 50, Cm("town", [12, 26, 26], [0, 0, -2], [8, 24, 24], [0, 0, -2]), (lt) => {
+  [[-10, -3], [4, 3], [14, -3]].forEach(([x, z], i) => { const p = townies[i]; put(p, "town", x, 0.03, z, i * 0.8); p.face({ eyes: "sad", mouth: "frown" }); p.hips.position.y = 2 - 0.15; p.neck.rotation.x = 0.4; });
 });
-// 29 — "The whole gym laughed at me": HAHAHA
-S(c("the", 11) - 0.06, "gym", "night", 44, Cm("gym", [8, 8, 10], [-24, 9, 2], [7, 7.6, 8.5], [-24, 9, 0]), (lt) => {
-  crowd(lt * 1.4, 1);
-  return [{ fixed: [540, 760], text: "HAHAHA", at: 0.1, size: 70 }];
+// 31 — "The grass turned yellow": low on the dry lawn, wilted flowers, farmer sad
+S(c("the", 9) - 0.06, "back", "dry", 46, Cm("back", [26, 3.2, 12], [22, 1.4, -2], [25, 3.0, 11], [22, 1.6, -2]), (lt) => {
+  REF.flowers.forEach((f) => f.userData.set(0)); REF.crops.userData.set(0); REF.pool.userData.set("sand"); REF.cactus.userData.face("sad");
+  put(farmer, "back", 23, 0.3, 3.2, 0.2); farmer.face({ eyes: "sad", mouth: "wobble", brows: "sad" }); farmer.arms[0].rotation.set(-0.2, 0, -0.5); farmer.arms[1].rotation.set(-0.2, 0, 0.5); idle(farmer, lt);
 });
-// 30 — "That's when I saw it": HUSS smirks
-S(c("that's") - 0.06, "gym", "night", 40, F(hero, { d: 5.2, d1: 4.6, yaw: 0.25, dy: 0.0, ly: -1.0 }), (lt) => {
-  crowd(lt, 0.3); put(hero, "gym", 0, 0, 2.6, Math.PI + 0.3, 0.8); hero.face({ eyes: "squint", mouth: "smirk", brows: "angry" }); idle(hero, lt);
-  const b = ball(); const h = handOf(hero); b.position.set(h.x, h.y - 1.2, h.z);
+// 32 — "The pool turned into sand": kid with a bucket and spade in the sandy pool
+S(c("the", 10) - 0.06, "back", "dry", 46, Cm("back", [9, 9, 10], [0, 1.6, -4], [8.4, 8.6, 9.2], [0, 1.6, -4]), (lt) => {
+  REF.flowers.forEach((f) => f.userData.set(0)); REF.crops.userData.set(0); REF.pool.userData.set("sand"); REF.cactus.userData.face("sad");
+  put(townies[4], "back", -1.5, 0.6, -4.5, 0.6, 0.8); townies[4].legs[0].rotation.x = townies[4].legs[1].rotation.x = -Math.PI / 2 + 0.05; townies[4].face({ eyes: "squint", mouth: "flat" }); townies[4].arms[1].rotation.set(-1.0 + Math.sin(lt * 8) * 0.3, 0, -0.2);
+  put(townies[6], "back", 2.5, 1.35, -3.5, -0.8, 0.85); townies[6].face({ eyes: "sad", mouth: "o" }); townies[6].arms[0].rotation.set(-0.3, 0, -0.4);
 });
-// 31 — "Grandma goes to bed at eight": grandma asleep in her bed, clock on 8
-S(c("grandma", 4) - 0.06, "bed", "night", 50, Cm("bed", [2.5, 11.5, 6], [9.5, 3.0, -5.5], [3.0, 11, 5.4], [9.5, 3.0, -5.5]), (lt) => {
-  const bb = new THREE.Box3().setFromObject(REF.bed), cx = (bb.min.x + bb.max.x) / 2; const top = topAt(REF.bed, cx, (bb.min.z + bb.max.z) / 2) ?? bb.max.y;
-  const fz = bb.min.z + 7.0; put(grandma, "bed", 0, 0, 0, 0); grandma.root.rotation.x = -Math.PI / 2; grandma.root.position.set(cx, top + 0.5, fz); grandma.face({ eyes: "closed", mouth: "o" });
-  return [{ who: grandma, text: "Zzz...", at: 0.2, size: 46 }];
+// 33 — "The fish moved out of the mayor's car": three fish hop away from the dry car
+S(c("the", 11) - 0.06, "town", "dry", 44, Cm("town", [24, 3.0, 9], [16, 1.6, 3.6], [23, 2.8, 8.6], [18, 1.6, 3.6]), (lt) => {
+  REF.carTank.visible = false;
+  FISH.forEach((f, i) => { const x = 16.5 + lt * 2.2 - i * 1.6, hop = Math.abs(Math.sin(lt * 7 + i)) * 0.9; f.visible = true; f.position.set(X.town + x, 0.5 + hop, 4.2 + i * 0.3); f.rotation.set(0, 0, Math.sin(lt * 7 + i) * 0.4); });
+  const sc = [0, 0, 0]; FISH.forEach((f) => (f.scale.setScalar(1)));
 });
-// 32 — "So I didn't shoot": HUSS holds the ball, shakes his head
-S(c("so") - 0.06, "gym", "night", 40, F(hero, { d: 5.6, d1: 5.0, yaw: -0.3, dy: -0.2, ly: -1.2 }), (lt) => {
-  crowd(lt, 0.3); put(hero, "gym", 0, 0, 2.6, Math.PI - 0.2, 0.8); hero.face({ eyes: "happy", mouth: "smirk" }); hero.neck.rotation.y = Math.sin(lt * 9) * 0.35;
-  hero.arms[0].rotation.set(-1.2, 0, 0.35); hero.arms[1].rotation.set(-1.2, 0, -0.35); hero.root.updateMatrixWorld(true);
-  const h = handOf(hero), h2 = handOf(hero, -1); const b = ball(); b.position.set((h.x + h2.x) / 2, (h.y + h2.y) / 2 - 0.9, (h.z + h2.z) / 2);
+// 34 — "Then the mayor came to my house": the mayor walks up the dry driveway, HUSS on the porch
+S(c("then", 3) - 0.06, "yard", "dry", 48, Cm("yard", [16, 5.6, 10], [6, 3, -4], [14.5, 5.2, 9], [5, 3, -4]), (lt) => {
+  put(hero, "yard", 2, 0.03, -6.2, 0.3, 0.8); hero.arms[0].rotation.set(-1.2, 0, 0.9); hero.arms[1].rotation.set(-1.2, 0, -0.9); hero.face({ eyes: "squint", mouth: "smirk" });
+  put(mayor, "yard", 9 - lt * 1.4, 0.03, 0.5 - lt * 2.0, -2.5); walk(mayor, lt, 0.8); mayor.face({ eyes: "sad", mouth: "wobble", brows: "sad", tears: 0.5 });
 });
-// 33 — "I just dribbled": slow dribble, grandma waits, clock 7:58 on the wall
-S(c("i", 4) - 0.06, "gym", "night", 48, Cm("gym", [10, 4.4, 0.4], [1, 2.8, 0.3], [9.4, 4.2, 0.4], [1, 2.8, 0.3]), (lt) => {
-  crowd(lt, 0.2); put(hero, "gym", 1, 0, 2, Math.PI, 0.8); dribble(hero, ball(), lt, 1.4); hero.face({ eyes: "happy", mouth: "smirk" });
-  put(gpro, "gym", 1, 0, -1.5, 0); gpro.face({ eyes: "squint", mouth: "flat" }); gpro.hips.position.y = 1.85; gpro.arms[0].rotation.set(-0.4, 0, -0.9); gpro.arms[1].rotation.set(-0.4, 0, 0.9);
-  REF.gymClock.userData.set(7, 58);
+// 35 — "crying, begging for water": mayor on his knees, tears, hands together
+S(c("crying") - 0.05, "yard", "dry", 44, Cm("yard", [7.5, 4.0, 3.0], [3.5, 2.2, -4.0], [7.0, 3.9, 2.4], [3.5, 2.2, -4.0]), (lt) => {
+  put(hero, "yard", 2, 0.03, -6.2, 0.3, 0.8); hero.arms[0].rotation.set(-1.2, 0, 0.9); hero.arms[1].rotation.set(-1.2, 0, -0.9); hero.face({ eyes: "squint", mouth: "smirk" });
+  put(mayor, "yard", 4.2, 0.03, -2.4, Math.PI + 0.55); kneel(mayor); mayor.arms[0].rotation.set(-1.7 + Math.sin(lt * 9) * 0.08, 0, 0.35); mayor.arms[1].rotation.set(-1.7 + Math.sin(lt * 9) * 0.08, 0, -0.35); mayor.face({ eyes: "sad", mouth: "wobble", brows: "sad", tears: 1 });
+  return [{ who: mayor, text: "Please... water!", at: 0.5 }];
 });
-// 34 — HUSS! "around the bench": HUSS circles the bench, grandma follows slower
-S(c("huss", 6) - 0.06, "gym", "night", 50, Cm("gym", [-2, 14, 24], [-14.2, 1.0, 8], [-2.6, 13.5, 23], [-14.2, 1.0, 8]), (lt) => {
-  crowd(lt, 0.5); const a = lt * 2.4; put(hero, "gym", -14.2 + Math.cos(a) * 2.6, 0, 8 + Math.sin(a) * 5.2, -a, 0.8); run(hero, lt); dribble(hero, ball(), lt, 3.0); hero.face({ eyes: "squint", mouth: "grin" });
-  const a2 = a - 1.1; put(gpro, "gym", -14.2 + Math.cos(a2) * 2.6, 0, 8 + Math.sin(a2) * 5.2, -a2, 1); walk(gpro, lt, 0.6); gpro.face({ eyes: "squint", mouth: "wobble", brows: "sad" });
+// 36 — "Bro, now you want rain?": close on HUSS, eyebrow up
+S(c("bro") - 0.05, "yard", "dry", 38, F(hero, { d: 4.0, d1: 3.6, yaw: -0.3, dy: -0.1, ly: -0.3 }), (lt) => {
+  put(hero, "yard", 2, 0.03, -6.2, 0.3, 0.8); hero.arms[0].rotation.set(-1.2, 0, 0.9); hero.arms[1].rotation.set(-1.2, 0, -0.9); talk(hero, lt, { eyes: "squint", mouth: "smirk", brows: "up" });
+  return [{ who: hero, text: "Now you want rain?", at: 0.5 }];
 });
-// 35 — HUSS! "behind the referee": HUSS hides behind the ref, grandma yawns
-S(c("huss", 7) - 0.06, "gym", "night", 50, Cm("gym", [4.5, 4.6, 13], [4.5, 2.6, 0], [4.5, 4.4, 12], [4.5, 2.6, 0]), (lt) => {
-  crowd(lt, 0.4); put(ref, "gym", 4, 0, 0, Math.PI / 2); ref.face({ eyes: "wide", mouth: "o", brows: "up" }); ref.arms[0].rotation.set(-0.3, 0, -0.3);
-  put(hero, "gym", 4 - 2.4, 0, 0.6 + Math.sin(lt * 4) * 0.8, Math.PI / 2, 0.8); dribble(hero, ball(), lt, 2.6); hero.face({ eyes: "squint", mouth: "grin" });
-  put(gpro, "gym", 7.5, 0, -1, -Math.PI / 2 - 0.4); gpro.face({ eyes: "closed", mouth: "o" }); gpro.arms[1].rotation.set(-2.4, 0, -0.3); gpro.neck.rotation.x = -0.2;
+// 37 — "So he gave my ball back": the mayor hands the ball over
+S(c("so", 2) - 0.05, "yard", "dry", 44, Cm("yard", [10, 4.4, 1.5], [3, 2.6, -4.4], [9.4, 4.2, 1.0], [3, 2.6, -4.4]), (lt, d) => {
+  const u = clamp(lt / d, 0, 1);
+  put(hero, "yard", 2, 0.03, -6.2, 0.6, 0.8); hero.arms[1].rotation.set(-1.3, 0, 0); hero.face({ eyes: "happy", mouth: "grin" });
+  put(mayor, "yard", 4.4, 0.03, -2.8, Math.PI + 0.6); mayor.arms[0].rotation.set(-1.4, 0, 0.3); mayor.arms[1].rotation.set(-1.4, 0, -0.3); mayor.face({ eyes: "sad", mouth: "smile", tears: 0.4 });
+  const a = handOf(mayor), a2 = handOf(mayor, -1), h = handOf(hero), k = eio(seg(u, 0.25, 0.45)); const b = ball();
+  b.position.set(lerp((a.x + a2.x) / 2, h.x, k), lerp((a.y + a2.y) / 2 - 0.5, h.y - 1.0, k), lerp((a.z + a2.z) / 2, h.z, k));
 });
-// 36 — HUSS! "at eight o'clock": the gym clock hits 8:00
-S(c("huss", 8) - 0.06, "gym", "night", 36, (u) => { const k = REF.gymClock.getWorldPosition(new THREE.Vector3()); return { pos: k.clone().add(V(-1.5, -2.5, 15 - u * 2)), look: k.clone() }; }, (lt) => {
-  const m = Math.min(60, 58 + lt * 4); REF.gymClock.userData.set(7, m);
+// 38 — "Huss!": HUSS slams it, the first cloud pops
+S(c("huss", 8) - 0.06, "yard", "dry", 46, F(hero, { d: 5.8, d1: 5.4, yaw: 0.6, dy: 0.8, ly: 0.4 }), (lt) => {
+  put(hero, "yard", 2, 0.03, -5.4, 0.6, 0.8); dribble(hero, ball(), lt + 0.2, 3.0); hero.face({ eyes: "squint", mouth: "grin", brows: "angry" }); popCloud(hero, lt, 0.12, 0.55, 3.2);
 });
-// 37 — "grandma fell asleep in her chair": rocking chair, Zzz
-S(c("grandma", 5) - 0.06, "gym", "night", 42, (u) => { const p = REF.rocker.getWorldPosition(new THREE.Vector3()); return { pos: p.clone().add(V(11.5 - u * 0.8, 6.2, 4.2)), look: p.clone().add(V(0, 3.4, 0)) }; }, (lt) => {
-  crowd(lt, 0.2); sitIn(gpro, REF.rocker, Math.sin(lt * 2.2) * 0.08); gpro.face({ eyes: "closed", mouth: "o" }); gpro.neck.rotation.x = 0.35;
-  return [{ who: gpro, text: "Zzz...", at: 0.35, size: 46 }];
+// 39 — "The clouds came back": rain sky rolls over the town
+S(c("the", 14) - 0.06, "town", "rain", 52, Cm("town", [-6, 3, 14], [-8, 16, -20], [-6, 3, 14], [-8, 20, -20]), (lt) => {
+  for (let i = 0; i < 6; i++) { const cl = cloud(); cl.scale.setScalar(4.5); cl.position.set(X.town - 40 + i * 14 + lt * 5, 26 + (i % 2) * 4, -30 - (i % 3) * 8); }
+  [[-12, 2], [-6, 3.2], [-2, 1.6]].forEach(([x, z], i) => { const p = townies[i]; put(p, "town", x, 0.03, z, Math.PI + 0.3); p.face({ eyes: "wide", mouth: "o", look: [0, 1] }); p.neck.rotation.x = -0.4; });
 });
-// 38 — "I took one shot": HUSS shoots, swish
-S(c("i", 5) - 0.06, "gym", "night", 52, Cm("gym", [3.5, 5.5, 1], [0, 5.5, -18], [3.2, 6, 0], [0, 6.5, -19]), (lt) => {
-  crowd(lt, 0.4); put(hero, "gym", 0, lerp(0, 1.0, Math.sin(Math.PI * seg(lt, 0, 0.45))), -12, Math.PI, 0.8); hero.arms[0].rotation.set(-2.9, 0, -0.1); hero.arms[1].rotation.set(-2.9, 0, 0.1); hero.face({ eyes: "squint", mouth: "smirk" });
-  const r = REF.gymRim, b = ball(), u = seg(lt, 0.12, 0.5);
-  if (u <= 0) { const h = handOf(hero); b.position.set(h.x, h.y, h.z); } else if (u < 1) shootArc(b, handOf(hero), V(X.gym + r.x, r.y + 0.2, r.z), u, 3.5); else b.position.set(X.gym + r.x, Math.max(0, r.y - (lt - 0.62) * 9), r.z);
+// 40-41 — "Huss! Huss!": the rain starts, HUSS keeps going
+for (const [k, n] of [[0, 9], [1, 10]]) S(c("huss", n) - 0.06, "yard", "rain", 42 + k * 6, F(hero, { d: [5.0, 6.8][k], yaw: [-0.5, 0.4][k], dy: [0.2, 1.8][k], ly: -0.2 }), (lt) => {
+  rainBox(X.yard + 2, -4, 0, lt, 0.4 + k * 0.4, 30, 26, 22);
+  put(hero, "yard", 2, 0.03, -5.4, [0.3, -0.2][k], 0.8); dribble(hero, ball(), lt + k * 0.3, 3.0, k ? -1 : 1); hero.face({ eyes: "happy", mouth: "laugh" });
 });
-// 39 — "and won the game": crowd erupts, HUSS celebrates, scoreboard 11-10
-S(c("and") - 0.06, "gym", "night", 46, Cm("gym", [0, 6, 14], [0, 4, 0], [0, 5.6, 12.5], [0, 4.4, 0]), (lt) => {
-  crowd(lt * 1.5, 1); REF.scoreboard.userData.set(11, 10, 4, "8:00");
-  put(hero, "gym", 0, Math.abs(Math.sin(lt * 6)) * 0.8, 2, 0, 0.8); hero.arms[0].rotation.set(-2.9, 0, -0.3); hero.arms[1].rotation.set(-2.9, 0, 0.3); hero.face({ eyes: "happy", mouth: "laugh" });
-  put(friend, "gym", -3, Math.abs(Math.sin(lt * 6 + 1)) * 0.6, 1, 0.4); friend.arms[0].rotation.set(-2.8, 0, -0.3); friend.arms[1].rotation.set(-2.8, 0, 0.3); friend.face({ eyes: "happy", mouth: "laugh" });
-  put(coach, "gym", 3, 0, 0.5, -0.4); coach.arms[1].rotation.set(-2.8 + Math.sin(lt * 9) * 0.3, 0, 0.3); coach.face({ eyes: "happy", mouth: "grin" });
+// 42 — "It started pouring": the mayor, arms wide, face up in the downpour
+S(c("it", 3) - 0.06, "yard", "rain", 42, F(mayor, { d: 6.0, d1: 5.2, yaw: 0.4, dy: 1.2, ly: -0.8 }), (lt) => {
+  rainBox(X.yard + 4, -2, 0, lt, 1, 30, 26, 22); flood("yard", 0.05);
+  put(mayor, "yard", 4.4, 0.03, -2.8, 0.2); mayor.arms[0].rotation.set(-0.2, 0, -2.2); mayor.arms[1].rotation.set(-0.2, 0, 2.2); mayor.neck.rotation.x = -0.35; mayor.face({ eyes: "happy", mouth: "laugh", tears: 0.6 });
+});
+// 43 — "The whole town danced in the rain": street party in the rain
+S(c("the", 15) - 0.06, "town", "rain", 50, Cm("town", [6, 7, 16], [0, 2.4, 3], [3, 6.4, 15], [0, 2.4, 3]), (lt) => {
+  flood("town", 0.08); rainBox(X.town, 3, 0, lt, 1, 46, 36, 26);
+  crowdTown(lt, (p, i, x, z) => { put(p, "town", x, 0.03, z, (i % 3 - 1) * 0.4); dance(p, lt, i); p.face({ eyes: "happy", mouth: i % 2 ? "laugh" : "grin" }); });
+  put(mayor, "town", -1.5, 0.03, 0.6, 0.3); dance(mayor, lt, 3); mayor.face({ eyes: "happy", mouth: "laugh" });
+  put(hero, "town", 1.8, 0.03, 0.4, -0.2, 0.8); dribble(hero, ball(), lt, 3.0); hero.face({ eyes: "happy", mouth: "grin" });
 });
 
 // ===================== P3 =====================
-// 40 — "The next morning, everybody copied my trick": aerial town, everyone dribbling
-S(c("the", 15) - 0.06, "town", "morning", 50, Cm("town", [-2, 16, 9], [10, 1.6, -1], [0, 15, 9], [12, 1.6, -1]), (lt) => { street(lt); });
-// 41 — "The mayor dribbled"
-S(c("the", 16) - 0.04, "town", "morning", 40, F(mayor, { d: 6.6, d1: 6.0, yaw: 0.35, dy: -0.4, ly: -1.8 }), (lt) => {
-  put(mayor, "town", -4, 0.31, 6.2, 0.2); dribble(mayor, ball(), lt, 2.2); mayor.face({ eyes: "happy", mouth: "grin" }); idle(mayor, lt);
+// 44 — "Now I have a real job": HUSS next to his OFFICIAL RAINMAKER sign, little cloud on duty
+S(c("now", 3) - 0.06, "back", "day", 46, Cm("back", [-4, 4.8, 16], [-4, 4, 5], [-4.6, 4.6, 15], [-4, 4, 5]), (lt) => {
+  REF.pool.userData.set("water"); REF.flowers.forEach((f) => f.userData.set(1)); REF.crops.userData.set(1);
+  REF.rmSign.visible = true; put(hero, "back", -1.2, 0, 4.6, -0.2, 0.8); hero.arms[1].rotation.set(-0.2, 0, 0.9); hero.face({ eyes: "happy", mouth: "grin" }); const b = ball(); const h = handOf(hero, -1); b.position.set(h.x, h.y - 1.2, h.z);
+  popCloud(hero, 1, 0, 0.45, 2.8, 1.2);
 });
-// 42 — "the teacher dribbled"
-S(c("the", 17) - 0.04, "court", "morning", 40, F(teacher, { d: 6.4, d1: 5.8, yaw: -0.4, dy: -0.4, ly: -1.8 }), (lt) => {
-  put(teacher, "court", -3, 0, 6, -0.2); dribble(teacher, ball(), lt, 2.6); teacher.face({ eyes: "happy", mouth: "laugh" });
+// 45 — "Official town rainmaker": close on the sign
+S(c("official") - 0.05, "back", "day", 40, Cm("back", [-4.6, 5.8, 11.5], [-5.4, 5.6, 4.8], [-4.8, 5.7, 11.0], [-5.4, 5.6, 4.8]), (lt) => {
+  REF.pool.userData.set("water"); REF.flowers.forEach((f) => f.userData.set(1)); REF.crops.userData.set(1); REF.rmSign.visible = true;
+  put(hero, "back", -1.2, 0, 4.6, -0.2, 0.8); hero.face({ eyes: "happy", mouth: "grin" });
 });
-// 43 — "Even the dog": the dog bounces the ball with its nose
-S(c("even", 2) - 0.06, "yard", "morning", 44, (u) => { const p = dog.position; return { pos: V(p.x - 5, 5, p.z + 12), look: V(p.x, 2.2, p.z + 1.2) }; }, (lt) => {
-  dog.visible = true; dog.scale.setScalar(1.4); dog.position.set(X.yard + 2, 0, 2); dog.rotation.set(0, -0.5, 0); dog.userData.tail.rotation.z = Math.sin(lt * 18) * 0.7; const ph = Math.abs(Math.sin(lt * 7)); dog.userData.head.rotation.x = -0.3 * ph;
-  dog.updateMatrixWorld(true); const n = dog.userData.head.localToWorld(tmp.set(0, 0, 1.6)).clone(); const b = ball(); b.position.set(n.x, ph * (n.y + 0.4), n.z + 0.4);
+// 46 — "The flowers love me": the little cloud waters the flower bed, they bloom
+S(c("the", 17) - 0.06, "back", "day", 44, Cm("back", [2, 4.2, 18], [0, 1.6, 8], [1.4, 4.0, 17], [0, 1.6, 8]), (lt, d) => {
+  REF.pool.userData.set("water"); REF.crops.userData.set(1); const u = clamp(lt / d, 0, 1);
+  REF.flowers.forEach((f, i) => f.userData.set(eio(clamp(u * 1.6 - Math.abs(i - 4.5) * 0.08, 0, 1))));
+  const cl = cloud(); cl.scale.setScalar(1.1); cl.position.set(X.back - 2 + Math.sin(lt) * 2, 6.5, 8); LIST.push({ cl, ground: 0.4 });
 });
-// 44-46 — HUSS x3: mayor / teacher / dog, quick
-const trio = [mayor, teacher, null];
-for (const [k, n] of [[0, 9], [1, 10], [2, 11]]) S(c("huss", n) - 0.05, "court", "morning", 42, k < 2 ? F(trio[k], { d: 6.0, yaw: [0.6, -0.6][k], dy: [0.6, -0.5][k], ly: -1.6 }) : (u) => { const p = dog.position; return { pos: V(p.x + 6, 3.5, p.z + 8), look: V(p.x, 1.8, p.z) }; }, (lt) => {
-  if (k < 2) { const ch = trio[k]; put(ch, "court", [-3, 3][k], 0, 5, [0.3, -0.3][k]); dribble(ch, ball(), lt, 3.2, k ? -1 : 1); ch.face({ eyes: "squint", mouth: "grin" }); }
-  else { dog.visible = true; dog.position.set(X.court, 0, 6); dog.rotation.set(0, 0.6, 0); const ph = Math.abs(Math.sin(lt * 9)); dog.userData.head.rotation.x = -0.3 * ph; dog.userData.tail.rotation.z = Math.sin(lt * 18) * 0.7; dog.updateMatrixWorld(true); const nn = dog.userData.head.localToWorld(tmp.set(0, 0, 1.6)).clone(); const b = ball(); b.position.set(nn.x, ph * (nn.y + 0.4), nn.z + 0.4); }
+// 47 — "The farmers love me": green crops, farmer thumbs up in the rain
+S(c("the", 18) - 0.06, "back", "day", 46, Cm("back", [28, 4.0, 12], [22, 2.2, 0], [27, 3.8, 11], [22, 2.4, 0]), (lt) => {
+  REF.crops.userData.set(1); REF.pool.userData.set("water");
+  put(farmer, "back", 23, 0.3, 3.2, 0.3); farmer.face({ eyes: "happy", mouth: "grin" }); farmer.arms[1].rotation.set(-2.6, 0, 0.2); idle(farmer, lt);
+  const cl = cloud(); cl.scale.setScalar(1.6); cl.position.set(X.back + 21, 8.5, -2); LIST.push({ cl, ground: 0.5 });
 });
-// 47 — "Now nobody in town ever shoots": everyone dribbles under an empty hoop
-S(c("now") - 0.06, "court", "day", 50, Cm("court", [12, 10, -2], [0, 4, -16], [11, 9.4, -3], [0, 4.6, -16]), (lt) => {
-  townies.forEach((p, i) => { const a = (i / 8) * Math.PI * 2 + lt * 0.6; put(p, "court", Math.cos(a) * 5, 0, -13 + Math.sin(a) * 4, -a, i % 3 === 1 ? 0.8 : 1); walk(p, lt + i * 0.2, 0.7); dribble(p, ball(), lt + i * 0.13, 2.4); p.face({ eyes: "happy", mouth: "grin" }); });
-  put(mayor, "court", 0, 0, -13, 0); dribble(mayor, ball(), lt, 2.2); mayor.face({ eyes: "happy", mouth: "grin" });
+// 48 — "The pool loves me": the pool is full again, a kid cannonballs in
+S(c("the", 19) - 0.06, "back", "day", 46, Cm("back", [10, 8, 9], [0, 2.0, -4], [9.4, 7.6, 8.4], [0, 2.0, -4]), (lt, d) => {
+  REF.pool.userData.set("water"); REF.flowers.forEach((f) => f.userData.set(1)); REF.crops.userData.set(1);
+  const u = clamp(lt / d, 0, 1), j = Math.sin(Math.PI * clamp(u * 1.5, 0, 1)); put(townies[4], "back", -2 + u * 2.5, 1.35 + j * 3.0 - (u > 0.66 ? (u - 0.66) * 6 : 0), -4, 0.6, 0.85);
+  townies[4].legs[0].rotation.x = townies[4].legs[1].rotation.x = -1.2; townies[4].arms[0].rotation.set(-1.0, 0, -0.4); townies[4].arms[1].rotation.set(-1.0, 0, 0.4); townies[4].face({ eyes: "happy", mouth: "laugh" });
+  put(townies[6], "back", 4, 1.25, -2.8, -0.9, 0.85); townies[6].face({ eyes: "happy", mouth: "grin" }); townies[6].arms[0].rotation.set(-2.7, 0, -0.3); townies[6].arms[1].rotation.set(-2.7, 0, 0.3);
 });
-// 48 — "Every game lasts all night": same court under the moon, everyone exhausted, still dribbling
-S(c("every", 2) - 0.06, "court", "night", 50, Cm("court", [10, 7, 9], [0, 3, -6], [9, 6.5, 8], [0, 3, -6]), (lt) => {
-  townies.forEach((p, i) => { const a = (i / 8) * Math.PI * 2 + lt * 0.2; put(p, "court", Math.cos(a) * 5, 0, -6 + Math.sin(a) * 4, -a + Math.PI / 2, i % 3 === 1 ? 0.8 : 1); dribble(p, ball(), lt + i * 0.13, 1.2); p.face({ eyes: "sad", mouth: "wobble", brows: "sad" }); p.neck.rotation.x = 0.3; });
-  put(hero, "court", 0, 0, -6, 0, 0.8); dribble(hero, ball(), lt, 1.2); hero.face({ eyes: "sad", mouth: "flat", brows: "sad" }); hero.neck.rotation.x = 0.3;
+// 49 — "Even the cactus is happy": the cactus under its own tiny cloud, smiling
+S(c("even") - 0.05, "back", "day", 36, Cm("back", [13.5, 4.2, 6.2], [10, 2.6, -1], [13.1, 4.1, 5.6], [10, 2.6, -1]), (lt) => {
+  REF.cactus.userData.face("happy"); REF.pool.userData.set("water"); REF.flowers.forEach((f) => f.userData.set(1));
+  const cl = cloud(); cl.scale.setScalar(0.5); cl.position.set(X.back + 10, 5.3 + Math.sin(lt * 2) * 0.1, -1); LIST.push({ cl, ground: 1.1 });
 });
-// 49 — "And grandma?": sunrise, grandma walks onto the empty court, everybody asleep on the floor
-S(c("and", 2) - 0.06, "court", "morning", 52, Cm("court", [11, 6.5, 14], [0, 2.2, -2], [10.4, 6.2, 12.2], [0, 2.2, -2]), (lt) => {
-  townies.slice(0, 5).forEach((p, i) => { put(p, "court", -6 + i * 3, 0.5, -1 + (i % 2) * 3, 0); p.root.rotation.x = -Math.PI / 2; p.root.rotation.z = (i % 2 ? 0.4 : -0.3); p.face({ eyes: "closed", mouth: "o" }); const b = ball(); b.position.set(X.court - 6 + i * 3 + 1.4, 0, -3 + (i % 2) * 3); });
-  put(gpro, "court", 3.5 - lt * 0.8, 0, 5.2, -0.5); walk(gpro, lt, 0.7); dribble(gpro, ball(), lt, 2.2); gpro.face({ eyes: "happy", mouth: "smirk" });
+// 50 — "And the mayor? He bought a boat.": mayor rowing down the flooded street, top hat on
+S(c("and", 2) - 0.06, "town", "rain", 46, Cm("town", [4, 5.6, 13], [-2, 2.2, 0], [2.4, 5.2, 12], [1, 2.2, 0]), (lt) => {
+  const wy = 1.4; flood("town", wy); rainBox(X.town, 2, wy, lt, 1, 40, 30, 24);
+  rowBoat("town", -4 + lt * 1.5, wy, 0.4, 0, mayor, lt); mayor.face({ eyes: "happy", mouth: "grin" });
 });
-// 50 — "She only plays in the morning now": grandma dunks at sunrise, alone
-S(c("she", 5) - 0.06, "court", "morning", 46, Cm("court", [7.5, 6, -9], [0, 8, -20.5], [6.5, 6.8, -10.5], [0, 8.6, -20.5]), (lt, d) => {
-  const j = Math.sin(Math.min(1, lt / d) * Math.PI); put(gpro, "court", 0, j * 4.6, -18.3, Math.PI); gpro.arms[1].rotation.set(-3.0, 0, 0.1); gpro.arms[0].rotation.set(-0.6, 0, -0.4); gpro.legs[0].rotation.x = 0.4; gpro.legs[1].rotation.x = -0.3; gpro.face({ eyes: "happy", mouth: "grin" });
-  const h = handOf(gpro); const b = ball(); b.position.set(h.x, h.y - 0.62, h.z);
+// 51 — "Huss!": last word, HUSS dribbles in the rain, smirk to camera
+S(c("huss", 11) - 0.06, "town", "rain", 40, F(hero, { d: 4.4, d1: 3.8, yaw: 0.2, dy: 0.0, ly: -0.4 }), (lt) => {
+  flood("town", 0.08); rainBox(X.town - 20, 1.5, 0, lt, 0.8, 26, 26, 22);
+  put(hero, "town", -20, 0.03, 1.5, 0.1, 0.8); dribble(hero, ball(), lt, 2.8); hero.face({ eyes: "squint", mouth: "smirk", brows: "up" }); popCloud(hero, 1, 0, 0.5, 3.0);
 });
-// 51 — final HUSS!: grandma winks to camera, ball spinning on her finger
-S(c("huss", 12) - 0.06, "court", "morning", 40, F(gpro, { d: 5.0, d1: 4.5, yaw: 0.2, dy: -0.2, ly: -0.6 }), (lt) => {
-  put(gpro, "court", 0, 0, 2, 0); gpro.face({ eyes: "squint", mouth: "grin", brows: "up" }); gpro.arms[1].rotation.set(-2.9, 0, 0.1);
-  const h = handOf(gpro); const b = ball(); b.position.set(h.x, h.y + 0.3, h.z); b.userData.ball.rotation.y = lt * 20;
-});
-SH.sort((a, b) => a.t - b.t);
+
 // ---------------- captions: one word at a time; "Huss" at sentence start = "HUSS!" ----------------
 const capEl = document.getElementById("cap");
 const W2 = []; for (const w of W) { const raw = w.w.trim(); if (/^,\d/.test(raw) && W2.length) { W2[W2.length - 1] = { ...W2[W2.length - 1], w: W2[W2.length - 1].w + raw, e: w.e }; } else W2.push(w); }
-const words = W2.map((w) => { const raw = w.w.trim(); let t = raw.replace(/[.!?;:"]/g, "").replace(/,$/, ""); if (/^huss[.!,]?$/i.test(raw)) t = "HUSS!"; else if (/^bro,?$/i.test(raw)) t = "bro,"; return { s: w.s, e: w.e, t }; });
+let hn = 0; const words = W2.map((w) => { const raw = w.w.trim(); let t = raw.replace(/[.!?;:"]/g, "").replace(/,$/, ""); if (/^huss[.!,]?$/i.test(raw)) { hn++; t = hn === 1 || hn === 5 ? "huss" : "HUSS!"; } else if (/^bro,?$/i.test(raw)) t = "bro,"; return { s: w.s, e: w.e, t }; });
 function caption(t) { let g = null; for (const x of words) { if (x.s - 0.03 <= t) g = x; else break; } capEl.textContent = g && t < g.e + 0.6 ? g.t : g ? g.t : ""; capEl.style.fontSize = g && g.t === "HUSS!" ? "70px" : "58px"; }
 const bubLayer = document.getElementById("bubbles"), BUBS = [];
 function bubbleEl(i) { if (!BUBS[i]) { const d = document.createElement("div"); d.className = "bub"; d.innerHTML = '<div class="b"></div><div class="tail"></div>'; bubLayer.appendChild(d); BUBS[i] = d; } return BUBS[i]; }
@@ -370,11 +400,14 @@ function renderAt(t) {
   for (const k in SETS) SETS[k].visible = k === sh.set;
   for (const ch of CH) { ch.reset(); ch.root.visible = false; ch.root.rotation.set(0, 0, 0); }
   for (const b of BALLS) { b.visible = false; b.scale.setScalar(1); } ballIdx = 0;
-  dog.visible = false; dog.scale.setScalar(1); dog.rotation.set(0, 0, 0); dog.position.y = 0; KEY.visible = false; for (const k in CANE) CANE[k].visible = false;
-  REF.blanket.visible = false; REF.blanket.scale.set(1, 1, 1); REF.rocker.userData.rock.rotation.x = 0; REF.gymClock.userData.set(7, 30); REF.bedClock.userData.set(8, 0);
-  REF.crowdW.userData.setPose(0, 0); REF.crowdE.userData.setPose(0, 0); const practice = sh.t < c("then") - 0.1; REF.crowdW.visible = REF.crowdE.visible = !practice; REF.scoreboard.userData.set(0, 0, 1, "8:00");
-  lightRig(renderer, scene, hemi, key, sh.set, sh.mode); shadowBox(sh.set === "gym" ? 45 : sh.set === "town" || sh.set === "court" ? 40 : 22);
+  dog.visible = false; dog.scale.setScalar(1); dog.rotation.set(0, 0, 0); dog.position.y = 0; dog.userData.head.rotation.x = 0; dog.userData.legs.forEach((l) => (l.rotation.x = 0));
+  cloudIdx = 0; for (const cl of CLOUDS) cl.visible = false; umbIdx = 0; for (const u2 of UMB) u2.visible = false; BOAT.visible = false; LETTER.visible = false; for (const f of FISH) f.visible = false;
+  for (const k in SETS) if (SETS[k].userData.setFlood) SETS[k].userData.setFlood(null);
+  RAIN.visible = false; LRAIN.visible = false; LIST = [];
+  REF.noSign.visible = false; REF.carTank.visible = false; REF.rmSign.visible = false; REF.pool.userData.set("water"); REF.flowers.forEach((f) => f.userData.set(1)); REF.crops.userData.set(1); REF.cactus.userData.face("happy"); REF.safe.userData.open(0); REF.calendar.userData.set(0);
+  lightRig(renderer, scene, hemi, key, sh.set, sh.mode); shadowBox(sh.set === "town" || sh.set === "court" || sh.set === "back" ? 40 : 22);
   const res = sh.fn(lt, d) || [];
+  rainUnder(LIST, t);
   const vis = CH.filter((c2) => c2.root.visible);
   for (const ch of vis) ch.root.updateMatrixWorld(true);
   const solids = SETS[sh.set].userData.solids || [];

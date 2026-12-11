@@ -108,4 +108,30 @@ export function grandmaPro() {
   const b = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.2, 40, 1, true), M("#ff4fa3", { roughness: 0.7, side: THREE.DoubleSide })); b.position.y = 1.02; ch.head.add(b);
   ch.name = "grandmaPro"; return ch;
 }
-export const CAST = { hero, friend, coach, mom, giant, referee, mayor, teacher, grandma, grandmaPro };
+
+// RAIN HUSS cast
+function strawHat(ch) { hairOf(ch).visible = false; const g = new THREE.Group(); ch.head.add(g); const st = M("#e8c873", { roughness: 0.85 });
+  const brim = cyl(1.35, 1.35, 0.08, st, 40); brim.position.y = 1.12; g.add(brim); const crown = cyl(0.66, 0.72, 0.6, st, 32); crown.position.y = 1.42; g.add(crown); const band = cyl(0.73, 0.73, 0.14, M("#c62828"), 32); band.position.y = 1.2; g.add(band); }
+function rainHat(ch) { hairOf(ch).visible = false; const g = new THREE.Group(); ch.head.add(g); const y = M("#ffd21f", { roughness: 0.35 });
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.78, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2), y); dome.scale.set(1, 0.75, 1); dome.position.y = 1.0; dome.castShadow = true; g.add(dome);
+  const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.25, 0.28, 36, 1, true), M("#ffd21f", { roughness: 0.35, side: THREE.DoubleSide })); brim.position.set(0, 0.95, -0.12); brim.rotation.x = -0.12; g.add(brim); }
+export function mailman() {
+  const ch = makeChar({ skin: "#b97a50", hair: "short", hairColor: "#111", shirtColor: "#3d6fb6", sleeves: "short", pants: "#2b3f66", shoes: "#111", seed: 31,
+    shirt: (g, w, h) => { g.fillStyle = "#ffffff"; g.font = "900 40px sans-serif"; g.textAlign = "center"; g.fillText("MAIL", w / 2, 150); g.fillStyle = "#c62828"; g.fillRect(w / 2 - 50, 165, 100, 10); } });
+  cap(ch, "#2b3f66");
+  const bag = rb(0.4, 1.3, 1.2, M("#7a5232", { roughness: 0.7 }), 0.12); bag.position.set(1.15, 0.55, 0.15); ch.hips.add(bag);
+  const strap = rb(0.06, 1.4, 0.18, M("#5a3a22"), 0.03); strap.position.set(1.03, 1.45, 0.15); ch.hips.add(strap);
+  ch.name = "mailman"; return ch;
+}
+export function farmer() {
+  const ch = makeChar({ skin: "#f2c8a0", hair: "short", hairColor: "#a0522d", shirtColor: "#d64541", sleeves: "long", pants: "#3f6fb0", shoes: "#5a3a22", seed: 37,
+    shirt: (g, w, h) => { g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 6; for (let x = 0; x < w; x += 36) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y < h; y += 36) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } g.fillStyle = "#3f6fb0"; g.fillRect(w / 2 - 70, 110, 140, h); for (const x of [w / 2 - 60, w / 2 + 50]) g.fillRect(x, 0, 14, 120); g.fillStyle = "#f5c542"; for (const x of [w / 2 - 53, w / 2 + 57]) { g.beginPath(); g.arc(x, 118, 8, 0, 7); g.fill(); } } });
+  strawHat(ch); ch.name = "farmer"; return ch;
+}
+export function teacherRain() {
+  const ch = makeChar({ skin: "#d9a57c", hair: "bun", hairColor: "#5b3421", lashes: true, glasses: true, shirtColor: "#ffd21f", sleeves: "long", pants: "#ffd21f", shoes: "#2f7a4a", seed: 23,
+    shirt: (g, w, h) => { g.fillStyle = "rgba(0,0,0,0.18)"; g.fillRect(w / 2 - 3, 0, 6, h); g.fillStyle = "#2b2b2b"; for (let i = 0; i < 4; i++) { g.fillRect(w / 2 + 14, 40 + i * 48, 18, 8); } } });
+  rainHat(ch); ch.name = "teacherRain"; return ch;
+}
+
+export const CAST = { hero, friend, coach, mom, giant, referee, mayor, teacher, grandma, grandmaPro, mailman, farmer, teacherRain };

@@ -16,14 +16,14 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="2" data-width="1080" data-height="1920">
-      <div id="world" class="clip" data-start="0" data-duration="2" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
-      <div id="ui" class="clip" data-start="0" data-duration="2" data-track-index="1"><div id="lab"></div></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="4" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="ui" class="clip" data-start="0" data-duration="4" data-track-index="1"><div id="lab"></div></div>
     </div>
     <script>
       window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
       window.__hf.buildReady["prev"] = new Promise((r) => (window.__sceneReady = r));
-      const tl = gsap.timeline({ paused: true }); tl.set({}, {}, 2);
+      const tl = gsap.timeline({ paused: true }); tl.set({}, {}, 4);
       window.__timelines = { main: tl };
     </script>
     <script type="module">
@@ -34,7 +34,7 @@
       import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
       import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
       import * as P from "./assets/props/../chars.js";
-      const LIST = [["Grandma pro", "grandmaPro", [], 0.6], ["Grandma pro side", "grandmaPro", [], 1.2]]; // [[label, factoryName, argsArray, yaw]]
+      const LIST = [["Mailman", "mailman", [], 0.6], ["Farmer", "farmer", [], 0.6], ["Teacher rain", "teacherRain", [], 0.6], ["Mom", "mom", [], 0.6]]; // [[label, factoryName, argsArray, yaw]]
       const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
       renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
       renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95; renderer.outputColorSpace = THREE.SRGBColorSpace;

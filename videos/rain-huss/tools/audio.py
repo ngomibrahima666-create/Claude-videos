@@ -73,7 +73,13 @@ W = json.load(open("vo/vo.words.json", encoding="utf8")); B = bounce()
 for w in W:
     if re.match(r"^huss[.!,]?$", w["w"].strip().lower()): place(mix, B, w["s"] + OFF + 0.02, 0.55)
 # swish on the winning basket: set SWISH_AT (seconds, timeline time) to the moment the ball drops through the net, or None
-SWISH_AT = [12.6, 26.56, 39.97]  # yard dunk, grandma deep shot, HUSS winning shot (timeline s); e.g. 34.8 — copy the start time of the "ball through the net" shot + ~0.6 s
+SWISH_AT = []  # no basket in RAIN HUSS
+# rain ambience (soft filtered noise) over the rainy stretches: (start, end, level) in timeline seconds
+RAIN_AT = [(1.6, 3.4, 0.5), (7.9, 19.9, 1.0), (38.1, 41.9, 1.0), (43.0, 48.3, 0.45), (48.7, 51.7, 0.9)]
+for a0, a1, lv in RAIN_AT:
+    n = int((a1 - a0) * SR); x = rng.normal(0, 1, n); x = np.convolve(x, np.ones(9) / 9, "same"); x = x - np.convolve(x, np.ones(200) / 200, "same")
+    e = np.minimum(1, np.minimum(np.arange(n) / (0.25 * SR), (n - np.arange(n)) / (0.25 * SR)))
+    place(mix, x * e * 0.10 * lv, a0)
 for _t in (SWISH_AT if isinstance(SWISH_AT, list) else [SWISH_AT] if SWISH_AT else []): place(mix, swish(), _t, 0.35)
 mix = mix / (np.abs(mix).max() + 1e-9) * 0.89
 with wave.open("assets/audio/mix_raw.wav", "wb") as w:
