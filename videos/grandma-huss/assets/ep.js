@@ -233,7 +233,7 @@ S(c("bro") - 0.06, "gym", "night", 40, F(friend, { d: 6.2, d1: 5.6, yaw: 0.5, dy
   return [{ who: friend, text: "Bro, she's 90!", at: 0.1, size: 44 }];
 });
 // 27 — "Then she scored": grandma's jump shot from deep
-S(c("then", 2) - 0.06, "gym", "night", 58, Cm("gym", [9, 5, -1], [-1, 6.5, -16], [8.6, 5.4, -2], [-1, 7.5, -17]), (lt, d) => {
+S(c("then", 2) - 0.06, "gym", "night", 58, Cm("gym", [5, 5.5, 2], [-0.5, 5.5, -12], [4.6, 6, 1], [-0.5, 7, -14]), (lt, d) => {
   crowd(lt, 0.4); put(gpro, "gym", 0, lerp(0, 1.2, Math.sin(Math.PI * seg(lt, 0, 0.5))), -9, Math.PI); gpro.arms[0].rotation.set(-2.9, 0, -0.1); gpro.arms[1].rotation.set(-2.9, 0, 0.1); gpro.face({ eyes: "squint", mouth: "smirk" });
   const r = REF.gymRim, b = ball(), u = seg(lt, 0.12, 0.55);
   if (u <= 0) { const h = handOf(gpro); b.position.set(h.x, h.y, h.z); } else if (u < 1) shootArc(b, handOf(gpro), V(X.gym + r.x, r.y + 0.2, r.z), u, 4.5); else b.position.set(X.gym + r.x, Math.max(0, r.y - (lt - 0.67) * 9), r.z);
