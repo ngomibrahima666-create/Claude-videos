@@ -157,7 +157,7 @@ S(c("dribbler") - 0.05, "court", "day", 46, Cm("court", [-8, 3.2, 13], [0, 2.6, 
   put(friend, "court", -10, 0, 1, Math.PI / 2 - 0.4); friend.arms[0].rotation.set(-2.8, 0, -0.2); friend.arms[1].rotation.set(-2.8 + Math.sin(lt * 10) * 0.2, 0, 0.2); friend.face({ eyes: "happy", mouth: "laugh" });
 });
 // 9 — "But every time I...": HUSS freezes, ball in hand, worried look up
-S(c("but") - 0.05, "court", "day", 40, F(hero, { d: 4.4, d1: 4.0, yaw: -0.2, dy: -0.3, ly: -0.6 }), (lt) => {
+S(c("but") - 0.05, "court", "day", 40, F(hero, { d: 5.6, d1: 5.2, yaw: -0.2, dy: -0.3, ly: -0.8 }), (lt) => {
   put(hero, "court", 0, 0, 4, 0.1, 0.8); hero.arms[1].rotation.set(-1.0, 0, 0.1); const h = handOf(hero); const b = ball(); b.position.set(h.x, h.y - 1.2, h.z + 0.2); hero.face({ eyes: "open", mouth: "flat", look: [0, 0.8], brows: "up" }); idle(hero, lt);
 });
 // 10 — "huss": one bounce
@@ -165,7 +165,7 @@ S(c("huss", 5) - 0.05, "court", "day", 50, Cm("court", [5, 1.0, 9], [0, 1.4, 3.4
   put(hero, "court", 0, 0, 4, 0.5, 0.8); dribble(hero, ball(), lt + 0.25, 2.2); hero.face({ eyes: "squint", mouth: "grin" });
 });
 // 11 — "a little cloud pops up": cute small cloud pops over his head
-S(c("little") - 0.05, "court", "day", 38, F(hero, { d: 3.8, d1: 3.6, yaw: 0.1, dy: 1.6, ly: 1.4 }), (lt) => {
+S(c("little") - 0.05, "court", "day", 38, F(hero, { d: 5.6, d1: 5.2, yaw: 0.1, dy: -0.6, ly: 1.6 }), (lt) => {
   put(hero, "court", 0, 0, 4, 0.1, 0.8); hero.face({ eyes: "wide", mouth: "o", look: [0, 1] }); const b = ball(); const h = handOf(hero); b.position.set(h.x, h.y - 1.2, h.z);
   popCloud(hero, lt, 0.4, 0.42, 2.6);
 });
@@ -175,7 +175,7 @@ S(c("and") - 0.05, "court", "day", 42, F(hero, { d: 5.4, d1: 5.0, yaw: 0.35, dy:
   popCloud(hero, 1, 0, 0.6, 2.8);
 });
 // 13 — "everywhere": aerial town in the rain, puddles, everybody under umbrellas
-S(c("everywhere") - 0.06, "town", "rain", 50, Cm("town", [10, 24, 24], [0, 0, 0], [6, 20, 22], [0, 0, 0]), (lt) => {
+S(c("everywhere") - 0.06, "town", "rain", 50, Cm("town", [6, 30, 9], [0, 0, -1], [3, 27, 8], [0, 0, -1]), (lt) => {
   flood("town", 0.08); rainBox(X.town, 0, 0, lt, 1, 70, 50, 34);
   const L2 = [[-14, -2.6], [-8, 2.2], [-2, -2.9], [4, 2.6], [10, -2.4], [16, 2.0]];
   L2.forEach(([x, z], i) => { const p = townies[i]; put(p, "town", x + (i % 2 ? -1 : 1) * lt * 2, 0.03, z, (i % 2 ? -1 : 1) * Math.PI / 2); run(p, lt + i); holdUmb(p, umb()); });
@@ -183,7 +183,7 @@ S(c("everywhere") - 0.06, "town", "rain", 50, Cm("town", [10, 24, 24], [0, 0, 0]
 // ---- the escalation ----
 // 14 — "Mom's laundry never dries": mom at the clothesline in the rain, clothes dripping
 S(c("mom's") - 0.06, "yard", "rain", 44, Cm("yard", [-1, 5.6, 9], [-8, 4.0, -4.5], [-1.6, 5.4, 8.2], [-8, 4.0, -4.5]), (lt) => {
-  rainBox(X.yard - 6, 0, 0, lt, 0.9, 40, 30, 26); flood("yard", 0.05);
+  rainBox(X.yard - 6, 0, 0, lt, 0.9, 40, 30, 26);
   put(mom, "yard", -6.5, 0, -2.6, 0.4); mom.arms[0].rotation.set(-0.2, 0, -0.9); mom.arms[1].rotation.set(-0.2, 0, 0.9); mom.face({ eyes: "sad", mouth: "frown", brows: "angry" }); idle(mom, lt);
   REF.clothes.userData.cloth.forEach((cl, i) => (cl.rotation.z = Math.sin(lt * 3 + i) * 0.06));
   return [{ who: mom, text: "STILL WET?!", at: 0.3 }];
