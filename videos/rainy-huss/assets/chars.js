@@ -98,4 +98,18 @@ export function grandma() {
     shirt: (g, w, h) => { g.fillStyle = "#ffffff"; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(w / 2 - 64 + i* 16, 30 + Math.sin((i / 8) * Math.PI) * 30, 6, 0, 7); g.fill(); } } });
   ch.name = "grandma"; return ch;
 }
+function sunglasses(ch) {
+  const g = new THREE.Group(); ch.head.add(g); const blk = M("#141418", { roughness: 0.15, metalness: 0.3 });
+  for (const sx of [-1, 1]) { const l = rb(0.42, 0.26, 0.06, blk, 0.08); l.position.set(sx * 0.27, 0.74, 0.66); g.add(l); }
+  const br = rb(0.2, 0.06, 0.05, blk, 0.02); br.position.set(0, 0.8, 0.67); g.add(br);
+  for (const sx of [-1, 1]) { const a = rb(0.04, 0.05, 0.6, blk, 0.02); a.position.set(sx * 0.6, 0.78, 0.38); g.add(a); }
+  return g;
+}
+// Desert Kings: sand jersey with a crown + number, sunglasses, orange headband
+export function desertKing(num = "1", skin = "#b97a50") {
+  const ch = makeChar({ skin, hair: "short", hairColor: "#111", shirtColor: "#e8b04a", sleeves: "short", pants: "#c7862f", shoes: "#6b3a1a", seed: 31 + Number(num),
+    shirt: (g, w, h) => { g.fillStyle = "#7a3b10"; g.beginPath(); g.moveTo(w / 2 - 50, 70); g.lineTo(w / 2 - 50, 30); g.lineTo(w / 2 - 25, 50); g.lineTo(w / 2, 22); g.lineTo(w / 2 + 25, 50); g.lineTo(w / 2 + 50, 30); g.lineTo(w / 2 + 50, 70); g.fill();
+      g.fillStyle = "#ffffff"; g.font = "900 110px sans-serif"; g.textAlign = "center"; g.lineWidth = 8; g.strokeStyle = "#7a3b10"; g.strokeText(num, w / 2, 200); g.fillText(num, w / 2, 200); } });
+  { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.775, 0.775, 0.2, 40, 1, true), M("#e2541c", { roughness: 0.6, side: THREE.DoubleSide })); b.position.y = 1.12; ch.head.add(b); } sunglasses(ch); ch.name = "king"; return ch;
+}
 export const CAST = { hero, friend, coach, mom, giant, referee, mayor, teacher, grandma };

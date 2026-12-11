@@ -1,23 +1,32 @@
-// Sets for TINY HUSS â€” each set is a group at its own x offset, built only from checked props.
+// Sets for RAINY HUSS â€” each set is a group at its own x offset, built only from checked props.
 import * as THREE from "three";
 import { M, rb, bx, cy, sp, at, tex } from "./props/lib.js";
 import * as L from "./props/lib.js";
 import * as T from "./props/town.js";
 import * as G from "./props/gym.js";
+import * as R from "./props/rain.js";
 import { loadModels, model, room, picture, planks, tiles, paint, topAt } from "./world.js";
-export const X = { town: 0, court: 200, kitchen: 300, gym: 400, bed: 500 };
+export const X = { town: 0, court: 200, gym: 400 };
 export const SETS = {}, REF = {};
 function addSet(scene, name) { const g = new THREE.Group(); g.position.x = X[name]; scene.add(g); g.updateMatrixWorld(true); g.userData = { x: X[name], solids: [], lamps: [], name }; SETS[name] = g; return g; }
 function lamp(S, x, y, z, color, power, dist, modes) { const l = new THREE.PointLight(color, 0, dist, 1.5); l.position.set(x, y, z); S.add(l); S.userData.lamps.push({ l, power, modes }); return l; }
 function sky(top, bottom) { return new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, toneMapped: false, map: tex(16, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0,0, h); gr.addColorStop(0, top); gr.addColorStop(0.55, bottom); gr.addColorStop(1, bottom); g.fillStyle = gr; g.fillRect(0, 0, w, h); }) })); }
 function clouds(S, n, seed) { let s = seed; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); const m = M("#ffffff", { roughness: 1, emissive: "#ffffff", emissiveIntensity: 0.25 }); for (let i = 0; i < n; i++) { const c = new THREE.Group(); for (let k = 0; k < 5; k++) { const b = sp(3 + r() * 2.5, m, 16, 12); b.position.set(k *3.2 - 6, r() * 1.5, r() * 2); b.scale.y = 0.65; b.castShadow = false; c.add(b); } c.position.set(-150 + r() * 300, 60 + r() * 25, -120 - r() * 80); S.add(c); } }
 function grass(S, w, d, z = 0) { const t = tex(256, 256, (g, W, H) => { g.fillStyle = "#6bbf4a"; g.fillRect(0, 0, W,H); let s = 2; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); for (let i = 0; i < 1800; i++){ g.fillStyle = r() > 0.5 ? "#5fb240" : "#79cd58"; g.fillRect(r() * W, r() * H, 3, 6); } }, [w / 8, d / 8]); const m= new THREE.Mesh(new THREE.PlaneGeometry(w, d), M("#fff", { map: t, roughness: 0.95 })); m.rotation.x = -Math.PI / 2; m.position.z = z; m.receiveShadow = true; S.add(m); }
+// overcast sky + storm clouds, shown in "rain" mode instead of the blue sky
+function rainSky(S, seed) {
+  const g = new THREE.Group(); g.add(sky("#7d8ea3", "#c9d3dd"));
+  let k = seed; const r = () => ((k = (k * 1664525 + 1013904223) >>> 0) / 4294967296);
+  for (let i = 0; i < 16; i++) { const c = R.stormCloud(seed + i, 0.05); c.scale.setScalar(4 + r() * 3); c.position.set(-180 + r() * 360, 55 + r() * 25, -90 - r() * 120); c.traverse((m) => { if (m.isMesh) m.castShadow = false; }); g.add(c); }
+  g.visible = false; S.add(g); S.userData.rainSky = g;
+}
+function daySky(S, seed, n) { const g = new THREE.Group(); g.add(sky("#4a9be8", "#cfeaff")); clouds(g, n, seed); S.add(g); S.userData.daySky = g; }
 export async function buildSets(scene) {
-  await loadModels(["kitchenCabinet", "kitchenSink", "kitchenStove", "kitchenFridge", "kitchenCabinetUpper", "hoodModern", "kitchenMicrowave", "kitchenCoffeeMachine", "toaster", "tableCloth", "chairCushion", "pottedPlant", "rugRectangle", "rugRound", "bedSingle", "sideTableDrawers", "lampSquareTable", "bookcaseOpen", "bear", "plantSmall1", "desk","chairDesk", "trashcan"]);
+
   // ===== TOWN: road along x, houses both sides =====
   {
     const S = addSet(scene, "town");
-    S.add(sky("#4a9be8", "#cfeaff")); clouds(S, 10, 4); grass(S, 420, 260);
+    daySky(S, 4, 10); rainSky(S, 21); grass(S, 420, 260);
     const rd = T.road(240); S.add(rd);
     const V = [0, 1, 2, 3, 4];
     for (let i = 0; i < 12; i++) { const h = T.house(V[i % 5], false); at(h, -88 + i * 16, 0, -18); S.add(h); REF["houseN" + i] = h; }
@@ -27,43 +36,30 @@ export async function buildSets(scene) {
     for (let i = 0; i < 12; i++) { const m = T.mailbox(["#2b6cb0", "#c0392b", "#444", "#2f7a4a"][i % 4]); at(m, -84 + i * 16, 0, -7.6); S.add(m); }
     for (let i = 0; i < 12; i++) { const f = T.fence(9, "#ffffff"); at(f, -92 + i * 16, 0, -10.6); S.add(f); }
     const c1 = T.car("#e8473a"); at(c1, 14, 0, 2.2); S.add(c1); const c2 = T.car("#3b82f6"); at(c2, -50, 0, -2.2, 0,Math.PI); S.add(c2); const c3 = T.car("#f5c542"); at(c3, 46, 0, 2.2); S.add(c3);
-    // height chart painted on house N5 side for the "one inch shorter" gag (wall x)
-    const chart = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 6), M("#fff", { map: tex(128, 480, (g, w, h) => { g.fillStyle = "#fffdf4"; g.fillRect(0, 0, w, h); g.strokeStyle = "#333"; g.fillStyle = "#333"; g.font = "bold 22px sans-serif"; for (let i = 0; i <= 24; i++) { const y = h - (i / 24) * h; g.lineWidth = i % 4 ? 2 : 4; g.beginPath(); g.moveTo(i % 4 ? 70 : 50, y); g.lineTo(w, y); g.stroke(); if (i % 4 === 0 && i) g.fillText(String(i / 4) + "'", 6, y + 8); } }), roughness: 0.8 }));
-    at(chart, -24.5, 3.6, -7.55); S.add(chart); const board = rb(1.9, 6.4, 0.18, M("#8a5a30", { roughness: 0.7 }), 0.05); at(board, -24.5, 3.6, -7.7); S.add(board); const stake = rb(0.3, 1.2, 0.3, M("#6b4a2f"), 0.05); at(stake, -24.5, 0.4, -7.75); S.add(stake); REF.chartPos = new THREE.Vector3(-23.3, 0, -7.0);
+    const pst = R.poster(); at(pst, -32, 0, -6.3); S.add(pst); REF.poster = pst;
+    const sch = R.schoolSign("SCHOOL"); at(sch, 30, 0, -6.2); S.add(sch); REF.school = sch;
+    const wt = R.water(520, 320); wt.visible = false; S.add(wt); REF.townWater = wt;
   }
   // ===== OUTDOOR COURT =====
   {
     const S = addSet(scene, "court");
-    S.add(sky("#4a9be8", "#cfeaff")); clouds(S, 8, 9); grass(S, 300, 300);
+    daySky(S, 9, 8); rainSky(S, 33); grass(S, 300, 300);
+    const sn = R.sun(10); sn.position.set(70, 175, -150); S.add(sn); S.userData.daySky.add(sn); REF.sun = sn;
     const c = L.court(30, 50, false); S.add(c);
     const h1 = L.hoop(); at(h1, 0, 0, -21.5); S.add(h1); REF.courtRim = new THREE.Vector3(0, 10, -21);
     const h2 = L.hoop(); at(h2, 0, 0, 21.5, 0, Math.PI); S.add(h2);
-    for (const x of [-16, 16]) { const f = new THREE.Group(); for (let z = -26; z <= 26; z += 2) { const p = cy(0.08, 0.08, 7, M("#4a5560", { metalness: 0.6 }), 8); at(p, x, 3.5, z); f.add(p); } const mesh = new THREE.Mesh(new THREE.PlaneGeometry(52, 7), M("#7d8893", { transparent: true, opacity: 0.35, side: THREE.DoubleSide, roughness: 0.6 })); at(mesh, x, 3.5, 0, 0, Math.PI / 2); f.add(mesh); S.add(f); }
+    for (const x of [-16]) { const f = new THREE.Group(); for (let z = -26; z <= 26; z += 2) { const p = cy(0.08, 0.08, 7, M("#4a5560", { metalness: 0.6 }), 8); at(p, x, 3.5, z); f.add(p); } const mesh = new THREE.Mesh(new THREE.PlaneGeometry(52, 7), M("#7d8893", { transparent: true, opacity: 0.35, side: THREE.DoubleSide, roughness: 0.6 })); at(mesh, x, 3.5, 0, 0, Math.PI / 2); f.add(mesh); S.add(f); }
     const b = L.bench(8, "#2b59c3"); at(b, -13.5, 0, 6, 0, Math.PI / 2); S.add(b);
+    const b2 = L.bench(8, "#e8b04a"); at(b2, -13.5, 0, -7, 0, Math.PI / 2); S.add(b2); REF.awayBench = b2;
+    const cac = R.cactus(); at(cac, -13.8, 0, -12.6); S.add(cac); REF.cactus = cac;
+    const bl = G.bleachers(44, 5, 5, 0.92); bl.position.set(21.5, 0, 0); bl.rotation.y = -Math.PI / 2; S.add(bl); REF.courtCrowd = bl;
+    const sbp = G.scoreboard(); at(sbp, 0, 17, -27); S.add(sbp); REF.courtScore = sbp;
+    for (const x of [-3.8, 3.8]) { const pole = cy(0.25, 0.25, 15, M("#3b4450", { metalness: 0.5, roughness: 0.4 }), 12); at(pole, x, 7.5, -27.8); S.add(pole); }
+    const cw = R.water(300, 300); cw.visible = false; S.add(cw); REF.courtWater = cw;
     for (let i = 0; i < 5; i++) { const h = T.house(i, false); at(h, -40 + i * 18, 0, -46); S.add(h); }
     for (let i = 0; i < 8; i++) { const t = T.tree(i + 50); at(t, -30 + i * 9, 0, -33 + (i % 2) * 3); S.add(t); }
     for (let i = 0; i < 6; i++) { const t = T.tree(i + 70); at(t, i % 2 ? 24 : -24, 0, -18 + i * 8); S.add(t); }
     const lp = T.streetLamp(false); at(lp, 15, 0, -10); S.add(lp);
-  }
-  // ===== KITCHEN (Kenney + room) =====
-  {
-    const S = addSet(scene, "kitchen");
-    room(S, { cx: 0, cz: 0, w: 30, d: 24, h: 12, floor: new THREE.MeshStandardMaterial({ map: planks("#c08a52", "#a8743f", [5, 4]), roughness: 0.45 }), wall: new THREE.MeshStandardMaterial({ map: paint("#fdf0dc", [1, 1], "stripes"), roughness: 0.85 }), low: new THREE.MeshStandardMaterial({ map: paint("#ffffff", [1, 1]), roughness: 0.7 }), lowH: 3.4, trim: "#ffffff",
-      openings: [{ wall: "N", at: -4.66, w: 5.2, h: 4.2, y0: 5.0, kind: "window" }, { wall: "E", at: -4, w: 5, h: 5,y0: 3.4, kind: "window", curtains: "#ffd6a5" }, { wall: "W", at: 6, w: 3.8, h: 8, kind: "door" }] });
-    const kz = -12 + 1.96;
-    model(S, "kitchenFridge", { s: 8.7, x: -12.2, z: -12 + 1.3, solid: true });
-    model(S, "kitchenCabinet", { s: 8.7, x: -8.4, z: kz, solid: true }); model(S, "kitchenSink", { s: 8.7, x: -4.66,z: kz, solid: true }); model(S, "kitchenStove", { s: 8.7, x: -0.92, z: kz, solid: true }); model(S, "kitchenCabinet", { s: 8.7, x: 2.82, z: kz, solid: true });
-    model(S, "kitchenCabinetUpper", { s: 8.7, x: -8.4, y: 7.2, z: -12 + 0.96 }); model(S, "kitchenCabinetUpper", { s: 8.7, x: 2.82, y: 7.2, z: -12 + 0.96 }); model(S, "hoodModern", { s: 8.7, x: -0.92, y: 6.9, z: -12 + 1.25 });
-    model(S, "kitchenMicrowave", { s: 8.7, x: -8.4, y: 3.92, z: kz - 0.2 }); model(S, "kitchenCoffeeMachine", { s: 8.7, x: 3.3, y: 3.92, z: kz - 0.4 }); model(S, "toaster", { s: 8.7, x: 1.4, y: 3.92, z: kz });
-    const bs = new THREE.Mesh(new THREE.PlaneGeometry(18.6, 3.2), new THREE.MeshStandardMaterial({ map: tiles("#e7f1f4", null, 6, "#c3cfd5", [6, 1]), roughness: 0.3 })); bs.position.set(-4.7, 5.5, -11.98); S.add(bs);
-    model(S, "tableCloth", { w: 8.6, x: 2, z: 2, solid: true, colors: { carpet: "#ffffff" } });
-    for (const [x, z, r] of [[2, -1.7, 0], [2, 5.7, Math.PI], [-3.6, 2, Math.PI / 2], [7.6, 2, -Math.PI / 2]]) model(S, "chairCushion", { h: 4.8, sx: 1.35, sz: 1.35, x, z, ry: r });
-    model(S, "rugRound", { w: 7, x: -6, z: 5, colors: { carpet: "#9fc5e8", carpetDarker: "#7fb0dd" } });
-    model(S, "pottedPlant", { h: 5.5, x: 13.3, z: -9.8 }); model(S, "pottedPlant", { h: 5.5, x: -13.2, z: 10.5 });
-    const bowl = cy(0.9, 0.6, 0.6, M("#d6573a"), 20); at(bowl, -9.5, 0.3, 4.5); S.add(bowl); const food = cy(0.75, 0.75, 0.1, M("#8a5a30"), 20); at(food, -9.5, 0.56, 4.5); S.add(food);
-    const name = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.4), M("#fff", { map: tex(256, 72, (g, w, h) => { g.fillStyle = "#d6573a"; g.fillRect(0, 0, w, h); g.fillStyle = "#fff"; g.font = "bold 48px sans-serif"; g.textAlign = "center"; g.fillText("BUDDY", w / 2, 54); }) })); at(name, -9.5, 0.35, 5.42); S.add(name);
-    picture(S, -14.6, 6.5, -4, Math.PI / 2, 3.2, 2.4, (g, w, h) => { g.fillStyle = "#87c4ff"; g.fillRect(0, 0, w, h); g.fillStyle = "#e0701f"; g.beginPath(); g.arc(w / 2, h / 2 + 10, 50, 0, 7); g.fill(); g.strokeStyle = "#1c1410"; g.lineWidth = 5; g.beginPath(); g.arc(w / 2, h / 2 + 10, 50, 0, 7); g.moveTo(w / 2 - 50, h / 2 + 10); g.lineTo(w / 2 + 50, h / 2 + 10); g.stroke(); });
-    const ceil = cy(1.0, 1.1, 0.3, M("#ffffff", { emissive: "#fff6e0", emissiveIntensity: 1.0 }), 32); at(ceil, 0, 11.85, 0); S.add(ceil);
   }
   // ===== GYM =====
   {
@@ -84,20 +80,8 @@ export async function buildSets(scene) {
     for (const z of [-24, 0, 24]) lamp(S, 0, H - 3, z, "#fff6e6", 900, 90, ["day", "night", "morning"]);
     const mic = L.microscope(); at(mic, -12.3, 0, 13.2, 0, Math.PI / 2); mic.scale.setScalar(1); S.add(mic); REF.microscope = mic;
     const tbl = rb(3, 1.2, 2.4, M("#3b4450", { roughness: 0.5 }), 0.08); at(tbl, -12.3, 0.6, 13.2); S.add(tbl); mic.position.y = 1.2;
-  }
-  // ===== BEDROOM with dollhouse =====
-  {
-    const S = addSet(scene, "bed");
-    room(S, { cx: 0, cz: 0, w: 26, d: 22, h: 12, floor: new THREE.MeshStandardMaterial({ map: planks("#d9b892", "#c9a47a", [5, 4]), roughness: 0.5 }), wall: new THREE.MeshStandardMaterial({ map: paint("#cfe6ff", [1, 1], "stars"), roughness: 0.85 }), low: new THREE.MeshStandardMaterial({ map: paint("#ffffff", [1, 1]), roughness: 0.7 }), lowH: 3.4, trim: "#ffffff",
-      openings: [{ wall: "N", at: 6, w: 5, h: 4.4, y0: 4, kind: "window", curtains: "#ffd166" }, { wall: "W", at: 5,w: 3.8, h: 8, kind: "door" }] });
-    const dh = G.dollhouse(); at(dh, -2, 0.25, -5.6); S.add(dh); REF.dollhouse = dh;
-    model(S, "bedSingle", { w: 5.8, sy: 1.6, x: 9.5, z: -2, ry: 0, colors: { carpet: "#3557d6", carpetWhite: "#ffffff" } });
-    model(S, "rugRound", { w: 9, x: -1, z: 1, colors: { carpet: "#f6c26b", carpetDarker: "#eab052" } });
-    model(S, "bookcaseOpen", { h: 7.2, x: -12, z: -6, ry: Math.PI / 2 });
-    model(S, "bear", { h: 2.2, x: -10.5, z: 4, ry: 0.7 });
-    const ball = L.basketball(); at(ball, 4, 0, 4); S.add(ball);
-    picture(S, 12.95, 6.5, 5, -Math.PI / 2, 3, 4, (g, w, h) => { g.fillStyle = "#2a3f9e"; g.fillRect(0, 0, w, h); g.fillStyle = "#f5c542"; g.font = "900 70px Georgia, serif"; g.textAlign = "center"; g.fillText("HUSS", w / 2, h / 2 + 24); });
-    const ceil = cy(1.0, 1.1, 0.3, M("#ffffff", { emissive: "#fff6e0", emissiveIntensity: 1.0 }), 32); at(ceil, 0, 11.85, 0); S.add(ceil);
+    mic.visible = tbl.visible = false;
+    const gw = R.water(75, 75); gw.visible = false; S.add(gw); REF.gymWater = gw;
   }
 }
 // lighting per set/mode â€” crisp, never blown (exposure <= 1.0)
@@ -107,8 +91,12 @@ export function lightRig(renderer, scene, hemi, key, setName, mode) {
   const outdoor = setName === "town" || setName === "court";
   renderer.toneMappingExposure = 0.95;
   if (outdoor) {
-    scene.background = new THREE.Color("#9fd4ff");
-    if (mode === "morning") { hemi.color.set("#ffe8cc"); hemi.groundColor.set("#7a8a5a"); hemi.intensity = 1.05; key.color.set("#ffd9a8"); key.intensity = 2.0; key.position.set(x - 40, 30, 40); }
+    const rainy = mode === "rain";
+    for (const k of ["town", "court"]) { SETS[k].userData.daySky.visible = !rainy; SETS[k].userData.rainSky.visible = rainy; }
+    scene.background = new THREE.Color(rainy ? "#a9b6c4" : "#9fd4ff");
+    if (rainy) { hemi.color.set("#dfe7f0"); hemi.groundColor.set("#6f7f70"); hemi.intensity = 1.15; key.color.set("#e8eef6"); key.intensity = 1.0; key.position.set(x + 20, 50, 30); }
+    else if (mode === "hot") { hemi.color.set("#fff1d6"); hemi.groundColor.set("#a89060"); hemi.intensity = 1.0; key.color.set("#fff0d0"); key.intensity = 2.4; key.position.set(x + 30, 55, 40); }
+    else if (mode === "morning") { hemi.color.set("#ffe8cc"); hemi.groundColor.set("#7a8a5a"); hemi.intensity = 1.05; key.color.set("#ffd9a8"); key.intensity = 2.0; key.position.set(x - 40, 30, 40); }
     else { hemi.color.set("#e6f2ff"); hemi.groundColor.set("#7aa860"); hemi.intensity = 1.0; key.color.set("#fff4e2"); key.intensity = 2.2; key.position.set(x + 30, 50, 40); }
     key.target.position.set(x, 0, 0); scene.environmentIntensity = 0.35;
   } else {
