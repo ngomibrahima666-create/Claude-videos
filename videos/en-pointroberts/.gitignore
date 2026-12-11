@@ -1,0 +1,7 @@
+tools/node_modules/
+.hyperframes/
+renders/snap*/
+renders/cover_src.png
+renders/render.log
+assets/audio/take_v1_slow.mp3
+assets/audio/mix_raw.f32
