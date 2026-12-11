@@ -3,3 +3,5 @@ snaps/
 preview/snap/
 node_modules/
 .hyperframes/
+cover/frame/
+cover/*/snaps/
