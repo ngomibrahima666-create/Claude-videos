@@ -249,9 +249,9 @@ S(c("ever") - 0.04, "town", "day", 38, F(hero, { d: 3.6, d1: 3.3, yaw: 0.1, dy: 
   put(hero, "town", -20, 0.03, 1.5, -0.2, 0.8); hero.face({ eyes: "wide", mouth: "o", brows: "up" }); const b = ball(); const h = handOf(hero); b.position.set(h.x, h.y - 1.2, h.z);
 });
 // 27 — "The mayor locked my ball in his office": mayor puts the ball in the safe and shuts it
-S(c("the", 7) - 0.06, "office", "day", 50, Cm("office", [-4, 6.5, -3], [7, 2.4, -7.2], [-3.2, 6.2, -3.4], [7, 2.4, -7.2]), (lt, d) => {
+S(c("the", 7) - 0.06, "office", "day", 50, Cm("office", [2.6, 5.6, -0.6], [9.4, 2.2, -7.6], [3.2, 5.4, -1.2], [9.4, 2.2, -7.6]), (lt, d) => {
   const u = clamp(lt / d, 0, 1); REF.safe.userData.open(lerp(1.4, 0, eio(seg(u, 0.45, 0.35))));
-  put(mayor, "office", 6.2, 0, -5.4, Math.PI - 0.5); mayor.face({ eyes: "squint", mouth: "smirk" }); mayor.arms[1].rotation.set(-1.4, 0, 0); mayor.arms[0].rotation.set(-0.8, 0, -0.2);
+  put(mayor, "office", 10.9, 0, -6.4, -1.82); mayor.face({ eyes: "squint", mouth: "smirk" }); mayor.arms[1].rotation.set(-1.4, 0, 0); mayor.arms[0].rotation.set(-0.8, 0, -0.2);
   const b = ball(); if (u < 0.45) { const h = handOf(mayor); b.position.set(lerp(h.x, X.office + 8.5, eio(seg(u, 0.1, 0.3))), lerp(h.y - 1.25, 1.0, eio(seg(u, 0.1, 0.3))), lerp(h.z, -8.6, eio(seg(u, 0.1, 0.3)))); } else { b.position.set(X.office + 8.5, 1.0, -8.6); }
   return [{ who: mayor, text: "MINE NOW.", at: 0.9 }];
 });
