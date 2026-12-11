@@ -20,7 +20,7 @@ const DRY_GRASS = () => tex(256, 256, (g, W, H) => { g.fillStyle = "#d8b85a"; g.
 function weather(S, floodW = 300, floodD = 220) {
   const sk = { day: S.children.find((o) => o.geometry && o.geometry.type === "SphereGeometry" && o.geometry.parameters.radius === 400), rain: sky("#5d6878", "#a9b3bf"), dry: sky("#f0a040", "#ffe2a0") };
   sk.rain.visible = sk.dry.visible = false; S.add(sk.rain); S.add(sk.dry);
-  const sunP = R.sun(14); sunP.position.set(60, 95, -230); sunP.lookAt(0, 0, 0); sunP.visible = false; S.add(sunP);
+  const sunP = R.sun(14); sunP.position.set(40, 55, -230); sunP.lookAt(0, 0, 0); sunP.visible = false; S.add(sunP);
   const leafMats = new Set(); S.traverse((o) => { if (o.isMesh && o.material && o.material.color && !o.material.map) { const c = o.material.color; if (c.g > c.r * 1.15 && c.g > c.b * 1.15) leafMats.add(o.material); } });
   for (const m of leafMats) m.userData.c0 = m.color.clone();
   const g = S.userData.grass, gMap = g ? g.material.map : null, dMap = g ? DRY_GRASS() : null; if (dMap && gMap) { dMap.wrapS = dMap.wrapT = THREE.RepeatWrapping; dMap.repeat.copy(gMap.repeat); }
