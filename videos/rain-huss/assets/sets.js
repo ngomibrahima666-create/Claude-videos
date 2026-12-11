@@ -50,6 +50,8 @@ export async function buildSets(scene) {
     for (let i = 0; i < 12; i++) { const f = T.fence(9, "#ffffff"); at(f, -92 + i * 16, 0, -10.6); S.add(f); }
     const c1 = T.car("#e8473a"); at(c1, 14, 0, 2.2); S.add(c1); const c2 = T.car("#3b82f6"); at(c2, -50, 0, -2.2, 0, Math.PI); S.add(c2); const c3 = T.car("#f5c542"); at(c3, 46, 0, 2.2); S.add(c3);
     REF.townCar = c1; const tank = R.carTank(); c1.add(tank); tank.visible = false; REF.carTank = tank;
+    { const cab = c1.children[1], win = c1.children[2], wm0 = win.material, wm1 = M("#bfe6ff", { transparent: true, opacity: 0.28, roughness: 0.05, depthWrite: false }); const roof = rb(4.6, 0.2, 3.3, cab.material, 0.08); at(roof, -0.5, 3.62, 0); roof.visible = false; c1.add(roof);
+      REF.setTank = (on) => { tank.visible = on; cab.visible = !on; roof.visible = on; win.material = on ? wm1 : wm0; }; }
     const sg = R.sign(); at(sg, -26, 0, -6.2); sg.visible = false; S.add(sg); REF.noSign = sg;
     weather(S, 400, 60);
   }
