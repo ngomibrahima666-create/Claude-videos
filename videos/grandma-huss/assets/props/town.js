@@ -111,8 +111,7 @@ export function car(col = "#e8473a") {
 // FENCE (picket, length L along x)
 export function fence(L = 12, col = "#ffffff") {
   const g = new THREE.Group(), m = M(col, { roughness: 0.6 });
-  for (let x = -L / 2; x <= L / 2 + 0.01; x += 0.7) { const p = rb(0.32, 2.0, 0.14, m, 0.05); at(p, x, 1.0, 0); g.add(p); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.32, 4), m); at(tip, x, 2.15, 0, 0, Math.PI / 4); tip.c
-astShadow = true; g.add(tip); }
+  for (let x = -L / 2; x <= L / 2 + 0.01; x += 0.7) { const p = rb(0.32, 2.0, 0.14, m, 0.05); at(p, x, 1.0, 0); g.add(p); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.32, 4), m); at(tip, x, 2.15, 0, 0, Math.PI / 4); tip.castShadow = true; g.add(tip); }
   for (const y of [0.6, 1.5]) { const r = bx(L + 0.4, 0.18, 0.1, m); at(r, 0, y, -0.1); g.add(r); }
   return g;
 }

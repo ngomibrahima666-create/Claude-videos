@@ -189,8 +189,7 @@ export function makeChar(o) {
   if (o.hat) { o.hat(head, HH); }
   root.traverse((m) => { if (m.isMesh) { m.castShadow = true; } });
   const ch = { root, hips, torso, legs, arms, neck, head, skin, skinBase, faceMat, faceKey: "", o, extras: {} };
-  ch.face = (e) => { const k = JSON.stringify(e); if (k !== ch.faceKey) { ch.faceKey = k; faceMat.map = faceMat.emiss
-iveMap = faceTex({ lashes: o.lashes, ...e }); faceMat.needsUpdate = true; } };
+  ch.face = (e) => { const k = JSON.stringify(e); if (k !== ch.faceKey) { ch.faceKey = k; faceMat.map = faceMat.emissiveMap = faceTex({ lashes: o.lashes, ...e }); faceMat.needsUpdate = true; } };
   ch.red = (k) => {
     const c = skinBase.clone().lerp(new THREE.Color("#f0140a"), clamp(k, 0, 1));
     skin.color.copy(c); skin.emissive.set("#ff1a0a"); skin.emissiveIntensity = 0.5 * clamp(k, 0, 1);
@@ -233,8 +232,7 @@ export function woodTex(c1 = "#a8743f", c2 = "#8d5f31") {
   }, { repeat: [1, 1] });
 }
 export function tileTex(c1 = "#e9edf2", c2 = "#cfd6de", n = 8) {
-  return ctex(512, 512, (g, w, h) => { const s = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.f
-illStyle = (i + j) % 2 ? c1 : c2; g.fillRect(i * s, j * s, s, s); } g.strokeStyle = "rgba(0,0,0,0.12)"; g.lineWidth = 3; for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, h); g.stroke(); g.beginPath(); g.moveTo(0, i * s); g.lineTo(w, i * s); g.stroke(); } });
+  return ctex(512, 512, (g, w, h) => { const s = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = (i + j) % 2 ? c1 : c2; g.fillRect(i * s, j * s, s, s); } g.strokeStyle = "rgba(0,0,0,0.12)"; g.lineWidth = 3; for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, h); g.stroke(); g.beginPath(); g.moveTo(0, i * s); g.lineTo(w, i * s); g.stroke(); } });
 }
 export function stripeTex(c1, c2, n = 16) {
   return ctex(256, 256, (g, w, h) => { const s = w / n; for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? c1 : c2; g.fillRect(i * s, 0, s, h); } });

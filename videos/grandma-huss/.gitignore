@@ -1,0 +1,5 @@
+snaps/
+.hyperframes/
+cover/frame/
+index.html.bak
+__pycache__/

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>In this town grandma is the best hooper</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; 
+}
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* @synelite1 caption: ONE word at a time, bold white, soft shadow, a bit below centre */
+      #cap { position: absolute; left: 60px; width: 960px; top: 1090px; text-align: center; font-weight: 800; font-size: 58px; line-height: 1.15;
+        color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+        border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="53.56" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="53.56" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="53.56" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="53.56" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="53.56" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="53.56" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = (function () {
+        const W = [{"w": "In", "s": 0.15, "e": 0.31}, {"w": "this", "s": 0.31, "e": 0.49}, {"w": "town,", "s": 0.49, "e": 0.71}, {"w": "grandma", "s": 1.03, "e": 1.23}, {"w": "is", "s": 1.23, "e": 1.51}, {"w": "the", "s": 1.51, "e": 1.61}, {"w": "best", "s": 1.61, "e": 1.89}, {"w": "hooper.", "s": 1.89, "e": 2.21}, {"w": "Huss,", "s": 2.49, "e": 2.71}, {"w": "huss,", "s": 2.87, "e": 3.13}, {"w": "huss!", "s": 3.27, "e": 3.55}, {"w": "You", "s": 3.85, "e": 3.91}, {"w": "see,", "s": 3.91, "e": 4.05}, {"w": "I'm", "s": 4.41, "e": 4.57}, {"w": "the", "s": 4.57, "e": 4.67}, {"w": "best", "s": 4.67, "e": 4.91}, {"w": "dribbler", "s": 4.91, "e": 5.25}, {"w": "in", "s": 5.25, "e": 5.37}, {"w": "town.", "s": 5.37, "e": 5.59}, {"w": "Everybody", "s": 5.87, "e": 6.13}, {"w": "says", "s": 6.13, "e": 6.33}, {"w": "I", "s": 6.33, "e": 6.47}, {"w": "dribble", "s": 6.47, "e": 6.71}, {"w": "too", "s": 6.71, "e": 6.87}, {"w": "much,", "s": 6.87, "e": 7.11}, {"w": "but", "s": 7.33, "e": 7.49}, {"w": "grandma", "s": 7.49, "e": 7.81}, {"w": "is", "s": 7.81, "e": 8.05}, {"w": "different.", "s": 8.05, "e": 8.39}, {"w": "She", "s": 8.79, "e": 8.93}, {"w": "dribbles", "s": 8.93, "e": 9.19}, {"w": "with", "s": 9.19, "e": 9.35}, {"w": "her", "s": 9.35, "e": 9.45}, {"w": "cane.", "s": 9.45, "e": 9.67}, {"w": "She", "s": 10.05, "e": 10.15}, {"w": "crosses", "s": 10.15, "e": 10.45}, {"w": "up", "s": 10.45, "e": 10.63}, {"w": "the", "s": 10.63, "e": 10.75}, {"w": "dog", "s": 10.75, "e": 10.93}, {"w": "every", "s": 10.93, "e": 11.39}, {"w": "morning.", "s": 11.39, "e": 11.69}, {"w": "She", "s": 11.99, "e": 12.11}, {"w": "dunks", "s": 12.11, "e": 12.39}, {"w": "over", "s": 12.39, "e": 12.57}, {"w": "the", "s": 12.57, "e": 12.69}, {"w": "mailbox", "s": 12.69, "e": 12.93}, {"w": "before", "s": 12.93, "e": 13.39}, {"w": "breakfast.", "s": 13.39, "e": 13.71}, {"w": "Coach", "s": 14.27, "e": 14.41}, {"w": "tried", "s": 14.41, "e": 14.61}, {"w": "to", "s": 14.61, "e": 14.75}, {"w": "guard", "s": 14.75, "e": 14.89}, {"w": "her", "s": 14.89, "e": 15.07}, {"w": "once.", "s": 15.07, "e": 15.29}, {"w": "He's", "s": 15.61, "e": 15.83}, {"w": "still", "s": 15.83, "e": 16.01}, {"w": "on", "s": 16.01, "e": 16.17}, {"w": "the", "s": 16.17, "e": 16.25}, {"w": "floor.", "s": 16.25, "e": 16.51}, {"w": "The", "s": 16.83, "e": 16.91}, {"w": "mayor", "s": 16.91, "e": 17.15}, {"w": "even", "s": 17.15, "e": 17.41}, {"w": "gave", "s": 17.41, "e": 17.53}, {"w": "her", "s": 17.53, "e": 17.65}, {"w": "the", "s": 17.65, "e": 17.75}, {"w": "key", "s": 17.75, "e": 17.97}, {"w": "to", "s": 17.97, "e": 18.07}, {"w": "the", "s": 18.07, "e": 18.23}, {"w": "gym.", "s": 18.23, "e": 18.45}, {"w": "Huss,", "s": 18.83, "e": 19.05}, {"w": "huss!", "s": 19.21, "e": 19.47}, {"w": "Then", "s": 19.81, "e": 19.93}, {"w": "came", "s": 19.93, "e": 20.11}, {"w": "the", "s": 20.11, "e": 20.27}, {"w": "big", "s": 20.27, "e": 20.45}, {"w": "game.", "s": 20.45, "e": 20.71}, {"w": "Me", "s": 21.03, "e": 21.15}, {"w": "against", "s": 21.15, "e": 21.39}, {"w": "grandma.", "s": 21.39, "e": 21.63}, {"w": "One", "s": 21.99, "e": 22.13}, {"w": "on", "s": 22.13, "e": 22.25}, {"w": "one.", "s": 22.25, "e": 22.45}, {"w": "The", "s": 22.77, "e": 22.85}, {"w": "whole", "s": 22.85, "e": 23.01}, {"w": "town", "s": 23.01, "e": 23.21}, {"w": "came", "s": 23.21, "e": 23.45}, {"w": "to", "s": 23.45, "e": 23.59}, {"w": "watch.", "s": 23.59, "e": 23.77}, {"w": "Bro,", "s": 24.17, "e": 24.35}, {"w": "she's", "s": 24.59, "e": 24.85}, {"w": "ninety", "s": 24.85, "e": 25.09}, {"w": "years", "s": 25.09, "e": 25.37}, {"w": "old.", "s": 25.37, "e": 25.67}, {"w": "Then", "s": 25.95, "e": 26.11}, {"w": "she", "s": 26.11, "e": 26.27}, {"w": "scored", "s": 26.27, "e": 26.45}, {"w": "ten", "s": 26.45, "e": 26.75}, {"w": "in", "s": 26.75, "e": 26.89}, {"w": "a", "s": 26.89, "e": 26.95}, {"w": "row.", "s": 26.95, "e": 27.13}, {"w": "The", "s": 27.49, "e": 27.59}, {"w": "whole", "s": 27.59, "e": 27.79}, {"w": "gym", "s": 27.79, "e": 28.07}, {"w": "laughed", "s": 28.07, "e": 28.35}, {"w": "at", "s": 28.35, "e": 28.53}, {"w": "me.", "s": 28.53, "e": 28.67}, {"w": "That's", "s": 28.93, "e": 29.19}, {"w": "when", "s": 29.19, "e": 29.27}, {"w": "I", "s": 29.27, "e": 29.39}, {"w": "saw", "s": 29.39, "e": 29.59}, {"w": "it.", "s": 29.59, "e": 29.75}, {"w": "Grandma", "s": 29.75, "e": 30.17}, {"w": "goes", "s": 30.17, "e": 30.39}, {"w": "to", "s": 30.39, "e": 30.55}, {"w": "bed", "s": 30.55, "e": 30.69}, {"w": "at", "s": 30.69, "e": 30.83}, {"w": "eight,", "s": 30.83, "e": 31.01}, {"w": "so", "s": 31.25, "e": 31.39}, {"w": "I", "s": 31.39, "e": 31.51}, {"w": "didn't", "s": 31.51, "e": 31.73}, {"w": "shoot.", "s": 31.73, "e": 31.91}, {"w": "I", "s": 32.27, "e": 32.33}, {"w": "just", "s": 32.33, "e": 32.47}, {"w": "dribbled.", "s": 32.47, "e": 32.93}, {"w": "Huss,", "s": 33.21, "e": 33.41}, {"w": "around", "s": 33.63, "e": 33.87}, {"w": "the", "s": 33.87, "e": 34.03}, {"w": "bench.", "s": 34.03, "e": 34.31}, {"w": "Huss,", "s": 34.67, "e": 34.93}, {"w": "behind", "s": 35.21, "e": 35.43}, {"w": "the", "s": 35.43, "e": 35.55}, {"w": "referee.", "s": 35.55, "e": 35.87}, {"w": "Huss,", "s": 36.31, "e": 36.55}, {"w": "at", "s": 36.85, "e": 36.97}, {"w": "eight", "s": 36.97, "e": 37.19}, {"w": "o'clock,", "s": 37.19, "e": 37.47}, {"w": "grandma", "s": 37.87, "e": 38.03}, {"w": "fell", "s": 38.03, "e": 38.27}, {"w": "asleep", "s": 38.27, "e": 38.53}, {"w": "in", "s": 38.53, "e": 38.71}, {"w": "her", "s": 38.71, "e": 38.79}, {"w": "chair.", "s": 38.79, "e": 39.05}, {"w": "I", "s": 39.41, "e": 39.49}, {"w": "took", "s": 39.49, "e": 39.65}, {"w": "one", "s": 39.65, "e": 39.93}, {"w": "shot", "s": 39.93, "e": 40.21}, {"w": "and", "s": 40.21, "e": 40.63}, {"w": "won", "s": 40.63, "e": 40.87}, {"w": "the", "s": 40.87, "e": 41.05}, {"w": "game.", "s": 41.05, "e": 41.29}, {"w": "The", "s": 41.63, "e": 41.71}, {"w": "next", "s": 41.71, "e": 41.83}, {"w": "morning,", "s": 41.83, "e": 42.05}, {"w": "everybody", "s": 42.21, "e": 42.53}, {"w": "copied", "s": 42.53, "e": 42.81}, {"w": "my", "s": 42.81, "e": 42.95}, {"w": "trick.", "s": 42.95, "e": 43.13}, {"w": "The", "s": 43.43, "e": 43.51}, {"w": "mayor", "s": 43.51, "e": 43.69}, {"w": "dribbled,", "s": 43.69, "e": 44.05}, {"w": "the", "s": 44.25, "e": 44.33}, {"w": "teacher", "s": 44.33, "e": 44.55}, {"w": "dribbled,", "s": 44.55, "e": 44.95}, {"w": "even", "s": 45.07, "e": 45.33}, {"w": "the", "s": 45.33, "e": 45.47}, {"w": "dog.", "s": 45.47, "e": 45.69}, {"w": "Huss,", "s": 46.09, "e": 46.29}, {"w": "huss,", "s": 46.39, "e": 46.6}, {"w": "huss!", "s": 46.7, "e": 46.95}, {"w": "Now", "s": 47.11, "e": 47.25}, {"w": "nobody", "s": 47.25, "e": 47.61}, {"w": "in", "s": 47.61, "e": 47.77}, {"w": "town", "s": 47.77, "e": 47.95}, {"w": "ever", "s": 47.95, "e": 48.29}, {"w": "shoots.", "s": 48.29, "e": 48.53}, {"w": "Every", "s": 48.93, "e": 49.15}, {"w": "game", "s": 49.15, "e": 49.37}, {"w": "lasts", "s": 49.37, "e": 49.57}, {"w": "all", "s": 49.57, "e": 49.91}, {"w": "night.", "s": 49.91, "e": 50.15}, {"w": "And", "s": 50.41, "e": 50.51}, {"w": "grandma,", "s": 50.51, "e": 50.83}, {"w": "she", "s": 51.09, "e": 51.25}, {"w": "only", "s": 51.25, "e": 51.43}, {"w": "plays", "s": 51.43, "e": 51.65}, {"w": "in", "s": 51.65, "e": 51.79}, {"w": "the", "s": 51.79, "e": 51.83}, {"w": "morning", "s": 51.83, "e": 52.07}, {"w": "now.", "s": 52.07, "e": 52.27}, {"w": "Huss!", "s": 52.57, "e": 52.73}];
+        // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+        const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+        function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+        return { W, cue, DUR: 53.56 };
+      })();
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>

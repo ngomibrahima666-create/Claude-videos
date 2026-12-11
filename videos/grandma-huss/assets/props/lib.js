@@ -5,11 +5,9 @@ import { RoundedBoxGeometry } from "three/addons/RoundedBoxGeometry.js";
 // ---------- shared helpers ----------
 export const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, metalness: 0, ...o });
 export function rb(w, h, d, m, r = 0.08, seg = 3) { const x = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001)), m); x.castShadow = x.receiveShadow = true; return x; }
-export function bx(w, h, d, m) { const x = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); x.castShadow = x.receiv
-eShadow = true; return x; }
+export function bx(w, h, d, m) { const x = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); x.castShadow = x.receiveShadow = true; return x; }
 export function cy(rt, rb_, h, m, s = 24) { const x = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb_, h, s), m); x.castShadow = x.receiveShadow = true; return x; }
-export function sp(r, m, w = 24, h = 16) { const x = new THREE.Mesh(new THREE.SphereGeometry(r, w, h), m); x.castShad
-ow = x.receiveShadow = true; return x; }
+export function sp(r, m, w = 24, h = 16) { const x = new THREE.Mesh(new THREE.SphereGeometry(r, w, h), m); x.castShadow = x.receiveShadow = true; return x; }
 export function at(o, x, y, z, rx = 0, ry = 0, rz = 0) { o.position.set(x, y, z); o.rotation.set(rx, ry, rz); return o; }
 export function tex(w, h, draw, rep) {
   const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
@@ -67,8 +65,7 @@ export function hoop(opts = {}) {
 // ---------- COURT FLOOR (w x d, outdoor asphalt or indoor hardwood) ----------
 export function court(w = 30, d = 50, indoor = false) {
   const t = tex(1024, 1706, (c, W, H) => {
-    if (indoor) { const R = rnd(4); for (let y = 0; y < H; y += 24) for (let x = -R() * 120; x < W; x += 160) { const 
-k = R(); c.fillStyle = `rgb(${214 + k * 20},${160 + k * 18},${96 + k * 12})`; c.fillRect(x, y, 158, 22); } }
+    if (indoor) { const R = rnd(4); for (let y = 0; y < H; y += 24) for (let x = -R() * 120; x < W; x += 160) { const k = R(); c.fillStyle = `rgb(${214 + k * 20},${160 + k * 18},${96 + k * 12})`; c.fillRect(x, y, 158, 22); } }
     else { c.fillStyle = "#3d6db5"; c.fillRect(0, 0, W, H); c.fillStyle = "#2f8f5b"; c.fillRect(0, 0, W, 50); c.fillRect(0, H - 50, W, 50); c.fillRect(0, 0, 50, H); c.fillRect(W - 50, 0, 50, H); }
     const L = indoor ? "#ffffff" : "#ffffff"; c.strokeStyle = L; c.lineWidth = 9;
     c.strokeRect(50, 50, W - 100, H - 100); c.beginPath(); c.moveTo(50, H / 2); c.lineTo(W - 50, H / 2); c.stroke();
@@ -95,8 +92,7 @@ export function bench(len = 8, col = "#2b59c3") {
 }
 // ---------- DOG (blocky Roblox-style golden dog, ~3.4 tall, facing +z) ----------
 export function dog(col = "#c98a4b") {
-  const g = new THREE.Group(), fur = M(col, { roughness: 0.6 }), dark = M(shadeHex(col, -0.18), { roughness: 0.6 }), 
-white = M("#f6efe4", { roughness: 0.6 });
+  const g = new THREE.Group(), fur = M(col, { roughness: 0.6 }), dark = M(shadeHex(col, -0.18), { roughness: 0.6 }), white = M("#f6efe4", { roughness: 0.6 });
   const body = rb(1.8, 1.6, 3.2, fur, 0.35); at(body, 0, 2.0, 0); g.add(body);
   const chest = rb(1.5, 1.2, 0.3, white, 0.2); at(chest, 0, 1.9, 1.55); g.add(chest);
   g.userData.legs = [];
@@ -131,8 +127,7 @@ export function bell() {
 }
 // ---------- MICROSCOPE (â‰ˆ3 tall) ----------
 export function microscope() {
-  const g = new THREE.Group(), white = M("#f1f3f6", { roughness: 0.35 }), black = M("#20242a", { roughness: 0.4 }), c
-hrome = M("#cfd5dc", { metalness: 0.9, roughness: 0.2 });
+  const g = new THREE.Group(), white = M("#f1f3f6", { roughness: 0.35 }), black = M("#20242a", { roughness: 0.4 }), chrome = M("#cfd5dc", { metalness: 0.9, roughness: 0.2 });
   const base = rb(1.6, 0.3, 2.0, white, 0.12); at(base, 0, 0.15, 0); g.add(base);
   const armP = rb(0.45, 2.2, 0.5, white, 0.15); at(armP, 0, 1.3, -0.7, -0.15); g.add(armP);
   const stage = rb(1.2, 0.12, 1.1, black, 0.05); at(stage, 0, 1.2, 0.2); g.add(stage);

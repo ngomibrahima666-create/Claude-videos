@@ -82,8 +82,7 @@ export function makeChar(o) {
   const shoeM = plastic(o.shoes || "#2a2a2e", { roughness: 0.35 });
   const soleM = plastic("#f4f4f4", { roughness: 0.5 });
   const hips = new THREE.Group(); hips.position.y = 2; root.add(hips);
-  const torso = rb(2, 2, 1, [shirtSide, shirtSide, shirtTop, shirtTop, shirtFront, shirtBack], 0.14); torso.position.
-y = 1; hips.add(torso);
+  const torso = rb(2, 2, 1, [shirtSide, shirtSide, shirtTop, shirtTop, shirtFront, shirtBack], 0.14); torso.position.y = 1; hips.add(torso);
   const legs = [];
   for (const s of [-1, 1]) {
     const p = new THREE.Group(); p.position.set(s * 0.5, 0, 0); hips.add(p);
@@ -167,8 +166,7 @@ y = 1; hips.add(torso);
       sp.rotation.set(0.5 + Math.cos(a) * 0.25, 0, -Math.sin(a) * 0.6); hair.add(sp);
     }
   } else if (H === "bun") {
-    const bun = new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 24), hairM); bun.position.set(0, 1.5, -0.45); bun.c
-astShadow = true; hair.add(bun);
+    const bun = new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 24), hairM); bun.position.set(0, 1.5, -0.45); bun.castShadow = true; hair.add(bun);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.07, 12, 28), plastic(shade(hc, -0.08))); ring.position.set(0, 1.42, -0.38); ring.rotation.x = 1.2; hair.add(ring);
   }
   if (o.glasses) {
@@ -179,8 +177,7 @@ astShadow = true; hair.add(bun);
   }
   root.traverse((m) => { if (m.isMesh) m.castShadow = true; });
   const ch = { root, hips, torso, legs, arms, neck, head, skin, skinBase, faceMat, faceKey: "", o, extras: {}, scale: 1 };
-  ch.face = (e) => { const k = JSON.stringify(e); if (k !== ch.faceKey) { ch.faceKey = k; faceMat.map = faceMat.emiss
-iveMap = faceTex({ lashes: o.lashes, ...e }); faceMat.needsUpdate = true; } };
+  ch.face = (e) => { const k = JSON.stringify(e); if (k !== ch.faceKey) { ch.faceKey = k; faceMat.map = faceMat.emissiveMap = faceTex({ lashes: o.lashes, ...e }); faceMat.needsUpdate = true; } };
   ch.red = (k) => { k = clamp(k, 0, 1); skin.color.copy(skinBase).lerp(new THREE.Color("#f0140a"), k); skin.emissive.set("#ff1a0a"); skin.emissiveIntensity = 0.45 * k; };
   ch.reset = () => {
     root.visible = true; root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); root.scale.setScalar(1); ch.scale = 1;

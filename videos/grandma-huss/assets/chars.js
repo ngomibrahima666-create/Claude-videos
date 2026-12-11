@@ -4,8 +4,7 @@ import { RoundedBoxGeometry } from "three/addons/RoundedBoxGeometry.js";
 import { makeChar } from "./char.js";
 const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, ...o });
 const rb = (w, h, d, m, r = 0.06) => { const x = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001)), m); x.castShadow = x.receiveShadow = true; return x; };
-const cyl = (rt, rbm, h, m, s = 24) => { const x = new THREE.Mesh(new THREE.CylinderGeometry(rt, rbm, h, s), m); x.ca
-stShadow = true; return x; };
+const cyl = (rt, rbm, h, m, s = 24) => { const x = new THREE.Mesh(new THREE.CylinderGeometry(rt, rbm, h, s), m); x.castShadow = true; return x; };
 function ctex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; 
 }
 const hairOf = (ch) => ch.head.children[2];
@@ -45,8 +44,7 @@ function cap(ch, col) {
   const g = new THREE.Group(); ch.head.add(g);
   const dome = new THREE.Mesh(new THREE.SphereGeometry(0.75, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2), M(col, { roughness: 0.6 })); dome.scale.set(1, 0.7, 1); dome.position.y = 1.02; dome.castShadow = true; g.add(dome);
   const band = cyl(0.76, 0.76, 0.18, M(col, { roughness: 0.6 }), 36); band.position.y = 1.08; g.add(band);
-  const bill = rb(1.0, 0.07, 0.75, M(col, { roughness: 0.6 }), 0.03); bill.position.set(0, 1.0, 0.95); bill.rotation.
-x = 0.12; g.add(bill);
+  const bill = rb(1.0, 0.07, 0.75, M(col, { roughness: 0.6 }), 0.03); bill.position.set(0, 1.0, 0.95); bill.rotation.x = 0.12; g.add(bill);
   const btn = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), M(col)); btn.position.y = 1.55; g.add(btn);
 }
 function topHat(ch) {
@@ -103,4 +101,11 @@ export function grandma() {
     shirt: (g, w, h) => { g.fillStyle = "#ffffff"; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(w / 2 - 64 + i * 16, 30 + Math.sin((i / 8) * Math.PI) * 30, 6, 0, 7); g.fill(); } } });
   ch.name = "grandma"; return ch;
 }
-export const CAST = { hero, friend, coach, mom, giant, referee, mayor, teacher, grandma };
+// grandma in game kit: jersey "90", sweatband over her bun hair
+export function grandmaPro() {
+  const ch = makeChar({ skin: "#f6d5b5", hair: "bun", hairColor: "#d9d9de", lashes: true, glasses: true, shirtColor: "#c77dff", sleeves: "short", pants: "#6a4a8a", shoes: "#ffffff", seed: 29,
+    shirt: (g, w, h) => { g.fillStyle = "#ffffff"; g.font = "900 116px sans-serif"; g.textAlign = "center"; g.fillText("90", w / 2, 180); g.fillStyle = "rgba(255,255,255,0.9)"; g.fillRect(0, 0, w, 10); g.font = "900 34px sans-serif"; g.fillText("GRANDMA", w / 2, 64); } });
+  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.2, 40, 1, true), M("#ff4fa3", { roughness: 0.7, side: THREE.DoubleSide })); b.position.y = 1.02; ch.head.add(b);
+  ch.name = "grandmaPro"; return ch;
+}
+export const CAST = { hero, friend, coach, mom, giant, referee, mayor, teacher, grandma, grandmaPro };

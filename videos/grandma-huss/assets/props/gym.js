@@ -25,8 +25,7 @@ export function bleachers(len = 40, rows = 7, seed = 3, density = 0.85) {
   const faceI = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.95, 0.95), new THREE.MeshStandardMaterial({ map: faceT, transparent: true, roughness: 0.6 }), N);
   const hairI = new THREE.InstancedMesh(new THREE.SphereGeometry(0.68, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), M("#ffffff", { roughness: 0.55 }), N);
   const armI = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 2, 0.9), M("#ffffff", { roughness: 0.6 }), N * 2);
-  const shirts = ["#e53935", "#1e88e5", "#43a047", "#fdd835", "#8e24aa", "#fb8c00", "#ffffff", "#ec407a", "#00897b"], 
-skins = ["#f2c8a0", "#d9a57c", "#8a5a3c", "#f6d5b5", "#b97a50"], hairs = ["#2b1a10", "#5b3421", "#111111", "#e0b04a", "#9a9aa2", "#8a3a1a"];
+  const shirts = ["#e53935", "#1e88e5", "#43a047", "#fdd835", "#8e24aa", "#fb8c00", "#ffffff", "#ec407a", "#00897b"], skins = ["#f2c8a0", "#d9a57c", "#8a5a3c", "#f6d5b5", "#b97a50"], hairs = ["#2b1a10", "#5b3421", "#111111", "#e0b04a", "#9a9aa2", "#8a3a1a"];
   const col = new THREE.Color();
   people.forEach((p, k) => { const r2 = rnd(((seed * 7919 + k * 104729) ^ 0x5bd1e995) >>> 0); r2(); r2(); r2(); torsoI.setColorAt(k, col.set(shirts[Math.floor(r2() * shirts.length)])); const sk = skins[Math.floor(r2() * skins.length)]; headI.setColorAt(k, col.set(sk)); armI.setColorAt(2 * k, col.set(sk)); armI.setColorAt(2 * k + 1, col.set(sk)); hairI.setColorAt(k, col.set(hairs[Math.floor(r2() * hairs.length)])); faceI.setColorAt(k, col.set("#ffffff")); });
   for (const m of [torsoI, headI, hairI, armI]) { m.castShadow = true; m.receiveShadow = true; g.add(m); }

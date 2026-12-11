@@ -61,13 +61,11 @@ function rnd(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 10139
 export function planks(c1, c2, rep) {
   return cvTex(512, 512, (g, w, h) => {
     const r = rnd(9); const rows = 8, rh = h / rows;
-    for (let y = 0; y < rows; y++) { let x = -r() * 200; while (x < w) { const L = 160 + r() * 140; const c = new THREE.Color(c1).lerp(new THREE.Color(c2), r()); g.fillStyle = "#" + c.getHexString(); g.fillRect(x, y * rh, L, rh); g.st
-rokeStyle = "rgba(0,0,0,0.10)"; g.lineWidth = 1.5; for (let k = 0; k < 5; k++) { g.beginPath(); const yy = y * rh + 6 + k * (rh / 5) + r() * 3; g.moveTo(x, yy); g.bezierCurveTo(x + L * 0.3, yy + 3, x + L * 0.6, yy - 3, x + L, yy); g.stroke(); } g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(x, y * rh, 2, rh); x += L; } g.fillStyle = "rgba(0,0,0,0.22)"; g.fillRect(0, y * rh, w, 2); }
+    for (let y = 0; y < rows; y++) { let x = -r() * 200; while (x < w) { const L = 160 + r() * 140; const c = new THREE.Color(c1).lerp(new THREE.Color(c2), r()); g.fillStyle = "#" + c.getHexString(); g.fillRect(x, y * rh, L, rh); g.strokeStyle = "rgba(0,0,0,0.10)"; g.lineWidth = 1.5; for (let k = 0; k < 5; k++) { g.beginPath(); const yy = y * rh + 6 + k * (rh / 5) + r() * 3; g.moveTo(x, yy); g.bezierCurveTo(x + L * 0.3, yy + 3, x + L * 0.6, yy - 3, x + L, yy); g.stroke(); } g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(x, y * rh, 2, rh); x += L; } g.fillStyle = "rgba(0,0,0,0.22)"; g.fillRect(0, y * rh, w, 2); }
   }, rep);
 }
 export function tiles(c1, c2, n, grout, rep) {
-  return cvTex(512, 512, (g, w, h) => { const s = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.
-fillStyle = c2 && (i + j) % 2 ? c2 : c1; g.fillRect(i * s, j * s, s, s); g.fillStyle = "rgba(255,255,255,0.18)"; g.fillRect(i * s + 3, j * s + 3, s - 6, 4); } g.fillStyle = grout || "#c9cfd4"; for (let i = 0; i <= n; i++) { g.fillRect(i * s - 2, 0, 4, h); g.fillRect(0, i * s - 2, w, 4); } }, rep);
+  return cvTex(512, 512, (g, w, h) => { const s = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = c2 && (i + j) % 2 ? c2 : c1; g.fillRect(i * s, j * s, s, s); g.fillStyle = "rgba(255,255,255,0.18)"; g.fillRect(i * s + 3, j * s + 3, s - 6, 4); } g.fillStyle = grout || "#c9cfd4"; for (let i = 0; i <= n; i++) { g.fillRect(i * s - 2, 0, 4, h); g.fillRect(0, i * s - 2, w, 4); } }, rep);
 }
 export function paint(c, rep, pattern) {
   return cvTex(256, 256, (g, w, h) => {
