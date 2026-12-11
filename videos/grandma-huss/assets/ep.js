@@ -253,7 +253,7 @@ S(c("that's") - 0.06, "gym", "night", 40, F(hero, { d: 5.2, d1: 4.6, yaw: 0.25, 
   const b = ball(); const h = handOf(hero); b.position.set(h.x, h.y - 1.2, h.z);
 });
 // 31 — "Grandma goes to bed at eight": grandma asleep in her bed, clock on 8
-S(c("grandma", 4) - 0.06, "bed", "night", 44, Cm("bed", [1.5, 8.0, -2.5], [9.5, 3.2, -5.8], [2.0, 7.6, -2.8], [9.5, 3.2, -5.8]), (lt) => {
+S(c("grandma", 4) - 0.06, "bed", "night", 50, Cm("bed", [2.5, 11.5, 6], [9.5, 3.0, -5.5], [3.0, 11, 5.4], [9.5, 3.0, -5.5]), (lt) => {
   const bb = new THREE.Box3().setFromObject(REF.bed), cx = (bb.min.x + bb.max.x) / 2; const top = topAt(REF.bed, cx, (bb.min.z + bb.max.z) / 2) ?? bb.max.y;
   const fz = bb.min.z + 7.0; put(grandma, "bed", 0, 0, 0, 0); grandma.root.rotation.x = -Math.PI / 2; grandma.root.position.set(cx, top + 0.5, fz); grandma.face({ eyes: "closed", mouth: "o" });
   return [{ who: grandma, text: "Zzz...", at: 0.2, size: 46 }];
