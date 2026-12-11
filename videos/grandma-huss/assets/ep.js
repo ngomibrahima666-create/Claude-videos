@@ -337,9 +337,9 @@ S(c("every", 2) - 0.06, "court", "night", 50, Cm("court", [10, 7, 9], [0, 3, -6]
   put(hero, "court", 0, 0, -6, 0, 0.8); dribble(hero, ball(), lt, 1.2); hero.face({ eyes: "sad", mouth: "flat", brows: "sad" }); hero.neck.rotation.x = 0.3;
 });
 // 49 — "And grandma?": sunrise, grandma walks onto the empty court, everybody asleep on the floor
-S(c("and", 2) - 0.06, "court", "morning", 46, Cm("court", [11, 6.5, 13], [0, 2.2, -2], [10.4, 6.2, 12.2], [0, 2.2, -2]), (lt) => {
+S(c("and", 2) - 0.06, "court", "morning", 52, Cm("court", [11, 6.5, 14], [0, 2.2, -2], [10.4, 6.2, 12.2], [0, 2.2, -2]), (lt) => {
   townies.slice(0, 5).forEach((p, i) => { put(p, "court", -6 + i * 3, 0.5, -1 + (i % 2) * 3, 0); p.root.rotation.x = -Math.PI / 2; p.root.rotation.z = (i % 2 ? 0.4 : -0.3); p.face({ eyes: "closed", mouth: "o" }); const b = ball(); b.position.set(X.court - 6 + i * 3 + 1.4, 0, -3 + (i % 2) * 3); });
-  put(gpro, "court", 4.5 - lt * 0.8, 0, 1, -0.4); walk(gpro, lt, 0.7); dribble(gpro, ball(), lt, 2.2); gpro.face({ eyes: "happy", mouth: "smirk" });
+  put(gpro, "court", 3.5 - lt * 0.8, 0, 5.2, -0.5); walk(gpro, lt, 0.7); dribble(gpro, ball(), lt, 2.2); gpro.face({ eyes: "happy", mouth: "smirk" });
 });
 // 50 — "She only plays in the morning now": grandma dunks at sunrise, alone
 S(c("she", 5) - 0.06, "court", "morning", 46, Cm("court", [7.5, 6, -9], [0, 8, -20.5], [6.5, 6.8, -10.5], [0, 8.6, -20.5]), (lt, d) => {
