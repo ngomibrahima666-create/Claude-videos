@@ -1,0 +1,7 @@
+snaps/
+.hyperframes/
+cover/frame/
+index.html.bak
+__pycache__/
+renders/.*hf-transaction*/
+renders/work-*/
