@@ -73,7 +73,7 @@ W = json.load(open("vo/vo.words.json", encoding="utf8")); B = bounce()
 for w in W:
     if re.match(r"^huss[.!,]?$", w["w"].strip().lower()): place(mix, B, w["s"] + OFF + 0.02, 0.55)
 # swish on the winning basket: set SWISH_AT (seconds, timeline time) to the moment the ball drops through the net, or None
-SWISH_AT = None  # e.g. 34.8 — copy the start time of the "ball through the net" shot + ~0.6 s
+SWISH_AT = 39.4  # ball drops through the net (layup shot)
 if SWISH_AT: place(mix, swish(), SWISH_AT, 0.35)
 mix = mix / (np.abs(mix).max() + 1e-9) * 0.89
 with wave.open("assets/audio/mix_raw.wav", "wb") as w:

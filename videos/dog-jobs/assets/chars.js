@@ -101,4 +101,11 @@ export function grandma() {
     shirt: (g, w, h) => { g.fillStyle = "#ffffff"; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(w / 2 - 64 + i * 16, 30 + Math.sin((i / 8) * Math.PI) * 30, 6, 0, 7); g.fill(); } } });
   ch.name = "grandma"; return ch;
 }
-export const CAST = { hero, friend, coach, mom, giant, referee, mayor, teacher, grandma };
+export function dad() {
+  const ch = makeChar({ skin: "#e8b48c", hair: "short", hairColor: "#4a2e1a", shirtColor: "#f4f4f4", sleeves: "short", pants: "#5a6b8a", shoes: "#3a2a1a", seed: 31,
+    shirt: (g, w, h) => { g.fillStyle = "#f6f1e6"; g.fillRect(40, 40, w - 80, h - 40); g.strokeStyle = "#d9cfbd"; g.lineWidth = 4; g.strokeRect(40, 40, w - 80, h - 40); g.fillStyle = "#c95b4a"; g.font = "900 34px Georgia, serif"; g.textAlign = "center"; g.fillText("BAKER", w / 2, 150); g.strokeStyle = "#f6f1e6"; g.lineWidth = 8; g.beginPath(); g.moveTo(40, 40); g.lineTo(10, 0); g.moveTo(w - 40, 40); g.lineTo(w - 10, 0); g.stroke(); } });
+  // moustache
+  const mo = rb(0.7, 0.14, 0.12, M("#4a2e1a"), 0.05); mo.position.set(0, 0.5, 0.63); ch.head.add(mo);
+  ch.name = "dad"; return ch;
+}
+export const CAST = { dad, hero, friend, coach, mom, giant, referee, mayor, teacher, grandma };

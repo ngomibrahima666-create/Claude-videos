@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "historyId": "4923f956-85f0-49fb-a7d9-85cc1df99424",
+  "currentRevision": "e3fe38f6-9020-46e8-bd0c-cb109712b066",
+  "pendingChanges": false,
+  "files": {
+    "hyperframes.json": {
+      "hash": "edee724c8b1716ff1d8232cba7439c633c0888dfd64cfa0444318b746c81dd22",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/ed/edee724c8b1716ff1d8232cba7439c633c0888dfd64cfa0444318b746c81dd22"
+    },
+    "index.html": {
+      "hash": "fde9301f046162dcccf6e4a6a19b57feafc948eccd31a6b1e3707214184b81ae",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/fd/fde9301f046162dcccf6e4a6a19b57feafc948eccd31a6b1e3707214184b81ae"
+    },
+    "index.tpl": {
+      "hash": "e32e785731c152926e08c0d3bfe12f68b24276ccd53e41450f0fbb8a7fa35edf",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/e3/e32e785731c152926e08c0d3bfe12f68b24276ccd53e41450f0fbb8a7fa35edf"
+    },
+    "meta.json": {
+      "hash": "9e749f8040c68a207cd4cd09c86dcff9f8ab49aea6d1217dc89198d51d96a5d6",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/9e/9e749f8040c68a207cd4cd09c86dcff9f8ab49aea6d1217dc89198d51d96a5d6"
+    },
+    "package.json": {
+      "hash": "21a4266a4b397e156ac2f4a6bbc272c0ba3226493a2edbbe96f23b77c2d4c8b7",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/21/21a4266a4b397e156ac2f4a6bbc272c0ba3226493a2edbbe96f23b77c2d4c8b7"
+    },
+    "snap/contact-sheet.jpg": {
+      "hash": "0f756640aef748c3d366bbd0f895d226f68e28ceccf439cfd3902796146c1dda",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/0f/0f756640aef748c3d366bbd0f895d226f68e28ceccf439cfd3902796146c1dda"
+    },
+    "snap/frame-00-at-0.5s.png": {
+      "hash": "8ccbf31ea48ff892744f2dd16e97a6d7d811158f97857e7fb75b66c7bbf3b326",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/8c/8ccbf31ea48ff892744f2dd16e97a6d7d811158f97857e7fb75b66c7bbf3b326"
+    },
+    "snap/frame-01-at-1.5s.png": {
+      "hash": "6e8ae6834e05f7beeb3f1d71e7244395b0ebf06b72dc31d73c747dad3405f833",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/6e/6e8ae6834e05f7beeb3f1d71e7244395b0ebf06b72dc31d73c747dad3405f833"
+    },
+    "snap/frame-02-at-2.5s.png": {
+      "hash": "26415219d33ebcb44dbb609221b940fc0890ca17c0bfa90d4b193b9423175d0c",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/26/26415219d33ebcb44dbb609221b940fc0890ca17c0bfa90d4b193b9423175d0c"
+    },
+    "snap/frame-03-at-3.5s.png": {
+      "hash": "d4963b39bf4a905158e94ad17408779101498633a81da90484074bf44c17b614",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/d4/d4963b39bf4a905158e94ad17408779101498633a81da90484074bf44c17b614"
+    },
+    "snap/frame-04-at-4.5s.png": {
+      "hash": "88834b4fae1a05a5752a5354c87342d7f16b0327f0f39d49387c8423f32c6171",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/88/88834b4fae1a05a5752a5354c87342d7f16b0327f0f39d49387c8423f32c6171"
+    },
+    "snap/frame-05-at-5.5s.png": {
+      "hash": "3ffaee1d187359925fc71bdc9f8c857770dae90e7c540a2369ca72cce6f09388",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/3f/3ffaee1d187359925fc71bdc9f8c857770dae90e7c540a2369ca72cce6f09388"
+    },
+    "snap/frame-06-at-6.5s.png": {
+      "hash": "30005216d3ccc90de0f2266ca2d2598e33b126592ec816058e844b4346d0ebde",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/30/30005216d3ccc90de0f2266ca2d2598e33b126592ec816058e844b4346d0ebde"
+    },
+    "snap2/frame-00-at-0.5s.png": {
+      "hash": "c3eaf131c705fc034d9130714babb13d4127c31c8305c9a160d1052c306295ff",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/c3/c3eaf131c705fc034d9130714babb13d4127c31c8305c9a160d1052c306295ff"
+    },
+    "snap2/frame-01-at-1.5s.png": {
+      "hash": "e7226ce07c26a11867f857f1edbe43b0bfc8301e012fe4d70b4f7d877aef7f02",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/e7/e7226ce07c26a11867f857f1edbe43b0bfc8301e012fe4d70b4f7d877aef7f02"
+    },
+    "snap2/contact-sheet.jpg": {
+      "hash": "188c719a5cacd7b61f7dc230c4cdf813fe34cc6e8d215f087ec6bf6bfcafaea6",
+      "content": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/18/188c719a5cacd7b61f7dc230c4cdf813fe34cc6e8d215f087ec6bf6bfcafaea6"
+    }
+  },
+  "revisions": {
+    "4c5741b4-604d-447c-8bf6-ca1cdd903818": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796949748774,
+      "endedAt": 1796949748794,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/39/39e349937202170ab245241e4ccfb3f06648a61a525318a4cdf622082380f473",
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/cd/cd4b6ff9975fa6237e57b769b796f417749eb4de770e2c7ae43c82fc47f4bacf"
+        },
+        "snap/contact-sheet.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/1d/1d9181a7c07cf2048c67711d5ef506ef8633d4fbb4812c4d866b4a403f5a2477"
+        },
+        "snap/frame-00-at-0.5s.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/35/356203b3980064016295782a2089bff261f96874678d381c5f4ea3023f04f7df"
+        },
+        "snap/frame-01-at-1.5s.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/4f/4f5f76c531c1ed0898490f3a62465c3065095d183b684e24451ceaa9a41e80da"
+        },
+        "snap/frame-02-at-2.5s.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/05/05f96376226949a384df448e2d16b87cd945444bf3fbb241f2029204b31eab0b"
+        },
+        "snap/frame-03-at-3.5s.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/f9/f9138b03728331e631ca4c93b345269bde71f47b8e5909e20df5b12052e08103"
+        },
+        "snap/frame-04-at-4.5s.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/88/88c05aec1401f4a4bfc9fd4471d0d2fe335ea19d0ff488c17c5a28fced9f3282"
+        },
+        "snap/frame-05-at-5.5s.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/f5/f5abde019ce4056a5c584554e7d91c5bad04262f75680ac5ffbd59d419df2fcb"
+        },
+        "snap/frame-06-at-6.5s.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/7f/7f8d39f78ab86112de2057b29fe3477b043da1d63db763dfd9e58d5342eca527"
+        }
+      }
+    },
+    "6788c420-0991-4b98-bde5-72d36c825986": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796949799944,
+      "endedAt": 1796949799965,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/cd/cd4b6ff9975fa6237e57b769b796f417749eb4de770e2c7ae43c82fc47f4bacf",
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/23/2391495d1ed932ed3c862bc8a3d5b4d9806002485c17c47e2c3f7b0bc7a77b92"
+        },
+        "snap/contact-sheet.jpg": {
+          "before": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/1d/1d9181a7c07cf2048c67711d5ef506ef8633d4fbb4812c4d866b4a403f5a2477",
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/0f/0f756640aef748c3d366bbd0f895d226f68e28ceccf439cfd3902796146c1dda"
+        },
+        "snap/frame-00-at-0.5s.png": {
+          "before": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/35/356203b3980064016295782a2089bff261f96874678d381c5f4ea3023f04f7df",
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/8c/8ccbf31ea48ff892744f2dd16e97a6d7d811158f97857e7fb75b66c7bbf3b326"
+        },
+        "snap/frame-01-at-1.5s.png": {
+          "before": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/4f/4f5f76c531c1ed0898490f3a62465c3065095d183b684e24451ceaa9a41e80da",
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/6e/6e8ae6834e05f7beeb3f1d71e7244395b0ebf06b72dc31d73c747dad3405f833"
+        },
+        "snap/frame-02-at-2.5s.png": {
+          "before": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/05/05f96376226949a384df448e2d16b87cd945444bf3fbb241f2029204b31eab0b",
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/26/26415219d33ebcb44dbb609221b940fc0890ca17c0bfa90d4b193b9423175d0c"
+        },
+        "snap/frame-03-at-3.5s.png": {
+          "before": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/f9/f9138b03728331e631ca4c93b345269bde71f47b8e5909e20df5b12052e08103",
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/d4/d4963b39bf4a905158e94ad17408779101498633a81da90484074bf44c17b614"
+        },
+        "snap/frame-04-at-4.5s.png": {
+          "before": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/88/88c05aec1401f4a4bfc9fd4471d0d2fe335ea19d0ff488c17c5a28fced9f3282",
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/88/88834b4fae1a05a5752a5354c87342d7f16b0327f0f39d49387c8423f32c6171"
+        },
+        "snap/frame-05-at-5.5s.png": {
+          "before": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/f5/f5abde019ce4056a5c584554e7d91c5bad04262f75680ac5ffbd59d419df2fcb",
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/3f/3ffaee1d187359925fc71bdc9f8c857770dae90e7c540a2369ca72cce6f09388"
+        },
+        "snap/frame-06-at-6.5s.png": {
+          "before": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/7f/7f8d39f78ab86112de2057b29fe3477b043da1d63db763dfd9e58d5342eca527",
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/30/30005216d3ccc90de0f2266ca2d2598e33b126592ec816058e844b4346d0ebde"
+        }
+      }
+    },
+    "e3fe38f6-9020-46e8-bd0c-cb109712b066": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796949809961,
+      "endedAt": 1796949809972,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/23/2391495d1ed932ed3c862bc8a3d5b4d9806002485c17c47e2c3f7b0bc7a77b92",
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/fd/fde9301f046162dcccf6e4a6a19b57feafc948eccd31a6b1e3707214184b81ae"
+        },
+        "snap2/contact-sheet.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/18/188c719a5cacd7b61f7dc230c4cdf813fe34cc6e8d215f087ec6bf6bfcafaea6"
+        },
+        "snap2/frame-00-at-0.5s.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/c3/c3eaf131c705fc034d9130714babb13d4127c31c8305c9a160d1052c306295ff"
+        },
+        "snap2/frame-01-at-1.5s.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/4923f956-85f0-49fb-a7d9-85cc1df99424/blobs/e7/e7226ce07c26a11867f857f1edbe43b0bfc8301e012fe4d70b4f7d877aef7f02"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "4b0f134c-322a-4989-bb1c-4876ffdcacc8-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "ea972836-43e2-43ec-85bb-6fbfa4231c24-0",
+        "image": "/home/user/Claude-videos/videos/dog-jobs/preview/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796949763933,
+        "contentHash": "8ccbf31ea48ff892744f2dd16e97a6d7d811158f97857e7fb75b66c7bbf3b326",
+        "revision": null,
+        "inputFingerprint": "987473fd40a9be29074df947aecb4b2038b9c86fcc39178c012b4882c6afc6cc",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "ea972836-43e2-43ec-85bb-6fbfa4231c24-1",
+        "image": "/home/user/Claude-videos/videos/dog-jobs/preview/snap/frame-01-at-1.5s.png",
+        "time": 1.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796949763933,
+        "contentHash": "6e8ae6834e05f7beeb3f1d71e7244395b0ebf06b72dc31d73c747dad3405f833",
+        "revision": null,
+        "inputFingerprint": "987473fd40a9be29074df947aecb4b2038b9c86fcc39178c012b4882c6afc6cc",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "ea972836-43e2-43ec-85bb-6fbfa4231c24-2",
+        "image": "/home/user/Claude-videos/videos/dog-jobs/preview/snap/frame-02-at-2.5s.png",
+        "time": 2.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796949763933,
+        "contentHash": "26415219d33ebcb44dbb609221b940fc0890ca17c0bfa90d4b193b9423175d0c",
+        "revision": null,
+        "inputFingerprint": "987473fd40a9be29074df947aecb4b2038b9c86fcc39178c012b4882c6afc6cc",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "ea972836-43e2-43ec-85bb-6fbfa4231c24-3",
+        "image": "/home/user/Claude-videos/videos/dog-jobs/preview/snap/frame-03-at-3.5s.png",
+        "time": 3.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796949763933,
+        "contentHash": "d4963b39bf4a905158e94ad17408779101498633a81da90484074bf44c17b614",
+        "revision": null,
+        "inputFingerprint": "987473fd40a9be29074df947aecb4b2038b9c86fcc39178c012b4882c6afc6cc",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "ea972836-43e2-43ec-85bb-6fbfa4231c24-4",
+        "image": "/home/user/Claude-videos/videos/dog-jobs/preview/snap/frame-04-at-4.5s.png",
+        "time": 4.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796949763933,
+        "contentHash": "88834b4fae1a05a5752a5354c87342d7f16b0327f0f39d49387c8423f32c6171",
+        "revision": null,
+        "inputFingerprint": "987473fd40a9be29074df947aecb4b2038b9c86fcc39178c012b4882c6afc6cc",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "ea972836-43e2-43ec-85bb-6fbfa4231c24-5",
+        "image": "/home/user/Claude-videos/videos/dog-jobs/preview/snap/frame-05-at-5.5s.png",
+        "time": 5.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796949763933,
+        "contentHash": "3ffaee1d187359925fc71bdc9f8c857770dae90e7c540a2369ca72cce6f09388",
+        "revision": null,
+        "inputFingerprint": "987473fd40a9be29074df947aecb4b2038b9c86fcc39178c012b4882c6afc6cc",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "ea972836-43e2-43ec-85bb-6fbfa4231c24-6",
+        "image": "/home/user/Claude-videos/videos/dog-jobs/preview/snap/frame-06-at-6.5s.png",
+        "time": 6.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796949763933,
+        "contentHash": "30005216d3ccc90de0f2266ca2d2598e33b126592ec816058e844b4346d0ebde",
+        "revision": null,
+        "inputFingerprint": "987473fd40a9be29074df947aecb4b2038b9c86fcc39178c012b4882c6afc6cc",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "621ca93f-23e3-45f9-bcd3-f3eafe068ed8-0",
+        "image": "/home/user/Claude-videos/videos/dog-jobs/preview/snap2/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796949809027,
+        "contentHash": "c3eaf131c705fc034d9130714babb13d4127c31c8305c9a160d1052c306295ff",
+        "revision": null,
+        "inputFingerprint": "5b512cffba0647c50c3cd089c8d606bbbc7f77b6e90d1102698108f326879cf1",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "621ca93f-23e3-45f9-bcd3-f3eafe068ed8-1",
+        "image": "/home/user/Claude-videos/videos/dog-jobs/preview/snap2/frame-01-at-1.5s.png",
+        "time": 1.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796949809027,
+        "contentHash": "e7226ce07c26a11867f857f1edbe43b0bfc8301e012fe4d70b4f7d877aef7f02",
+        "revision": null,
+        "inputFingerprint": "5b512cffba0647c50c3cd089c8d606bbbc7f77b6e90d1102698108f326879cf1",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4b0f134c-322a-4989-bb1c-4876ffdcacc8-0",
+        "image": "/home/user/Claude-videos/videos/dog-jobs/preview/snap3/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796949816926,
+        "contentHash": "bedefb4b771a1011a94b80f5712af4848bd768306782234bda64b26124088484",
+        "revision": null,
+        "inputFingerprint": "606ada67be70330bc56dc90ef80da58548e0a9886fb7816ea5f3a052e3575adf",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "historyId": "0e7784e0-0cd5-460e-8480-c5f85bf1a2bc",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/0e7784e0-0cd5-460e-8480-c5f85bf1a2bc/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "079b343c3dc9da30f67687a45c7977cdbd489d0583fa73991d77f92b035ec67d",
+      "content": "/root/.cache/hyperframes/history/0e7784e0-0cd5-460e-8480-c5f85bf1a2bc/blobs/07/079b343c3dc9da30f67687a45c7977cdbd489d0583fa73991d77f92b035ec67d"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/0e7784e0-0cd5-460e-8480-c5f85bf1a2bc/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "hyperframes.json": {
+      "hash": "edee724c8b1716ff1d8232cba7439c633c0888dfd64cfa0444318b746c81dd22",
+      "content": "/root/.cache/hyperframes/history/0e7784e0-0cd5-460e-8480-c5f85bf1a2bc/blobs/ed/edee724c8b1716ff1d8232cba7439c633c0888dfd64cfa0444318b746c81dd22"
+    },
+    "index.html": {
+      "hash": "dd68ea4e360ea0854b448483aa94bb5f0728eedcce5d2ea0c7058d4e91080eb2",
+      "content": "/root/.cache/hyperframes/history/0e7784e0-0cd5-460e-8480-c5f85bf1a2bc/blobs/dd/dd68ea4e360ea0854b448483aa94bb5f0728eedcce5d2ea0c7058d4e91080eb2"
+    },
+    "meta.json": {
+      "hash": "9e749f8040c68a207cd4cd09c86dcff9f8ab49aea6d1217dc89198d51d96a5d6",
+      "content": "/root/.cache/hyperframes/history/0e7784e0-0cd5-460e-8480-c5f85bf1a2bc/blobs/9e/9e749f8040c68a207cd4cd09c86dcff9f8ab49aea6d1217dc89198d51d96a5d6"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "3a5dbbfb-a9e3-48cf-b5f7-65ef0501feba-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "3a5dbbfb-a9e3-48cf-b5f7-65ef0501feba-0",
+        "image": "/home/user/Claude-videos/videos/dog-jobs/cover/out34/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1440,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796951723221,
+        "contentHash": "0239a6a1190848ab7a3600b2d9772424c70406fb7d08ff853df81ecb78bb822e",
+        "revision": null,
+        "inputFingerprint": "f4f2eda71279c2e476efbd6f5b6dd7e4203376037e39dcdf27eb2e1d49f71c99",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  }
+}

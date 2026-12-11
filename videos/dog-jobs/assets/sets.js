@@ -4,8 +4,10 @@ import { M, rb, bx, cy, sp, at, tex } from "./props/lib.js";
 import * as L from "./props/lib.js";
 import * as T from "./props/town.js";
 import * as G from "./props/gym.js";
+import * as D from "./props/dogs.js";
+import { outsideTex } from "./world.js";
 import { loadModels, model, room, picture, planks, tiles, paint, topAt } from "./world.js";
-export const X = { town: 0, court: 200, kitchen: 300, gym: 400, bed: 500 };
+export const X = { town: 0, court: 200, kitchen: 300, gym: 400, bed: 500, school: 600, bakery: 700, yard: 800 };
 export const SETS = {}, REF = {};
 function addSet(scene, name) { const g = new THREE.Group(); g.position.x = X[name]; scene.add(g); g.updateMatrixWorld(true); g.userData = { x: X[name], solids: [], lamps: [], name }; SETS[name] = g; return g; }
 function lamp(S, x, y, z, color, power, dist, modes) { const l = new THREE.PointLight(color, 0, dist, 1.5); l.position.set(x, y, z); S.add(l); S.userData.lamps.push({ l, power, modes }); return l; }
@@ -14,7 +16,7 @@ function clouds(S, n, seed) { let s = seed; const r = () => ((s = (s * 1664525 +
 function grass(S, w, d, z = 0) { const t = tex(256, 256, (g, W, H) => { g.fillStyle = "#6bbf4a"; g.fillRect(0, 0, W, H); let s = 2; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); for (let i = 0; i < 1800; i++)
 { g.fillStyle = r() > 0.5 ? "#5fb240" : "#79cd58"; g.fillRect(r() * W, r() * H, 3, 6); } }, [w / 8, d / 8]); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M("#fff", { map: t, roughness: 0.95 })); m.rotation.x = -Math.PI / 2; m.position.z = z; m.receiveShadow = true; S.add(m); }
 export async function buildSets(scene) {
-  await loadModels(["kitchenCabinet", "kitchenSink", "kitchenStove", "kitchenFridge", "kitchenCabinetUpper", "hoodModern", "kitchenMicrowave", "kitchenCoffeeMachine", "toaster", "tableCloth", "chairCushion", "pottedPlant", "rugRectangle", "rugRound", "bedSingle", "sideTableDrawers", "lampSquareTable", "bookcaseOpen", "bear", "plantSmall1", "desk", "chairDesk", "trashcan"]);
+  await loadModels(["kitchenCabinet", "kitchenSink", "kitchenStove", "kitchenFridge", "kitchenCabinetUpper", "hoodModern", "kitchenMicrowave", "kitchenCoffeeMachine", "toaster", "tableCloth", "chairCushion", "pottedPlant", "rugRectangle", "rugRound", "bedSingle", "sideTableDrawers", "lampSquareTable", "bookcaseOpen", "bear", "plantSmall1", "desk", "chairDesk", "trashcan", "chair", "kitchenStoveElectric", "books", "lampRoundFloor"]);
   // ===== TOWN: road along x, houses both sides =====
   {
     const S = addSet(scene, "town");
@@ -72,7 +74,9 @@ export async function buildSets(scene) {
   {
     const S = addSet(scene, "gym");
     const W = 76, D = 76, H = 30;
-    room(S, { cx: 0, cz: 0, w: W, d: D, h: H, floor: new THREE.MeshStandardMaterial({ color: "#8a6a45", roughness: 0.6 }), wall: new THREE.MeshStandardMaterial({ map: paint("#d9dee8", [1, 1]), roughness: 0.85 }), low: new THREE.MeshStandardMaterial({ map: paint("#2a4fa8", [1, 1]), roughness: 0.8 }), lowH: 8, ceil: "#e9edf3", trim: "#ffffff" });
+    room(S, { cx: 0, cz: 0, w: W, d: D, h: H, floor: new THREE.MeshStandardMaterial({ color: "#8a6a45", roughness: 0.6 }), wall: new THREE.MeshStandardMaterial({ map: paint("#d9dee8", [1, 1]), roughness: 0.85 }), low: new THREE.MeshStandardMaterial({ map: paint("#2a4fa8", [1, 1]), roughness: 0.8 }), lowH: 8, ceil: "#e9edf3", trim: "#ffffff",
+      openings: [{ wall: "S", at: 0, w: 8, h: 10, kind: "door", open: -1.9, color: "#2a4fa8" }] });
+    { const bd = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.MeshBasicMaterial({ map: outsideTex("day", "street"), toneMapped: false })); at(bd, 0, 10, 46, 0, Math.PI, 0); S.add(bd); const gr2 = new THREE.Mesh(new THREE.PlaneGeometry(60, 10), M("#6cc24a", { roughness: 0.95 })); gr2.rotation.x = -Math.PI / 2; gr2.position.set(0, 0.01, 43); S.add(gr2); REF.gymDoor = new THREE.Vector3(0, 0, 38); }
     const c = L.court(30, 52, true); S.add(c);
     const h1 = L.hoop({ rimY: 10 }); at(h1, 0, 0, -24); S.add(h1); REF.gymRim = new THREE.Vector3(0, 10, -23.5);
     const h2 = L.hoop({ rimY: 10 }); at(h2, 0, 0, 24, 0, Math.PI); S.add(h2);
@@ -88,6 +92,50 @@ export async function buildSets(scene) {
     for (const z of [-24, 0, 24]) lamp(S, 0, H - 3, z, "#fff6e6", 900, 90, ["day", "night", "morning"]);
     const mic = L.microscope(); at(mic, -12.3, 0, 13.2, 0, Math.PI / 2); mic.scale.setScalar(1); S.add(mic); REF.microscope = mic;
     const tbl = rb(3, 1.2, 2.4, M("#3b4450", { roughness: 0.5 }), 0.08); at(tbl, -12.3, 0.6, 13.2); S.add(tbl); mic.position.y = 1.2;
+  }
+  // ===== CLASSROOM =====
+  {
+    const S = addSet(scene, "school");
+    room(S, { cx: 0, cz: 0, w: 30, d: 24, h: 12, floor: new THREE.MeshStandardMaterial({ map: tiles("#e8e2d0", "#d8d0b8", 10, "#c9c0a8", [3, 2.4]), roughness: 0.5 }), wall: new THREE.MeshStandardMaterial({ map: paint("#fff1cf", [1, 1]), roughness: 0.85 }), low: new THREE.MeshStandardMaterial({ map: paint("#7aa6d8", [1, 1]), roughness: 0.8 }), lowH: 3.4, trim: "#ffffff",
+      openings: [{ wall: "E", at: -4, w: 5, h: 4.6, y0: 3.6, kind: "window", curtains: "#a5d8ff" }, { wall: "E", at: 5, w: 5, h: 4.6, y0: 3.6, kind: "window" }, { wall: "W", at: 7, w: 3.8, h: 8, kind: "door", color: "#c98a4b" }] });
+    const cb = D.chalkboard(["2 + 2 = HUSS?", "DOGS > CATS", "NO HUSS IN CLASS!"], "F"); at(cb, -2, 3.4, -11.65); S.add(cb); REF.board = new THREE.Vector3(-2, 6.7, -11.5);
+    model(S, "desk", { w: 6, x: 8, z: -7.5, solid: true }); model(S, "books", { w: 1.6, x: 6.6, y: topAt(S, X.school + 6.6, -7.5) ?? 3, z: -7.5 });
+    REF.deskTop = topAt(S, X.school + 9.5, -7.5) ?? 3;
+    REF.studentDesks = [];
+    for (const [i, x] of [-8, -1.5, 5].entries()) for (const [j, z] of [0.5, 6].entries()) { const d2 = D.schoolDesk(); at(d2, x, 0, z); S.add(d2); model(S, "chair", { h: 4.4, x, z: z + 2.2, ry: Math.PI }); REF.studentDesks.push(new THREE.Vector3(x, 0, z)); }
+    picture(S, 14.6, 7.5, -8.5, -Math.PI / 2, 3.4, 2.4, (g, w, h) => { g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.font = "900 64px sans-serif"; g.textAlign = "center"; ["#e53935", "#43a047", "#1e88e5"].forEach((c, i) => { g.fillStyle = c; g.fillText("ABC"[i], w / 2 - 80 + i * 80, h / 2 + 22); }); });
+    picture(S, -14.6, 7.0, -2, Math.PI / 2, 3.0, 3.0, (g, w, h) => { g.fillStyle = "#ffe9a8"; g.fillRect(0, 0, w, h); g.fillStyle = "#c98a4b"; g.beginPath(); g.arc(w / 2, h / 2 + 10, 70, 0, 7); g.fill(); g.fillStyle = "#3a2414"; g.font = "900 34px sans-serif"; g.textAlign = "center"; g.fillText("GOOD BOY", w / 2, 50); });
+    const clk = new THREE.Group(); const face = cy(1.0, 1.0, 0.2, M("#fff", { map: tex(256, 256, (g, w, h) => { g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.strokeStyle = "#222"; g.lineWidth = 14; g.beginPath(); g.arc(w / 2, h / 2, 118, 0, 7); g.stroke(); g.lineWidth = 10; g.beginPath(); g.moveTo(w / 2, h / 2); g.lineTo(w / 2, 50); g.moveTo(w / 2, h / 2); g.lineTo(w / 2 + 60, h / 2); g.stroke(); }) }), 32); face.rotation.x = Math.PI / 2; clk.add(face); at(clk, 9, 9.6, -11.6); S.add(clk);
+    const ceil = cy(1.0, 1.1, 0.3, M("#ffffff", { emissive: "#fff6e0", emissiveIntensity: 1.0 }), 32); at(ceil, 0, 11.85, 0); S.add(ceil);
+  }
+  // ===== BAKERY =====
+  {
+    const S = addSet(scene, "bakery");
+    room(S, { cx: 0, cz: 0, w: 28, d: 22, h: 12, floor: new THREE.MeshStandardMaterial({ map: tiles("#f4efe6", "#3a3a3a", 8, "#cfc8bb", [3, 2.4]), roughness: 0.4 }), wall: new THREE.MeshStandardMaterial({ map: paint("#fde3c4", [1, 1], "stripes"), roughness: 0.85 }), low: new THREE.MeshStandardMaterial({ map: paint("#8a5a30", [1, 1]), roughness: 0.7 }), lowH: 3.0, trim: "#ffffff",
+      openings: [{ wall: "W", at: 4, w: 4.2, h: 8, kind: "door", color: "#3b7a57", open: -1.2 }, { wall: "E", at: 2, w: 5, h: 4.4, y0: 3.6, kind: "window", curtains: "#ffd6a5" }] });
+    { const bd = new THREE.Mesh(new THREE.PlaneGeometry(30, 16), new THREE.MeshBasicMaterial({ map: outsideTex("day", "street"), toneMapped: false })); at(bd, -22, 6, 4, 0, Math.PI / 2, 0); S.add(bd); }
+    for (const x of [-6, 6]) { const sh = D.breadShelf(9); at(sh, x, 0, -10.1); S.add(sh); }
+    const sg = D.sign("BAKERY", "#c95b4a", 10, 2.2); at(sg, 0, 9.6, -10.85); S.add(sg);
+    const ctr = D.bakeryCounter(12); at(ctr, 0, 0, -2.5); S.add(ctr); S.userData.solids.push(new THREE.Box3().setFromObject(ctr));
+    const crate = rb(3.0, 1.6, 3.0, M("#a8743f", { roughness: 0.7 }), 0.08); at(crate, -1.5, 0.8, -6.2); S.add(crate); REF.crateTop = 1.6;
+    model(S, "kitchenStoveElectric", { s: 8.7, x: 11.8, z: -9.8, solid: true });
+    for (const [x, z] of [[-9, 6], [9, 6]]) { const tb = cy(1.6, 1.6, 0.15, M("#f4f4f4"), 28); at(tb, x, 3.0, z); S.add(tb); const leg = cy(0.15, 0.3, 3.0, M("#333"), 12); at(leg, x, 1.5, z); S.add(leg); const lf = D.croissant(); at(lf, x, 3.08, z); S.add(lf); }
+    model(S, "pottedPlant", { h: 5.0, x: 12.5, z: 9 });
+    const ceil = cy(1.0, 1.1, 0.3, M("#ffffff", { emissive: "#fff6e0", emissiveIntensity: 1.0 }), 32); at(ceil, 0, 11.85, 0); S.add(ceil);
+  }
+  // ===== YARD: house, driveway, doghouse =====
+  {
+    const S = addSet(scene, "yard");
+    S.add(sky("#4a9be8", "#cfeaff")); clouds(S, 8, 21); grass(S, 300, 300);
+    const h = T.house(1, false); at(h, 0, 0, -16); S.add(h);
+    for (const [x, z, ry, Lf] of [[-14, 0, Math.PI / 2, 24], [16, 0, Math.PI / 2, 24], [-7.5, 12, 0, 13]]) { const f = T.fence(Lf, "#ffffff"); at(f, x, 0, z, 0, ry); S.add(f); }
+    const drive = bx(7, 0.06, 26, M("#b9b6ad", { roughness: 0.9 })); at(drive, 10, 0.03, -1); S.add(drive);
+    const dh = D.doghouse("#c0504d", "HUSS"); at(dh, -6.5, 0, 2.5, 0, 0.35); S.add(dh); REF.doghouse = dh;
+    for (let i = 0; i < 3; i++) { const t = T.tree(i + 80); at(t, -24 + i * 22, 0, -32); S.add(t); }
+    const t2 = T.tree(91); at(t2, -20, 0, 8); S.add(t2);
+    const road2 = T.road(200); at(road2, 0, 0, 20); S.add(road2);
+    for (let i = 0; i < 4; i++) { const hh = T.house((i + 2) % 5, false); at(hh, -40 + i * 26, 0, 38, 0, Math.PI); S.add(hh); }
+    const mb = T.mailbox("#c0392b"); at(mb, 14, 0, 13.5); S.add(mb);
   }
   // ===== BEDROOM with dollhouse =====
   {
@@ -108,7 +156,7 @@ export async function buildSets(scene) {
 export function lightRig(renderer, scene, hemi, key, setName, mode) {
   const S = SETS[setName], x = S.userData.x;
   for (const k in SETS) for (const L2 of SETS[k].userData.lamps) L2.l.intensity = k === setName && L2.modes.includes(mode) ? L2.power : 0;
-  const outdoor = setName === "town" || setName === "court";
+  const outdoor = setName === "town" || setName === "court" || setName === "yard";
   renderer.toneMappingExposure = 0.95;
   if (outdoor) {
     scene.background = new THREE.Color("#9fd4ff");
