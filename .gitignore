@@ -2,3 +2,5 @@ node_modules/
 .hyperframes/
 *.f32
 renders/cover_src.png
+renders/work-*/
+renders/.*
