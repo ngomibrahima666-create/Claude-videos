@@ -1,0 +1,11 @@
+episodes/*/src/
+episodes/*/i_*.mkv
+episodes/*/render_video.mp4
+episodes/*/render.mp4
+episodes/*/ana/
+episodes/*/grid/
+episodes/*/cut/
+episodes/*/preview_*.png
+episodes/*/track_debug_*.jpg
+episodes/*/voice_raw.mp3
+__pycache__/
