@@ -1,0 +1,72 @@
+[
+ {
+  "what": "tag NETO",
+  "sfx": "pop",
+  "at": 0.67
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 1.42
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 3.9
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 9.4
+ },
+ {
+  "what": "tag NETO",
+  "sfx": "pop",
+  "at": 13.15
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 26.37
+ },
+ {
+  "what": "tag NETO",
+  "sfx": "pop",
+  "at": 28.65
+ },
+ {
+  "what": "tag NETO",
+  "sfx": "pop",
+  "at": 34.55
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 42.704
+ },
+ {
+  "what": "tag EMEGHA",
+  "sfx": "pop",
+  "at": 45.91
+ },
+ {
+  "what": "tag COLWILL",
+  "sfx": "pop",
+  "at": 48.61
+ },
+ {
+  "what": "click Subscribe",
+  "sfx": "click",
+  "at": 51.81
+ },
+ {
+  "what": "click bell",
+  "sfx": "click",
+  "at": 52.46
+ },
+ {
+  "what": "bell",
+  "sfx": "bell",
+  "at": 52.5
+ }
+]
