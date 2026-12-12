@@ -4,3 +4,5 @@ node_modules/
 renders/cover_src.png
 **/renders/work-*/
 **/renders/.*
+videos/greenland/renders/*.mp4
+**/renders/cover_src.png
