@@ -56,7 +56,7 @@ const BLOCKS = [
   { text: "...le gardien plonge, mais il ne peut rien. But d'Arda Güler!",
     segs: [{ k: 'clip', a: 70.5, speed: 0.42, flex: 'trim', cx: 380, cx1: 560, g: 'E', interp: true }] },
   // 11 Conclusion en temps réel
-  { text: "Une action parfaite: Bellingham attire la défense, Güler attend au bon endroit, et conclut d'une frappe précise, à travers une forêt de jambes. Trois à zéro pour le Real Madrid. Quel golazo d'Arda Güler!", tail: 0.4,
+  { text: "Une action parfaite: Bellingham attire la défense, Güler attend au bon endroit, et conclut d'une frappe précise, à travers une forêt de jambes. Trois à zéro pour le Real Madrid. Quel golazo d'Arda Güler!", tail: 0,
     segs: [{ k: 'clip', a: 0.0, b: 7.6, cx: 200, cx1: 330, g: 'E' }] },
 ];
 // ====================================================================
