@@ -26,7 +26,7 @@ const BLOCKS = [
   { text: 'Soixante-huitième minute. Le Real Madrid mène deux à zéro face à Osasuna, et lance une nouvelle attaque.',
     segs: [{ k: 'clip', a: 0.0, b: 3.2, cx: 200, cx1: 250, g: 'E' }] },
   // 3 Bellingham attire trois défenseurs
-  { text: 'Bellingham conduit le ballon vers la surface. Avec sa conduite, il attire trois défenseurs autour de lui.',
+  { text: 'Bellingham conduit le ballon vers la surface. Avec sa conduite, il attire trois défenseurs autour de lui, et ouvre des espaces pour ses coéquipiers.',
     segs: [{ k: 'clip', a: 52.5, b: 54.0, speed: 0.6, cx: 150, g: 'E', interp: true }, { k: 'freeze', t: 54.0, cx: 150, g: 'E' }],
     stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 427, tip: 981, w: 34, h: 28 },
       { type: 'circle', at: { word: 11 }, x: 526, y: 1025, r: 185 }] },
@@ -39,7 +39,7 @@ const BLOCKS = [
   { text: 'Bellingham tombe au milieu des défenseurs, et le ballon revient vers Güler.',
     segs: [{ k: 'clip', a: 55.0, b: 56.3, cx: 6, cx1: 60, g: 'E', interp: true }] },
   // 6 Gros plan : Güler récupère, Bellingham au sol
-  { text: 'Güler récupère le ballon, avec Bellingham encore au sol à côté de lui.',
+  { text: 'Güler récupère le ballon, avec Bellingham encore au sol à côté de lui. Il a deux options: chercher une passe, ou tenter sa chance.',
     segs: [{ k: 'freeze', t: 59.2, cx: 150, g: 'E' }],
     stickers: [{ type: 'tri', at: { seg: 0, off: 0.1 }, x: 199, tip: 663 },
       { type: 'tri', at: { word: 5 }, x: 838, tip: 693 }] },
@@ -47,7 +47,7 @@ const BLOCKS = [
   { text: "Il décale le ballon sur sa droite, loin des défenseurs, pour s'ouvrir un angle de frappe.",
     segs: [{ k: 'clip', a: 59.2, b: 61.9, cx: 150, cx1: 500, g: 'E', interp: true }] },
   // 8 Contrechamp : Catena et Herrando devant lui
-  { text: 'Mais devant lui, Catena et Herrando ferment encore le chemin du but.',
+  { text: 'Mais devant lui, Catena et Herrando ferment encore le chemin du but, et il n'a presque pas d'espace pour frapper.',
     segs: [{ k: 'clip', a: 67.4, b: 68.3, cx: 160, g: 'E', interp: true }] },
   // 9 Tension : la frappe
   { text: 'Güler frappe au milieu des jambes des défenseurs... le ballon file vers le but...',
@@ -56,7 +56,7 @@ const BLOCKS = [
   { text: "...le gardien plonge, mais il ne peut rien. But d'Arda Güler!",
     segs: [{ k: 'clip', a: 70.5, speed: 0.3, flex: 'trim', cx: 380, cx1: 560, g: 'E', interp: true }] },
   // 11 Conclusion en temps réel
-  { text: "Une action parfaite: Bellingham attire la défense, Güler attend au bon endroit, et conclut d'une frappe précise. Quel golazo d'Arda Güler!", tail: 0.4,
+  { text: "Une action parfaite: Bellingham attire la défense, Güler attend au bon endroit, et conclut d'une frappe précise, à travers une forêt de jambes. Trois à zéro pour le Real Madrid. Quel golazo d'Arda Güler!", tail: 0.4,
     segs: [{ k: 'clip', a: 0.0, b: 7.6, cx: 200, cx1: 330, g: 'E' }] },
 ];
 // ====================================================================
