@@ -32,12 +32,12 @@ const BLOCKS = [
       { type: 'circle', at: { word: 11 }, x: 526, y: 1025, r: 185 }] },
   // 4 Güler reste en retrait
   { text: "Pendant ce temps, regardez Güler: il reste en retrait, à l'entrée de la surface, et attend le ballon.",
-    segs: [{ k: 'clip', a: 54.0, b: 55.0, speed: 0.8, cx: 150, cx1: 0, g: 'E' }, { k: 'freeze', t: 55.0, cx: 0, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 155, tip: 945, w: 34, h: 28 },
-      { type: 'dash', at: { word: 8 }, p0: [600, 1150], c: [420, 1010], p2: [215, 1062] }] },
+    segs: [{ k: 'clip', a: 54.0, b: 55.0, speed: 0.8, cx: 150, cx1: 6, g: 'E' }, { k: 'freeze', t: 55.0, cx: 6, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 143, tip: 945, w: 34, h: 28 },
+      { type: 'dash', at: { word: 8 }, p0: [588, 1150], c: [408, 1010], p2: [203, 1062] }] },
   // 5 Bellingham tombe, le ballon revient vers Güler
   { text: 'Bellingham tombe au milieu des défenseurs, et le ballon revient vers Güler.',
-    segs: [{ k: 'clip', a: 55.0, b: 56.3, cx: 0, cx1: 60, g: 'E', interp: true }] },
+    segs: [{ k: 'clip', a: 55.0, b: 56.3, cx: 6, cx1: 60, g: 'E', interp: true }] },
   // 6 Gros plan : Güler récupère, Bellingham au sol
   { text: 'Güler récupère le ballon, avec Bellingham encore au sol à côté de lui.',
     segs: [{ k: 'freeze', t: 59.2, cx: 150, g: 'E' }],
