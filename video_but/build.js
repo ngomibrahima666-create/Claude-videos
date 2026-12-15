@@ -47,14 +47,14 @@ const BLOCKS = [
   { text: "Il décale le ballon sur sa droite, loin des défenseurs, pour s'ouvrir un angle de frappe.",
     segs: [{ k: 'clip', a: 59.2, b: 61.9, cx: 150, cx1: 500, g: 'E', interp: true }] },
   // 8 Contrechamp : Catena et Herrando devant lui
-  { text: 'Mais devant lui, Catena et Herrando ferment encore le chemin du but, et il n'a presque pas d'espace pour frapper.',
+  { text: "Mais devant lui, Catena et Herrando ferment encore le chemin du but, et il n'a presque pas d'espace pour frapper.",
     segs: [{ k: 'clip', a: 67.4, b: 68.3, cx: 160, g: 'E', interp: true }] },
   // 9 Tension : la frappe
   { text: 'Güler frappe au milieu des jambes des défenseurs... le ballon file vers le but...',
-    segs: [{ k: 'clip', a: 68.3, b: 69.6, speed: 0.4, cx: 160, cx1: 360, g: 'E', interp: true }, { k: 'clip', a: 69.6, b: 70.5, cx: 300, cx1: 380, g: 'E', interp: true }] },
+    segs: [{ k: 'clip', a: 68.3, b: 69.6, cx: 160, cx1: 360, g: 'E', interp: true }, { k: 'clip', a: 69.6, b: 70.5, speed: 0.9, cx: 300, cx1: 380, g: 'E' }] },
   // 10 Révélation : le ballon franchit la ligne sur « but »
   { text: "...le gardien plonge, mais il ne peut rien. But d'Arda Güler!",
-    segs: [{ k: 'clip', a: 70.5, speed: 0.3, flex: 'trim', cx: 380, cx1: 560, g: 'E', interp: true }] },
+    segs: [{ k: 'clip', a: 70.5, speed: 0.42, flex: 'trim', cx: 380, cx1: 560, g: 'E', interp: true }] },
   // 11 Conclusion en temps réel
   { text: "Une action parfaite: Bellingham attire la défense, Güler attend au bon endroit, et conclut d'une frappe précise, à travers une forêt de jambes. Trois à zéro pour le Real Madrid. Quel golazo d'Arda Güler!", tail: 0.4,
     segs: [{ k: 'clip', a: 0.0, b: 7.6, cx: 200, cx1: 330, g: 'E' }] },
