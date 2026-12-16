@@ -1,0 +1,8 @@
+node_modules/
+.hyperframes/
+videos/*/renders/snap*/
+videos/*/renders/*.log
+videos/*/renders/cover_src.png
+videos/*/assets/audio/mix_raw.f32
+videos/*/renders/work-*/
+videos/*/renders/.*-transaction-*/
