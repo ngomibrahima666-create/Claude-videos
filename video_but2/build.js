@@ -7,7 +7,7 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src.mp4';        // clip source 16:9 (1120x624, 50 i/s)
-const OUT_NAME = 'guler_osasuna';                              // nom de sortie
+const OUT_NAME = 'gavi_saragosse';                             // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {
@@ -15,49 +15,47 @@ const GEO = {
   E: { cw: 544, ch: 624, cy: 0 },
 };
 const BLUR = {
-  // tableau de score, logo de la diffusion (haut droite), hashtag (bas droite)
-  E: [[45, 22, 150, 85], [925, 8, 175, 72], [900, 568, 190, 38]],
+  // tableau de score + bandeau joueur (haut gauche), logo de la diffusion (haut droite)
+  E: [[22, 22, 370, 80], [925, 12, 190, 88]],
 };
 const BLOCKS = [
-  // 1 Accroche-verdict : ralenti du dribble de Güler, coupé avant la frappe
-  { text: "Ce but d'Arda Güler devrait être considéré comme l'un des plus beaux buts de la saison.",
-    segs: [{ k: 'clip', a: 59.0, b: 61.8, cx: 150, cx1: 500, g: 'E', interp: true }] },
-  // 2 Contexte : plan large en direct
-  { text: 'Soixante-huitième minute. Le Real Madrid mène deux à zéro face à Osasuna, et lance une nouvelle attaque.',
-    segs: [{ k: 'clip', a: 0.0, b: 3.2, cx: 200, cx1: 250, g: 'E' }] },
-  // 3 Bellingham attire trois défenseurs
-  { text: 'Bellingham conduit le ballon vers la surface. Avec sa conduite, il attire trois défenseurs autour de lui, et ouvre des espaces pour ses coéquipiers.',
-    segs: [{ k: 'clip', a: 52.5, b: 54.0, speed: 0.6, cx: 150, g: 'E', interp: true }, { k: 'freeze', t: 54.0, cx: 150, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 427, tip: 981, w: 34, h: 28 },
-      { type: 'circle', at: { word: 11 }, x: 526, y: 1025, r: 185 }] },
-  // 4 Güler reste en retrait
-  { text: "Pendant ce temps, regardez Güler: il reste en retrait, à l'entrée de la surface, et attend le ballon.",
-    segs: [{ k: 'clip', a: 54.0, b: 55.0, speed: 0.8, cx: 150, cx1: 6, g: 'E' }, { k: 'freeze', t: 55.0, cx: 6, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 143, tip: 945, w: 34, h: 28 },
-      { type: 'dash', at: { word: 8 }, p0: [588, 1150], c: [408, 1010], p2: [203, 1062] }] },
-  // 5 Bellingham tombe, le ballon revient vers Güler
-  { text: 'Bellingham tombe au milieu des défenseurs, et le ballon revient vers Güler.',
-    segs: [{ k: 'clip', a: 55.0, b: 56.3, cx: 6, cx1: 60, g: 'E', interp: true }] },
-  // 6 Gros plan : Güler récupère, Bellingham au sol
-  { text: 'Güler récupère le ballon, avec Bellingham encore au sol à côté de lui. Il a deux options: chercher une passe, ou tenter sa chance.',
-    segs: [{ k: 'freeze', t: 59.2, cx: 150, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 0, off: 0.1 }, x: 199, tip: 663 },
-      { type: 'tri', at: { word: 5 }, x: 838, tip: 693 }] },
-  // 7 Il décale pour s'ouvrir l'angle
-  { text: "Il décale le ballon sur sa droite, loin des défenseurs, pour s'ouvrir un angle de frappe.",
-    segs: [{ k: 'clip', a: 59.2, b: 61.9, cx: 150, cx1: 500, g: 'E', interp: true }] },
-  // 8 Contrechamp : Catena et Herrando devant lui
-  { text: "Mais devant lui, Catena et Herrando ferment encore le chemin du but, et il n'a presque pas d'espace pour frapper.",
-    segs: [{ k: 'clip', a: 67.4, b: 68.3, cx: 160, g: 'E', interp: true }] },
-  // 9 Tension : la frappe
-  { text: 'Güler frappe au milieu des jambes des défenseurs... le ballon file vers le but...',
-    segs: [{ k: 'clip', a: 68.3, b: 69.6, cx: 160, cx1: 360, g: 'E', interp: true }, { k: 'clip', a: 69.6, b: 70.5, speed: 0.9, cx: 300, cx1: 380, g: 'E' }] },
-  // 10 Révélation : le ballon franchit la ligne sur « but »
-  { text: "...le gardien plonge, mais il ne peut rien. But d'Arda Güler!",
-    segs: [{ k: 'clip', a: 70.5, speed: 0.42, flex: 'trim', cx: 380, cx1: 560, g: 'E', interp: true }] },
+  // 1 Accroche : Olmo puis le dribble, coupé avant le coup franc
+  { text: "Ce but du Barça devrait être considéré comme l'un des buts les plus fous de la saison.",
+    segs: [{ k: 'clip', a: 47.5, b: 52.0, cx: 330, cx1: 380, g: 'E', interp: true }] },
+  // 2 Contexte : direct, coup franc en préparation
+  { text: "Quarante-deuxième minute. Dans un brouillard incroyable, le Barça mène déjà deux à zéro à Saragosse, en Coupe du Roi, et s'apprête à tirer un coup franc.",
+    segs: [{ k: 'clip', a: 0.0, b: 2.4, cx: 300, g: 'E' }] },
+  // 3 Olmo
+  { text: "Revenons au début de l'action: Olmo conduit le ballon, puis le donne à un coéquipier.",
+    segs: [{ k: 'clip', a: 47.5, b: 49.0, cx: 330, cx1: 380, g: 'E', interp: true }] },
+  // 4 Le dribbleur face à Peter
+  { text: 'Ce coéquipier provoque Peter, le numéro six de Saragosse, et le défie balle au pied, sans chercher la passe.',
+    segs: [{ k: 'clip', a: 49.0, b: 50.6, speed: 0.6, cx: 380, g: 'E', interp: true }, { k: 'freeze', t: 50.6, cx: 380, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 268, tip: 747 },
+      { type: 'tri', at: { seg: 1, off: 0.4 }, x: 814, tip: 856 }] },
+  // 5 La faute
+  { text: 'Il accélère, mais il tombe au contact de Peter. Coup franc pour le Barça, loin du but.',
+    segs: [{ k: 'clip', a: 50.6, b: 52.5, cx: 380, cx1: 420, g: 'E', interp: true }] },
+  // 6 Plan haut : surface pleine
+  { text: 'Toute la surface se remplit de joueurs, et le gardien de Saragosse reste seul sur sa ligne. Avec ce brouillard, chaque ballon aérien devient un danger.',
+    segs: [{ k: 'clip', a: 53.8, b: 56.0, cx: 200, g: 'E' }] },
+  // 7 La frappe
+  { text: 'Le coup franc est frappé fort, en cloche, et le ballon tombe au milieu de la surface.',
+    segs: [{ k: 'clip', a: 59.9, b: 61.5, cx: 300, cx1: 300, g: 'E', interp: true }] },
+  // 8 Koundé dans la mêlée
+  { text: 'Regardez Koundé, le numéro vingt-trois: il attaque le ballon au milieu de trois défenseurs de Saragosse.',
+    segs: [{ k: 'clip', a: 61.5, b: 61.8, speed: 0.3, cx: 300, cx1: 250, g: 'E', interp: true }, { k: 'freeze', t: 61.8, cx: 250, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 536, tip: 1048 },
+      { type: 'circle', at: { word: 8 }, x: 522, y: 959, r: 40, th: 5 }] },
+  // 9 Tension : la déviation
+  { text: 'Mais le ballon touche la tête d\'un défenseur... il roule vers le but... le gardien plonge...',
+    segs: [{ k: 'clip', a: 61.8, b: 62.4, speed: 0.3, cx: 250, cx1: 6, g: 'E', interp: true }, { k: 'clip', a: 62.4, b: 62.98, speed: 0.6, cx: 6, g: 'E', interp: true }, { k: 'freeze', t: 62.98, cx: 6, g: 'E' }] },
+  // 10 Révélation : le ballon franchit la ligne sur « But »
+  { text: '...trop tard. But du Barça!',
+    segs: [{ k: 'clip', a: 62.98, speed: 0.3, flex: 'trim', cx: 6, g: 'E', interp: true }] },
   // 11 Conclusion en temps réel
-  { text: "Une action parfaite: Bellingham attire la défense, Güler attend au bon endroit, et conclut d'une frappe précise, à travers une forêt de jambes. Trois à zéro pour le Real Madrid. Quel golazo d'Arda Güler!", tail: 0,
-    segs: [{ k: 'clip', a: 0.0, b: 7.6, cx: 200, cx1: 330, g: 'E' }] },
+  { text: 'Un coup franc lointain, une surface pleine, une déviation, et le brouillard fait le reste. Le but est attribué à Gavi: trois à zéro pour le Barça avant la mi-temps!', tail: 0,
+    segs: [{ k: 'clip', a: 1.5, b: 8.2, cx: 300, cx1: 400, g: 'E' }] },
 ];
 // ====================================================================
 
