@@ -54,7 +54,7 @@ const BLOCKS = [
     segs: [{ k: 'clip', a: 72.9, b: 73.5, speed: 0.35, cx: 150, cx1: 10, g: 'E', interp: true }, { k: 'freeze', t: 73.5, cx: 10, g: 'E' }] },
   // 10 Révélation : « But » quand le ballon franchit la ligne (~73,78 s)
   { text: '...mais il ne peut rien. But du PSG!',
-    segs: [{ k: 'clip', a: 73.5, speed: 0.3, flex: 'trim', cx: 10, g: 'E', interp: true }] },
+    segs: [{ k: 'clip', a: 73.5, speed: 0.29, flex: 'trim', cx: 10, g: 'E', interp: true }] },
   // 11 Conclusion en temps réel
   { text: 'Une action parfaite: un dribble, un une-deux, une passe en retrait et une frappe sans contrôle. Un à zéro pour le PSG, juste avant la mi-temps! Quel but collectif!', tail: 0,
     segs: [{ k: 'clip', a: 12.0, b: 20.5, cx: 300, cx1: 600, g: 'E' }] },
