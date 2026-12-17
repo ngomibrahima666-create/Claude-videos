@@ -6,69 +6,66 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
-const SRC = __dirname.replace(/\\/g, '/') + '/src.mp4';        // clip source 16:9 (1920x1080, 50 i/s)
-const OUT_NAME = 'arsenal_real';                               // nom de sortie
+const SRC = __dirname.replace(/\\/g, '/') + '/src.mp4';        // clip source 16:9 (1120x624, 50 i/s)
+const OUT_NAME = 'city_bradford';                              // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
-const BL = [[55, 45, 565, 64], [1600, 30, 240, 110], [0, 872, 1920, 56]]; // score, beIN, x.com/… (bande)
+const BL = [[32, 34, 176, 50], [928, 18, 186, 66], [1064, 568, 34, 34]]; // score, logo de chaîne, icône
 const GEO = {
-  F: { cw: 941, ch: 1080, cy: 0 },     // plan entier (x1,148)
-  Z: { cw: 697, ch: 800, cy: 100 },    // zoom (x1,55)
+  E: { cw: 544, ch: 624, cy: 0 },      // plan entier (x1,987)
+  Z: { cw: 418, ch: 480, cy: 60 },     // zoom plans larges (x2,583)
 };
-const BLUR = { F: BL, Z: BL };
+const BLUR = { E: BL, Z: BL };
 const BLOCKS = [
-  // 1 Accroche : passe du n°23 et conduite du n°10, coupée avant la frappe
-  { text: "Ce but du Real Madrid devrait être considéré comme l'un des plus beaux buts de la saison.",
-    segs: [{ k: 'clip', a: 6.0, b: 8.3, cx: 250, cx1: 450, g: 'Z', interp: true }] },
-  // 2 Contexte : plan large
-  { text: 'Deuxième minute. Zéro à zéro entre Arsenal et le Real Madrid, en Ligue des champions. Le match vient à peine de commencer, et le Real attaque déjà.',
-    segs: [{ k: 'clip', a: 1.25, b: 5.0, cx: 60, cx1: 250, g: 'F', interp: true }] },
-  // 3 Güler lance l'action
-  { text: "Tout commence avec Arda Güler. Il lance l'action, et le ballon arrive au numéro vingt-trois, sur le côté.",
-    segs: [{ k: 'clip', a: 0.0, b: 0.6, speed: 0.5, cx: 350, g: 'F', interp: true },
-      { k: 'freeze', t: 0.6, fdur: 1.3, cx: 350, g: 'F' },
-      { k: 'clip', a: 0.6, b: 1.18, speed: 0.5, cx: 350, g: 'F', interp: true },
-      { k: 'clip', a: 1.25, b: 2.2, cx: 40, cx1: 100, g: 'Z' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.05 }, until: { seg: 1 }, x: 550, tip: 634 }] },
-  // 4 Duel du n°23
-  { text: 'Le numéro vingt-trois se retrouve face à son défenseur. Il ne se précipite pas: il garde le ballon, il temporise, et il attend le bon moment.',
-    segs: [{ k: 'clip', a: 2.2, b: 5.5, cx: 100, cx1: 200, g: 'Z', interp: true }] },
-  // 5 Arrêt : un seul défenseur, puis les Madrilènes au bord de la surface
-  { text: "Regardez: un seul défenseur d'Arsenal face à lui, et derrière, des Madrilènes prêts à attaquer la surface.",
-    segs: [{ k: 'freeze', t: 5.5, fdur: 2.6, cx: 200, g: 'F' }, { k: 'freeze', t: 5.5, cx: 780, g: 'F' }],
-    stickers: [{ type: 'tri', at: { seg: 0, off: 0.1 }, until: { seg: 0 }, x: 282, tip: 924 },
-      { type: 'tri', at: { seg: 0, off: 0.7 }, until: { seg: 0 }, x: 440, tip: 896 },
-      { type: 'tri', at: { seg: 1, off: 0.6 }, x: 638, tip: 822 },
-      { type: 'tri', at: { seg: 1, off: 0.9 }, x: 512, tip: 921 }] },
-  // 6 Le n°23 rentre et sert le n°10
-  { text: "Le numéro vingt-trois rentre vers l'intérieur, et il donne le ballon dans l'axe, au numéro dix.",
-    segs: [{ k: 'clip', a: 5.5, b: 7.0, cx: 200, cx1: 735, g: 'Z', interp: true }] },
-  // 7 Arrêt : le n°10 entouré
-  { text: "Le numéro dix est à l'entrée de la surface, entouré de trois joueurs d'Arsenal.",
-    segs: [{ k: 'freeze', t: 7.0, cx: 735, g: 'Z' }],
-    stickers: [{ type: 'circle', at: { seg: 0, off: 0.1 }, x: 548, y: 900, r: 62 },
-      { type: 'tri', at: { seg: 0, off: 1.9 }, x: 460, tip: 802 },
-      { type: 'tri', at: { seg: 0, off: 2.1 }, x: 358, tip: 892 },
-      { type: 'tri', at: { seg: 0, off: 2.3 }, x: 780, tip: 900 }] },
-  // 8 La course du n°23
-  { text: 'Pendant ce temps, le numéro vingt-trois continue sa course, et il emmène un défenseur avec lui.',
-    segs: [{ k: 'clip', a: 7.0, b: 8.0, speed: 0.4, cx: 735, cx1: 300, g: 'Z', interp: true }, { k: 'freeze', t: 8.0, cx: 300, g: 'Z' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.05 }, x: 400, tip: 875 },
-      { type: 'tri', at: { seg: 1, off: 0.5 }, x: 344, tip: 864 }] },
-  // 9 Tension : la frappe
-  { text: 'Le numéro dix se crée un mini espace, et il frappe... Une frappe rapide, sans laisser le temps à la défense de revenir... le gardien plonge...',
-    segs: [{ k: 'clip', a: 8.0, b: 8.55, speed: 0.25, cx: 300, cx1: 350, g: 'Z', interp: true },
-      { k: 'freeze', t: 8.55, cx: 350, g: 'Z' },
-      { k: 'clip', a: 8.55, b: 8.95, speed: 0.4, cx: 350, cx1: 250, g: 'Z', interp: true }] },
-  // 10 Révélation : « But » quand le ballon franchit la ligne (~9,40 s)
-  { text: 'mais le ballon est déjà au fond. But du Real Madrid!',
-    segs: [{ k: 'clip', a: 8.95, speed: 0.317, flex: 'trim', cx: 250, g: 'Z', interp: true }] },
-  // 11 Célébration
-  { text: "Regardez sa célébration: le numéro dix croise les bras, devant le public d'Arsenal.",
-    segs: [{ k: 'clip', a: 11.9, b: 14.68, cx: 530, g: 'F' }] },
-  // 12 Conclusion : l'action en entier
-  { text: 'Un lancement, une percée, une frappe: le Real Madrid ouvre le score dès la deuxième minute, chez Arsenal. Quel but!', tail: 0,
-    segs: [{ k: 'clip', a: 5.0, b: 9.8, cx: 200, cx1: 300, g: 'F' }] },
+  // 1 Accroche : la course du n°21 (ralenti), coupée avant la frappe
+  { text: "Ce but de Manchester City devrait être considéré comme l'un des plus beaux buts de la saison.",
+    segs: [{ k: 'clip', a: 49.1, b: 52.3, cx: 576, cx1: 430, g: 'E', interp: true }] },
+  // 2 Contexte : le coup franc se prépare
+  { text: "Quarante-septième minute, à l'Etihad Stadium. Manchester City mène deux à zéro contre Bradford, et il y a coup franc pour les joueurs de City.",
+    segs: [{ k: 'clip', a: 0.0, b: 2.0, cx: 0, cx1: 300, g: 'E', interp: true }] },
+  // 3 Arrêt : les deux tireurs
+  { text: 'Deux joueurs se tiennent devant le ballon. À droite, le numéro dix, Cherki.',
+    segs: [{ k: 'freeze', t: 2.0, fdur: 1.75, cx: 0, g: 'E' }, { k: 'freeze', t: 2.0, cx: 420, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 0, off: 0.3 }, until: { seg: 0 }, x: 462, tip: 578 },
+      { type: 'tri', at: { seg: 1, off: 0.5 }, x: 838, tip: 530 }] },
+  // 4 Arrêt : Bradford regroupé à l'entrée de la surface
+  { text: "Regardez l'entrée de la surface: les joueurs de Bradford sont tous regroupés au même endroit.",
+    segs: [{ k: 'freeze', t: 3.75, cx: 450, g: 'Z' }],
+    stickers: [{ type: 'circle', at: { seg: 0, off: 0.4 }, x: 628, y: 791, r: 200 }] },
+  // 5 Le coup franc à ras de terre
+  { text: "Mais Cherki ne centre pas. Il joue le coup franc à ras de terre, dans l'espace, à l'entrée de la surface.",
+    segs: [{ k: 'clip', a: 2.9, b: 3.64, speed: 0.5, cx: 420, g: 'E', interp: true },
+      { k: 'clip', a: 3.7, b: 4.5, cx: 450, cx1: 300, g: 'Z', interp: true }] },
+  // 6 Le n°21 arrive le premier
+  { text: 'Et là, le numéro vingt et un décroche, et il arrive le premier sur le ballon.',
+    segs: [{ k: 'clip', a: 4.5, b: 4.8, speed: 0.3, cx: 300, cx1: 260, g: 'Z', interp: true }, { k: 'freeze', t: 4.8, cx: 260, g: 'Z' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0.05 }, x: 544, tip: 886 }] },
+  // 7 La course (ralenti, autre angle)
+  { text: 'Il contrôle, et il accélère tout de suite, droit vers le but. Devant lui, les défenseurs de Bradford reculent.',
+    segs: [{ k: 'clip', a: 48.9, b: 51.6, cx: 576, cx1: 420, g: 'E', interp: true }] },
+  // 8 Arrêt : entre le n°15 et le n°8
+  { text: 'Regardez: il y a le numéro quinze à sa gauche, et le numéro huit à sa droite.',
+    segs: [{ k: 'freeze', t: 51.6, cx: 420, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 0, off: 0.1 }, x: 630, tip: 735 },
+      { type: 'tri', at: { word: 6 }, x: 185, tip: 663 },
+      { type: 'tri', at: { word: 13 }, x: 840, tip: 585 }] },
+  // 9 Il passe entre les deux et entre dans la surface
+  { text: 'Il passe entre les deux, sans jamais perdre le ballon, et il entre dans la surface.',
+    segs: [{ k: 'clip', a: 51.6, b: 52.5, speed: 0.4, cx: 420, cx1: 380, g: 'E', interp: true },
+      { k: 'clip', a: 44.4, b: 45.3, cx: 250, g: 'E', interp: true }] },
+  // 10 Tension : la frappe
+  { text: 'Il frappe au ras du sol... un défenseur se jette, le gardien plonge...',
+    segs: [{ k: 'clip', a: 45.3, b: 46.0, speed: 0.35, cx: 250, cx1: 500, g: 'E', interp: true },
+      { k: 'clip', a: 46.0, b: 46.35, cx: 500, cx1: 560, g: 'E', interp: true }] },
+  // 11 Révélation : « But » quand le ballon franchit la ligne (~48,2 s)
+  { text: "mais le ballon passe, et il roule jusqu'au fond des filets. But de Manchester City!",
+    segs: [{ k: 'clip', a: 46.35, b: 48.5, speed: 0.665, cx: 560, g: 'E', interp: true }, { k: 'freeze', t: 48.5, cx: 560, g: 'E' }] },
+  // 12 Célébration
+  { text: 'Ses coéquipiers lui sautent dessus, et le numéro dix, Cherki, vient le prendre dans ses bras.',
+    segs: [{ k: 'clip', a: 13.3, b: 14.8, speed: 1, cx: 288, g: 'E' }, { k: 'clip', a: 57.2, b: 60.2, cx: 330, g: 'E' }] },
+  // 13 Conclusion : l'action en direct
+  { text: 'Un coup franc malin, une course, un dribble et une frappe: trois à zéro pour Manchester City! Quel but!', tail: 0,
+    segs: [{ k: 'clip', a: 3.7, b: 8.0, cx: 450, cx1: 150, g: 'Z' }] },
 ];
 // ====================================================================
 

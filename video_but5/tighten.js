@@ -2,7 +2,7 @@
 const fs = require('fs');
 const { execFileSync, spawnSync } = require('child_process');
 const [, , IN, WORDS, TEMPO = '1'] = process.argv;
-const tempo = parseFloat(TEMPO), KEEP = 0.05;
+const tempo = parseFloat(TEMPO), KEEP = parseFloat(process.env.KEEP || '0.05');
 const r = spawnSync('ffmpeg', ['-i', IN, '-af', 'silencedetect=noise=-38dB:d=0.09', '-f', 'null', '-'], { encoding: 'utf8' });
 const st = [...r.stderr.matchAll(/silence_start: ([0-9.]+)/g)].map((m) => +m[1]);
 const en = [...r.stderr.matchAll(/silence_end: ([0-9.]+)/g)].map((m) => +m[1]);
