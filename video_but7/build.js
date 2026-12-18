@@ -7,65 +7,59 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src.mp4';        // clip source 16:9 (1120x624, 50 i/s)
-const OUT_NAME = 'city_bradford';                              // nom de sortie
+const OUT_NAME = 'aviles_real_vini';                           // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
-const BL = [[32, 34, 176, 50], [928, 18, 186, 66], [1064, 568, 34, 34]]; // score, logo de chaîne, icône
+const BL = [[56, 30, 322, 82], [894, 16, 202, 76]];            // score + nom, logo de chaîne
 const GEO = {
-  E: { cw: 544, ch: 624, cy: 0 },      // plan entier (x1,987)
-  Z: { cw: 418, ch: 480, cy: 60 },     // zoom plans larges (x2,583)
+  E: { cw: 544, ch: 624, cy: 0 },      // plan entier (x1,985)
+  Z: { cw: 418, ch: 480, cy: 100 },    // zoom (x2,584)
 };
 const BLUR = { E: BL, Z: BL };
 const BLOCKS = [
-  // 1 Accroche : la course du n°21 (ralenti), coupée avant la frappe
-  { text: "Ce but de Manchester City devrait être considéré comme l'un des plus beaux buts de la saison.",
-    segs: [{ k: 'clip', a: 49.1, b: 52.3, cx: 576, cx1: 430, g: 'E', interp: true }] },
-  // 2 Contexte : le coup franc se prépare
-  { text: "Quarante-septième minute, à l'Etihad Stadium. Manchester City mène deux à zéro contre Bradford, et il y a coup franc pour les joueurs de City.",
-    segs: [{ k: 'clip', a: 0.0, b: 2.0, cx: 0, cx1: 300, g: 'E', interp: true }] },
-  // 3 Arrêt : les deux tireurs
-  { text: 'Deux joueurs se tiennent devant le ballon. À droite, le numéro dix, Cherki.',
-    segs: [{ k: 'freeze', t: 2.0, fdur: 1.75, cx: 0, g: 'E' }, { k: 'freeze', t: 2.0, cx: 420, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 0, off: 0.3 }, until: { seg: 0 }, x: 462, tip: 578 },
-      { type: 'tri', at: { seg: 1, off: 0.5 }, x: 838, tip: 530 }] },
-  // 4 Arrêt : Bradford regroupé à l'entrée de la surface
-  { text: "Regardez l'entrée de la surface: les joueurs de Bradford sont tous regroupés au même endroit.",
-    segs: [{ k: 'freeze', t: 3.75, cx: 450, g: 'Z' }],
-    stickers: [{ type: 'circle', at: { seg: 0, off: 0.4 }, x: 628, y: 791, r: 200 }] },
-  // 5 Le coup franc à ras de terre
-  { text: "Mais Cherki ne centre pas. Il joue le coup franc à ras de terre, dans l'espace, à l'entrée de la surface.",
-    segs: [{ k: 'clip', a: 2.9, b: 3.64, speed: 0.5, cx: 420, g: 'E', interp: true },
-      { k: 'clip', a: 3.7, b: 4.5, cx: 450, cx1: 300, g: 'Z', interp: true }] },
-  // 6 Le n°21 arrive le premier
-  { text: 'Et là, le numéro vingt et un décroche, et il arrive le premier sur le ballon.',
-    segs: [{ k: 'clip', a: 4.5, b: 4.8, speed: 0.3, cx: 300, cx1: 260, g: 'Z', interp: true }, { k: 'freeze', t: 4.8, cx: 260, g: 'Z' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.05 }, x: 544, tip: 886 }] },
-  // 7 La course (ralenti, autre angle)
-  { text: 'Il contrôle, et il accélère tout de suite, droit vers le but. Devant lui, les défenseurs de Bradford reculent.',
-    segs: [{ k: 'clip', a: 48.9, b: 51.6, cx: 576, cx1: 420, g: 'E', interp: true }] },
-  // 8 Arrêt : entre le n°15 et le n°8
-  { text: 'Regardez: il y a le numéro quinze à sa gauche, et le numéro huit à sa droite.',
-    segs: [{ k: 'freeze', t: 51.6, cx: 420, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 0, off: 0.1 }, x: 630, tip: 735 },
-      { type: 'tri', at: { word: 6 }, x: 185, tip: 663 },
-      { type: 'tri', at: { word: 13 }, x: 840, tip: 585 }] },
-  // 9 Il passe entre les deux et entre dans la surface
-  { text: 'Il passe entre les deux, sans jamais perdre le ballon, et il entre dans la surface.',
-    segs: [{ k: 'clip', a: 51.6, b: 52.5, speed: 0.4, cx: 420, cx1: 380, g: 'E', interp: true },
-      { k: 'clip', a: 44.4, b: 45.3, cx: 250, g: 'E', interp: true }] },
-  // 10 Tension : la frappe
-  { text: 'Il frappe au ras du sol... un défenseur se jette, le gardien plonge...',
-    segs: [{ k: 'clip', a: 45.3, b: 46.0, speed: 0.35, cx: 250, cx1: 500, g: 'E', interp: true },
-      { k: 'clip', a: 46.0, b: 46.35, cx: 500, cx1: 560, g: 'E', interp: true }] },
-  // 11 Révélation : « But » quand le ballon franchit la ligne (~48,2 s)
-  { text: "mais le ballon passe, et il roule jusqu'au fond des filets. But de Manchester City!",
-    segs: [{ k: 'clip', a: 46.35, b: 48.5, speed: 0.665, cx: 560, g: 'E', interp: true }, { k: 'freeze', t: 48.5, cx: 560, g: 'E' }] },
-  // 12 Célébration
-  { text: 'Ses coéquipiers lui sautent dessus, et le numéro dix, Cherki, vient le prendre dans ses bras.',
-    segs: [{ k: 'clip', a: 13.3, b: 14.8, speed: 1, cx: 288, g: 'E' }, { k: 'clip', a: 57.2, b: 60.2, cx: 330, g: 'E' }] },
-  // 13 Conclusion : l'action en direct
-  { text: 'Un coup franc malin, une course, un dribble et une frappe: trois à zéro pour Manchester City! Quel but!', tail: 0,
-    segs: [{ k: 'clip', a: 3.7, b: 8.0, cx: 450, cx1: 150, g: 'Z' }] },
+  // 1 Accroche : la course de Vini en direct, coupée avant la frappe
+  { text: "Ce but de Vini Junior devrait être considéré comme l'un des plus beaux buts de la saison.",
+    segs: [{ k: 'clip', a: 1.0, b: 3.8, cx: 0, g: 'E', interp: true }] },
+  // 2 Contexte : habillage Coupe du Roi + début du ralenti
+  { text: "Coupe du Roi, soixante-treizième minute. Le Real Madrid mène deux à zéro sur le terrain d'Avilés.",
+    segs: [{ k: 'clip', a: 45.0, b: 45.45, speed: 1, cx: 291, g: 'E' }, { k: 'clip', a: 45.5, b: 47.0, cx: 300, cx1: 280, g: 'E', interp: true }] },
+  // 3 Arrêt : Vini reçoit, trois joueurs d'Avilés autour
+  { text: "Regardez où Vini Junior récupère le ballon, avec trois joueurs d'Avilés tout autour de lui.",
+    segs: [{ k: 'clip', a: 47.0, b: 47.9, speed: 0.5, cx: 330, g: 'Z', interp: true }, { k: 'freeze', t: 47.9, cx: 330, g: 'Z' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, until: { word: 7 }, x: 382, tip: 878 },
+      { type: 'circle', at: { word: 7 }, x: 543, y: 934, r: 200 }] },
+  // 4 Il accélère (gros plan)
+  { text: "Ici, la plupart des joueurs ralentissent et attendent du soutien. Lui fait exactement l'inverse: il accélère.",
+    segs: [{ k: 'clip', a: 52.6, b: 55.0, cx: 420, cx1: 280, g: 'E', interp: true }] },
+  // 5 Le n°5 revient
+  { text: "Le numéro cinq d'Avilés tente de revenir sur lui, mais Vini prend déjà de l'avance.",
+    segs: [{ k: 'clip', a: 56.3, b: 56.8, speed: 0.4, cx: 30, g: 'E', interp: true }, { k: 'freeze', t: 56.8, cx: 30, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 60, tip: 677 },
+      { type: 'tri', at: { word: 10 }, x: 963, tip: 687 }] },
+  // 6 Arrêt : l'espace devant lui
+  { text: "Maintenant, regardez l'espace devant lui. Plus personne entre Vini Junior et le gardien.",
+    segs: [{ k: 'clip', a: 48.4, b: 49.4, speed: 0.5, cx: 60, cx1: 40, g: 'E', interp: true }, { k: 'freeze', t: 49.4, cx: 40, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, until: { word: 5 }, x: 665, tip: 916 },
+      { type: 'dash', at: { word: 5 }, p0: [620, 960], c: [470, 830], p2: [285, 800] },
+      { type: 'tri', at: { word: 12 }, x: 214, tip: 717 }] },
+  // 7 La course
+  { text: "En quelques secondes, il a déjà fait la différence, tout seul.",
+    segs: [{ k: 'clip', a: 2.0, b: 3.6, cx: 0, g: 'E', interp: true }] },
+  // 8 Le gardien sort
+  { text: "Le gardien, le numéro un, Cortés, comprend le danger. Il sort de sa cage et se jette au sol pour fermer l'angle.",
+    segs: [{ k: 'clip', a: 50.0, b: 50.7, speed: 0.35, cx: 20, g: 'E', interp: true }, { k: 'freeze', t: 50.7, cx: 20, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 625, tip: 747 }] },
+  // 9 Lancé à pleine vitesse (gros plan)
+  { text: "C'est le moment le plus difficile: Vini Junior arrive lancé à pleine vitesse, et il doit choisir le bon moment pour frapper.",
+    segs: [{ k: 'clip', a: 54.6, b: 56.3, cx: 180, g: 'E', interp: true }] },
+  // 10 Tension : la frappe, le gardien plonge
+  { text: "Il ne panique pas. Il frappe à ras de terre, au moment exact où le gardien plonge.",
+    segs: [{ k: 'clip', a: 56.3, b: 56.9, speed: 0.3, cx: 300, g: 'E', interp: true }, { k: 'freeze', t: 56.9, cx: 300, g: 'E' }],
+    stickers: [{ type: 'circle', at: { seg: 1, off: 0.1 }, x: 615, y: 1303, r: 90 },
+      { type: 'tri', at: { word: 15 }, x: 953, tip: 796 }] },
+  // 11 Révélation : « But » quand le ballon franchit la ligne (direct, ~4,70 s)
+  { text: "Le gardien est au sol, le ballon passe à côté de lui, et il termine au fond des filets. But de Vini Junior!",
+    segs: [{ k: 'clip', a: 3.6, b: 4.70, speed: 0.22603, cx: 0, g: 'E', interp: true }, { k: 'clip', a: 4.70, b: 5.6, cx: 0, g: 'E', interp: true }] },
 ];
 // ====================================================================
 
