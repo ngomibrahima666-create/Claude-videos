@@ -6,60 +6,60 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
-const SRC = __dirname.replace(/\\/g, '/') + '/src.mp4';        // clip source 16:9 (1120x624, 50 i/s)
-const OUT_NAME = 'brentford_newcastle_barnes';                 // nom de sortie
+const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
+const OUT_NAME = 'liverpool_tottenham_18';                     // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
-const BL = [[48, 550, 350, 56], [928, 14, 178, 70], [1064, 568, 34, 34]]; // score (+GOAL), logo de chaîne, icône
 const GEO = {
-  E: { cw: 544, ch: 624, cy: 0 },      // plan entier (x1,985)
+  E: { cw: 940, ch: 1080, cy: 0 },     // plan large (x1,149)
+  Z: { cw: 600, ch: 689, cy: 200 },    // zoom (x1,8)
 };
-const BLUR = { E: BL };
+const BLUR = { E: [], Z: [] };         // score, beIN, x.com/marfawe (mobile) et « Premier League » floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : l'élan de Barnes (gros plan), coupé avant la frappe
-  { text: "Ce coup franc de Barnes devrait être considéré comme l'un des plus beaux buts de la saison.",
-    segs: [{ k: 'clip', a: 50.4, b: 52.3, cx: 120, g: 'E', interp: true }] },
-  // 2 Contexte
-  { text: "Trente-troisième minute, en Premier League. Brentford mène un à zéro contre Newcastle, et il y a coup franc pour Newcastle.",
-    segs: [{ k: 'clip', a: 0.2, b: 2.3, speed: 0.75, cx: 200, g: 'E' }, { k: 'clip', a: 6.5, b: 9.0, cx: 380, g: 'E', interp: true }] },
-  // 3 Arrêt : le mur de Brentford + le joueur allongé
-  { text: "Regardez le mur de Brentford: les joueurs sont serrés les uns contre les autres, et un autre joueur est allongé derrière eux, pour bloquer une frappe à ras de terre.",
-    segs: [{ k: 'clip', a: 2.5, b: 3.2, speed: 0.5, cx: 150, g: 'E', interp: true }, { k: 'freeze', t: 3.2, cx: 150, g: 'E' }],
-    stickers: [{ type: 'circle', at: { seg: 1, off: 0.2 }, until: { word: 15 }, x: 734, y: 995, r: 240 },
-      { type: 'tri', at: { word: 15 }, x: 129, tip: 1104 }] },
-  // 4 Newcastle dans le mur, trois joueurs autour du ballon
-  { text: "Newcastle place aussi quatre joueurs collés au mur. Autour du ballon, il y a trois joueurs de Newcastle. Qui va tirer?",
-    segs: [{ k: 'freeze', t: 3.2, fdur: 2.6, cx: 520, g: 'E' }, { k: 'clip', a: 0.0, b: 2.2, cx: 120, cx1: 260, g: 'E', interp: true }],
-    stickers: [{ type: 'circle', at: { seg: 0, off: 0.2 }, until: { seg: 0 }, x: 496, y: 836, r: 280 }] },
-  // 5 La feinte de Hall
-  { text: "Le premier à s'élancer, c'est le numéro trois, Hall. Il court vers le ballon... mais il passe à côté sans le toucher. C'est une feinte.",
-    segs: [{ k: 'freeze', t: 49.6, fdur: 2.2, cx: 150, g: 'E' }, { k: 'clip', a: 49.6, b: 51.2, cx: 150, g: 'E', interp: true }],
-    stickers: [{ type: 'tri', at: { seg: 0, off: 0.1 }, until: { seg: 0 }, x: 377, tip: 469 }] },
-  // 6 Barnes arrive et frappe (vue de derrière le tireur)
-  { text: "Juste derrière lui, Barnes arrive, et lui, il frappe.",
-    segs: [{ k: 'clip', a: 45.4, b: 46.4, cx: 300, g: 'E', interp: true }] },
-  // 7 Arrêt : le mur saute
-  { text: "Maintenant, regardez le mur au moment de la frappe. Les joueurs de Brentford sautent tous en même temps, pour que le ballon ne passe pas au-dessus d'eux.",
-    segs: [{ k: 'clip', a: 52.2, b: 52.8, speed: 0.3, cx: 280, g: 'E', interp: true }, { k: 'freeze', t: 52.8, cx: 280, g: 'E' }],
-    stickers: [{ type: 'circle', at: { word: 13 }, x: 734, y: 896, r: 250 }] },
-  // 8 Arrêt : le ballon à mi-hauteur
-  { text: "Mais Barnes ne cherche pas à passer au-dessus. Il frappe fort, à mi-hauteur.",
-    segs: [{ k: 'clip', a: 52.8, b: 52.95, speed: 0.15, cx: 300, g: 'E', interp: true }, { k: 'freeze', t: 52.95, cx: 300, g: 'E' }],
-    stickers: [{ type: 'circle', at: { word: 10 }, x: 711, y: 991, r: 80 }] },
-  // 9 Sous les sauteurs, au-dessus du joueur allongé
-  { text: "Le ballon passe sous les joueurs qui sautent, et au-dessus de celui qui est allongé par terre.",
-    segs: [{ k: 'freeze', t: 52.95, cx: 300, g: 'E' }],
-    stickers: [{ type: 'circle', at: { seg: 0, off: 0.05 }, x: 711, y: 991, r: 80 },
-      { type: 'tri', at: { word: 14 }, x: 89, tip: 1213 }] },
-  // 10 Le seul espace (vue de derrière)
-  { text: "C'est le seul espace possible, et le ballon passe exactement par là.",
-    segs: [{ k: 'clip', a: 46.2, b: 47.0, cx: 300, g: 'E', interp: true }] },
-  // 11 Le gardien plonge (caméra derrière le but)
-  { text: "Derrière le mur, le gardien de Brentford plonge de tout son long...",
-    segs: [{ k: 'clip', a: 59.0, b: 60.2, cx: 300, g: 'E', interp: true }] },
-  // 12 Révélation : « But » quand le ballon franchit la ligne (caméra haute, ~43,02 s)
-  { text: "mais le ballon est trop loin pour lui, et il termine au fond des filets. But de Barnes!",
-    segs: [{ k: 'clip', a: 42.2, b: 43.02, speed: 0.2589, cx: 120, g: 'E', interp: true }, { k: 'clip', a: 43.02, b: 43.8, cx: 120, g: 'E', interp: true }] },
+  // 1 Accroche : le dribble du n°18, coupé avant la frappe
+  { text: "Ce but du numéro dix-huit de Liverpool devrait être considéré comme l'un des plus beaux buts de la saison.",
+    segs: [{ k: 'clip', a: 6.9, b: 9.15, cx: 600, cx1: 700, g: 'Z', interp: true }] },
+  // 2 Contexte (plan large)
+  { text: "Trente-sixième minute, en Premier League. Liverpool reçoit Tottenham, et le score est toujours de zéro à zéro.",
+    segs: [{ k: 'clip', a: 0.0, b: 2.3, cx: 700, cx1: 520, g: 'E', interp: true }] },
+  // 3 Le pressing et la récupération
+  { text: "Tout commence au milieu du terrain. Un joueur de Tottenham conduit le ballon... mais un joueur de Liverpool vient le presser, le joueur de Tottenham tombe, et Liverpool récupère le ballon.",
+    segs: [{ k: 'freeze', t: 2.45, fdur: 3.7, cx: 740, g: 'Z' }, { k: 'clip', a: 2.45, b: 3.0, speed: 0.18, cx: 740, g: 'Z', interp: true },
+      { k: 'clip', a: 3.0, b: 4.0, cx: 740, cx1: 650, g: 'Z', interp: true }],
+    stickers: [{ type: 'tri', at: { word: 6 }, until: { seg: 0 }, x: 540, tip: 816 }] },
+  // 4 Liverpool remonte, le ballon arrive à gauche
+  { text: "Liverpool remonte vite le terrain, et le ballon arrive sur le côté gauche, pour le numéro dix-huit.",
+    segs: [{ k: 'clip', a: 4.0, b: 6.9, cx: 560, cx1: 430, g: 'E', interp: true }] },
+  // 5 Arrêt : trois joueurs de Tottenham autour du n°18
+  { text: "Regardez sa situation: il est à l'entrée de la surface, et il y a trois joueurs de Tottenham autour de lui.",
+    segs: [{ k: 'clip', a: 6.9, b: 7.6, speed: 0.35, cx: 650, g: 'Z', interp: true }, { k: 'freeze', t: 7.6, cx: 650, g: 'Z' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 387, tip: 672 },
+      { type: 'circle', at: { word: 14 }, x: 486, y: 754, r: 288 }] },
+  // 6 Le dribble entre les défenseurs
+  { text: "Il ne cherche pas la passe. Il garde le ballon collé aux pieds, et il avance entre les défenseurs.",
+    segs: [{ k: 'clip', a: 7.6, b: 9.0, cx: 650, cx1: 720, g: 'Z', interp: true }] },
+  // 7 Arrêt : dans la surface, serré par deux joueurs
+  { text: "Il entre dans la surface, mais il est encore serré par deux joueurs. Il n'a presque pas d'espace pour frapper.",
+    segs: [{ k: 'clip', a: 9.0, b: 9.12, speed: 0.15, cx: 720, g: 'Z', interp: true }, { k: 'freeze', t: 9.12, cx: 720, g: 'Z' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 432, tip: 663 },
+      { type: 'circle', at: { word: 9 }, x: 378, y: 736, r: 216 }] },
+  // 8 La frappe au ralenti
+  { text: "Et pourtant, il frappe tout de suite, à ras de terre.",
+    segs: [{ k: 'clip', a: 9.12, b: 9.40, cx: 720, cx1: 1000, g: 'Z', interp: true }] },
+  // 9 Arrêt : la trajectoire vers le second poteau
+  { text: "Regardez la trajectoire: le ballon traverse toute la surface, et part vers le second poteau.",
+    segs: [{ k: 'freeze', t: 9.40, cx: 1000, g: 'Z' }],
+    stickers: [{ type: 'circle', at: { seg: 0, off: 0.1 }, x: 324, y: 826, r: 55 },
+      { type: 'dash', at: { word: 3 }, p0: [370, 818], c: [640, 760], p2: [890, 756] }] },
+  // 10 Le gardien plonge
+  { text: "Le gardien de Tottenham plonge de tout son long... mais il ne peut pas l'atteindre.",
+    segs: [{ k: 'clip', a: 9.40, b: 9.52, speed: 0.1, cx: 1000, g: 'Z', interp: true }, { k: 'freeze', t: 9.52, cx: 1000, g: 'Z' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0.05 }, x: 432, tip: 717 }] },
+  // 11 Révélation : « But » quand le ballon franchit la ligne (~9,90 s)
+  { text: "Le ballon le dépasse, et il termine au fond des filets, juste à l'intérieur du poteau. But du numéro dix-huit!",
+    segs: [{ k: 'freeze', t: 9.52, fdur: 2.2, cx: 1000, g: 'Z' }, { k: 'clip', a: 9.52, b: 9.90, speed: 0.1557, cx: 1000, cx1: 1150, g: 'Z', interp: true },
+      { k: 'clip', a: 9.90, b: 10.8, cx: 1150, g: 'Z', interp: true }],
+    stickers: [{ type: 'circle', at: { seg: 0, off: 0.1 }, until: { seg: 0 }, x: 518, y: 826, r: 55 }] },
 ];
 // ====================================================================
 
@@ -126,6 +126,7 @@ const TOTAL = acc;
 // ---- Rendu des segments ----
 const ff = (args) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: 'inherit' });
 function blurChain(regs) {
+  if (!regs || !regs.length) return '';
   const n = regs.length;
   let f = `split=${n + 1}[m0]${regs.map((_, i) => `[r${i}]`).join('')};`;
   regs.forEach(([x, y, w, h], i) => { f += `[r${i}]crop=${w}:${h}:${x}:${y},gblur=sigma=24:steps=3[b${i}];[m${i}][b${i}]overlay=${x}:${y}[m${i + 1}];`; });
