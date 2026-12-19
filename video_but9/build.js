@@ -7,59 +7,59 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src.mp4';        // clip source 16:9 (1120x624, 50 i/s)
-const OUT_NAME = 'aviles_real_vini';                           // nom de sortie
+const OUT_NAME = 'brentford_newcastle_barnes';                 // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
-const BL = [[56, 30, 322, 82], [894, 16, 202, 76]];            // score + nom, logo de chaîne
+const BL = [[48, 550, 350, 56], [928, 14, 178, 70], [1064, 568, 34, 34]]; // score (+GOAL), logo de chaîne, icône
 const GEO = {
   E: { cw: 544, ch: 624, cy: 0 },      // plan entier (x1,985)
-  Z: { cw: 418, ch: 480, cy: 100 },    // zoom (x2,584)
 };
-const BLUR = { E: BL, Z: BL };
+const BLUR = { E: BL };
 const BLOCKS = [
-  // 1 Accroche : la course de Vini en direct, coupée avant la frappe
-  { text: "Ce but de Vini Junior devrait être considéré comme l'un des plus beaux buts de la saison.",
-    segs: [{ k: 'clip', a: 1.0, b: 3.8, cx: 0, g: 'E', interp: true }] },
-  // 2 Contexte : habillage Coupe du Roi + début du ralenti
-  { text: "Coupe du Roi, soixante-treizième minute. Le Real Madrid mène deux à zéro sur le terrain d'Avilés.",
-    segs: [{ k: 'clip', a: 45.0, b: 45.45, speed: 1, cx: 291, g: 'E' }, { k: 'clip', a: 45.5, b: 47.0, cx: 300, cx1: 280, g: 'E', interp: true }] },
-  // 3 Arrêt : Vini reçoit, trois joueurs d'Avilés autour
-  { text: "Regardez où Vini Junior récupère le ballon, avec trois joueurs d'Avilés tout autour de lui.",
-    segs: [{ k: 'clip', a: 47.0, b: 47.9, speed: 0.5, cx: 330, g: 'Z', interp: true }, { k: 'freeze', t: 47.9, cx: 330, g: 'Z' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, until: { word: 7 }, x: 382, tip: 878 },
-      { type: 'circle', at: { word: 7 }, x: 543, y: 934, r: 200 }] },
-  // 4 Il accélère (gros plan)
-  { text: "Ici, la plupart des joueurs ralentissent et attendent du soutien. Lui fait exactement l'inverse: il accélère.",
-    segs: [{ k: 'clip', a: 52.6, b: 55.0, cx: 420, cx1: 280, g: 'E', interp: true }] },
-  // 5 Le n°5 revient
-  { text: "Le numéro cinq d'Avilés tente de revenir sur lui, mais Vini prend déjà de l'avance.",
-    segs: [{ k: 'clip', a: 56.3, b: 56.8, speed: 0.4, cx: 30, g: 'E', interp: true }, { k: 'freeze', t: 56.8, cx: 30, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 60, tip: 677 },
-      { type: 'tri', at: { word: 10 }, x: 963, tip: 687 }] },
-  // 6 Arrêt : l'espace devant lui
-  { text: "Maintenant, regardez l'espace devant lui. Plus personne entre Vini Junior et le gardien.",
-    segs: [{ k: 'clip', a: 48.4, b: 49.4, speed: 0.5, cx: 60, cx1: 40, g: 'E', interp: true }, { k: 'freeze', t: 49.4, cx: 40, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, until: { word: 5 }, x: 665, tip: 916 },
-      { type: 'dash', at: { word: 5 }, p0: [620, 960], c: [470, 830], p2: [285, 800] },
-      { type: 'tri', at: { word: 12 }, x: 214, tip: 717 }] },
-  // 7 La course
-  { text: "En quelques secondes, il a déjà fait la différence, tout seul.",
-    segs: [{ k: 'clip', a: 2.0, b: 3.6, cx: 0, g: 'E', interp: true }] },
-  // 8 Le gardien sort
-  { text: "Le gardien, le numéro un, Cortés, comprend le danger. Il sort de sa cage et se jette au sol pour fermer l'angle.",
-    segs: [{ k: 'clip', a: 50.0, b: 50.7, speed: 0.35, cx: 20, g: 'E', interp: true }, { k: 'freeze', t: 50.7, cx: 20, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 625, tip: 747 }] },
-  // 9 Lancé à pleine vitesse (gros plan)
-  { text: "C'est le moment le plus difficile: Vini Junior arrive lancé à pleine vitesse, et il doit choisir le bon moment pour frapper.",
-    segs: [{ k: 'clip', a: 54.6, b: 56.3, cx: 180, g: 'E', interp: true }] },
-  // 10 Tension : la frappe, le gardien plonge
-  { text: "Il ne panique pas. Il frappe à ras de terre, au moment exact où le gardien plonge.",
-    segs: [{ k: 'clip', a: 56.3, b: 56.9, speed: 0.3, cx: 300, g: 'E', interp: true }, { k: 'freeze', t: 56.9, cx: 300, g: 'E' }],
-    stickers: [{ type: 'circle', at: { seg: 1, off: 0.1 }, x: 615, y: 1303, r: 90 },
-      { type: 'tri', at: { word: 15 }, x: 953, tip: 796 }] },
-  // 11 Révélation : « But » quand le ballon franchit la ligne (direct, ~4,70 s)
-  { text: "Le gardien est au sol, le ballon passe à côté de lui, et il termine au fond des filets. But de Vini Junior!",
-    segs: [{ k: 'clip', a: 3.6, b: 4.70, speed: 0.22603, cx: 0, g: 'E', interp: true }, { k: 'clip', a: 4.70, b: 5.6, cx: 0, g: 'E', interp: true }] },
+  // 1 Accroche : l'élan de Barnes (gros plan), coupé avant la frappe
+  { text: "Ce coup franc de Barnes devrait être considéré comme l'un des plus beaux buts de la saison.",
+    segs: [{ k: 'clip', a: 50.4, b: 52.3, cx: 120, g: 'E', interp: true }] },
+  // 2 Contexte
+  { text: "Trente-troisième minute, en Premier League. Brentford mène un à zéro contre Newcastle, et il y a coup franc pour Newcastle.",
+    segs: [{ k: 'clip', a: 0.2, b: 2.3, speed: 0.75, cx: 200, g: 'E' }, { k: 'clip', a: 6.5, b: 9.0, cx: 380, g: 'E', interp: true }] },
+  // 3 Arrêt : le mur de Brentford + le joueur allongé
+  { text: "Regardez le mur de Brentford: les joueurs sont serrés les uns contre les autres, et un autre joueur est allongé derrière eux, pour bloquer une frappe à ras de terre.",
+    segs: [{ k: 'clip', a: 2.5, b: 3.2, speed: 0.5, cx: 150, g: 'E', interp: true }, { k: 'freeze', t: 3.2, cx: 150, g: 'E' }],
+    stickers: [{ type: 'circle', at: { seg: 1, off: 0.2 }, until: { word: 15 }, x: 734, y: 995, r: 240 },
+      { type: 'tri', at: { word: 15 }, x: 129, tip: 1104 }] },
+  // 4 Newcastle dans le mur, trois joueurs autour du ballon
+  { text: "Newcastle place aussi quatre joueurs collés au mur. Autour du ballon, il y a trois joueurs de Newcastle. Qui va tirer?",
+    segs: [{ k: 'freeze', t: 3.2, fdur: 2.6, cx: 520, g: 'E' }, { k: 'clip', a: 0.0, b: 2.2, cx: 120, cx1: 260, g: 'E', interp: true }],
+    stickers: [{ type: 'circle', at: { seg: 0, off: 0.2 }, until: { seg: 0 }, x: 496, y: 836, r: 280 }] },
+  // 5 La feinte de Hall
+  { text: "Le premier à s'élancer, c'est le numéro trois, Hall. Il court vers le ballon... mais il passe à côté sans le toucher. C'est une feinte.",
+    segs: [{ k: 'freeze', t: 49.6, fdur: 2.2, cx: 150, g: 'E' }, { k: 'clip', a: 49.6, b: 51.2, cx: 150, g: 'E', interp: true }],
+    stickers: [{ type: 'tri', at: { seg: 0, off: 0.1 }, until: { seg: 0 }, x: 377, tip: 469 }] },
+  // 6 Barnes arrive et frappe (vue de derrière le tireur)
+  { text: "Juste derrière lui, Barnes arrive, et lui, il frappe.",
+    segs: [{ k: 'clip', a: 45.4, b: 46.4, cx: 300, g: 'E', interp: true }] },
+  // 7 Arrêt : le mur saute
+  { text: "Maintenant, regardez le mur au moment de la frappe. Les joueurs de Brentford sautent tous en même temps, pour que le ballon ne passe pas au-dessus d'eux.",
+    segs: [{ k: 'clip', a: 52.2, b: 52.8, speed: 0.3, cx: 280, g: 'E', interp: true }, { k: 'freeze', t: 52.8, cx: 280, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 13 }, x: 734, y: 896, r: 250 }] },
+  // 8 Arrêt : le ballon à mi-hauteur
+  { text: "Mais Barnes ne cherche pas à passer au-dessus. Il frappe fort, à mi-hauteur.",
+    segs: [{ k: 'clip', a: 52.8, b: 52.95, speed: 0.15, cx: 300, g: 'E', interp: true }, { k: 'freeze', t: 52.95, cx: 300, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 10 }, x: 711, y: 991, r: 80 }] },
+  // 9 Sous les sauteurs, au-dessus du joueur allongé
+  { text: "Le ballon passe sous les joueurs qui sautent, et au-dessus de celui qui est allongé par terre.",
+    segs: [{ k: 'freeze', t: 52.95, cx: 300, g: 'E' }],
+    stickers: [{ type: 'circle', at: { seg: 0, off: 0.05 }, x: 711, y: 991, r: 80 },
+      { type: 'tri', at: { word: 14 }, x: 89, tip: 1213 }] },
+  // 10 Le seul espace (vue de derrière)
+  { text: "C'est le seul espace possible, et le ballon passe exactement par là.",
+    segs: [{ k: 'clip', a: 46.2, b: 47.0, cx: 300, g: 'E', interp: true }] },
+  // 11 Le gardien plonge (caméra derrière le but)
+  { text: "Derrière le mur, le gardien de Brentford plonge de tout son long...",
+    segs: [{ k: 'clip', a: 59.0, b: 60.2, cx: 300, g: 'E', interp: true }] },
+  // 12 Révélation : « But » quand le ballon franchit la ligne (caméra haute, ~43,02 s)
+  { text: "mais le ballon est trop loin pour lui, et il termine au fond des filets. But de Barnes!",
+    segs: [{ k: 'clip', a: 42.2, b: 43.02, speed: 0.2589, cx: 120, g: 'E', interp: true }, { k: 'clip', a: 43.02, b: 43.8, cx: 120, g: 'E', interp: true }] },
 ];
 // ====================================================================
 

@@ -1,8 +1,8 @@
 // node mkwords.js stt.json  -> words.json
 const fs = require('fs');
 const segs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')).segments;
-const SPLIT = { '73e': ['soixante-treizième'], '2': ['deux', 'à'], '0': ['zéro'], '5': ['cinq'], '1': ['un'] };
-const MERGE = [];   // mots composés coupés par la transcription
+const SPLIT = { '33e': ['trente-troisième'], '1': ['un', 'à'], '0': ['zéro'], '3': ['trois'] };
+const MERGE = [['au', 'dessus'], ['mi', 'hauteur']];   // mots composés coupés par la transcription
 const out = [];
 for (let i = 0; i < segs.length; i++) {
   const s = segs[i];
