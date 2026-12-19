@@ -1,7 +1,7 @@
 // node mkwords.js stt.json  -> words.json
 const fs = require('fs');
 const segs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')).segments;
-const SPLIT = { '36e': ['trente-sixième'], '18': ['dix-huit'], '0': ['zéro'] };
+const SPLIT = { '5e': ['cinquième'], '1': ['un', 'à'], '0': ['zéro'], '20': ['vingt'] };
 const MERGE = [];
 const out = [];
 for (let i = 0; i < segs.length; i++) {

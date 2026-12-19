@@ -7,59 +7,60 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'liverpool_tottenham_18';                     // nom de sortie
+const OUT_NAME = 'barcelone_realsociedad_raphinha';            // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {
   E: { cw: 940, ch: 1080, cy: 0 },     // plan large (x1,149)
-  Z: { cw: 600, ch: 689, cy: 200 },    // zoom (x1,8)
+  K: { cw: 600, ch: 689, cy: 391 },    // zoom zone du tireur (x1,8)
+  G: { cw: 600, ch: 689, cy: 200 },    // zoom zone du but (x1,8)
 };
-const BLUR = { E: [], Z: [] };         // score, beIN, x.com/marfawe (mobile) et « Premier League » floutés dans src_clean.mp4
+const BLUR = { E: [], K: [], G: [] };  // score, beIN, x.com/marfawe (mobile) et hashtag floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : le dribble du n°18, coupé avant la frappe
-  { text: "Ce but du numéro dix-huit de Liverpool devrait être considéré comme l'un des plus beaux buts de la saison.",
-    segs: [{ k: 'clip', a: 6.9, b: 9.15, cx: 600, cx1: 700, g: 'Z', interp: true }] },
-  // 2 Contexte (plan large)
-  { text: "Trente-sixième minute, en Premier League. Liverpool reçoit Tottenham, et le score est toujours de zéro à zéro.",
-    segs: [{ k: 'clip', a: 0.0, b: 2.3, cx: 700, cx1: 520, g: 'E', interp: true }] },
-  // 3 Le pressing et la récupération
-  { text: "Tout commence au milieu du terrain. Un joueur de Tottenham conduit le ballon... mais un joueur de Liverpool vient le presser, le joueur de Tottenham tombe, et Liverpool récupère le ballon.",
-    segs: [{ k: 'freeze', t: 2.45, fdur: 3.7, cx: 740, g: 'Z' }, { k: 'clip', a: 2.45, b: 3.0, speed: 0.18, cx: 740, g: 'Z', interp: true },
-      { k: 'clip', a: 3.0, b: 4.0, cx: 740, cx1: 650, g: 'Z', interp: true }],
-    stickers: [{ type: 'tri', at: { word: 6 }, until: { seg: 0 }, x: 540, tip: 816 }] },
-  // 4 Liverpool remonte, le ballon arrive à gauche
-  { text: "Liverpool remonte vite le terrain, et le ballon arrive sur le côté gauche, pour le numéro dix-huit.",
-    segs: [{ k: 'clip', a: 4.0, b: 6.9, cx: 560, cx1: 430, g: 'E', interp: true }] },
-  // 5 Arrêt : trois joueurs de Tottenham autour du n°18
-  { text: "Regardez sa situation: il est à l'entrée de la surface, et il y a trois joueurs de Tottenham autour de lui.",
-    segs: [{ k: 'clip', a: 6.9, b: 7.6, speed: 0.35, cx: 650, g: 'Z', interp: true }, { k: 'freeze', t: 7.6, cx: 650, g: 'Z' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 387, tip: 672 },
-      { type: 'circle', at: { word: 14 }, x: 486, y: 754, r: 288 }] },
-  // 6 Le dribble entre les défenseurs
-  { text: "Il ne cherche pas la passe. Il garde le ballon collé aux pieds, et il avance entre les défenseurs.",
-    segs: [{ k: 'clip', a: 7.6, b: 9.0, cx: 650, cx1: 720, g: 'Z', interp: true }] },
-  // 7 Arrêt : dans la surface, serré par deux joueurs
-  { text: "Il entre dans la surface, mais il est encore serré par deux joueurs. Il n'a presque pas d'espace pour frapper.",
-    segs: [{ k: 'clip', a: 9.0, b: 9.12, speed: 0.15, cx: 720, g: 'Z', interp: true }, { k: 'freeze', t: 9.12, cx: 720, g: 'Z' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 432, tip: 663 },
-      { type: 'circle', at: { word: 9 }, x: 378, y: 736, r: 216 }] },
-  // 8 La frappe au ralenti
-  { text: "Et pourtant, il frappe tout de suite, à ras de terre.",
-    segs: [{ k: 'clip', a: 9.12, b: 9.40, cx: 720, cx1: 1000, g: 'Z', interp: true }] },
-  // 9 Arrêt : la trajectoire vers le second poteau
-  { text: "Regardez la trajectoire: le ballon traverse toute la surface, et part vers le second poteau.",
-    segs: [{ k: 'freeze', t: 9.40, cx: 1000, g: 'Z' }],
-    stickers: [{ type: 'circle', at: { seg: 0, off: 0.1 }, x: 324, y: 826, r: 55 },
-      { type: 'dash', at: { word: 3 }, p0: [370, 818], c: [640, 760], p2: [890, 756] }] },
-  // 10 Le gardien plonge
-  { text: "Le gardien de Tottenham plonge de tout son long... mais il ne peut pas l'atteindre.",
-    segs: [{ k: 'clip', a: 9.40, b: 9.52, speed: 0.1, cx: 1000, g: 'Z', interp: true }, { k: 'freeze', t: 9.52, cx: 1000, g: 'Z' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.05 }, x: 432, tip: 717 }] },
-  // 11 Révélation : « But » quand le ballon franchit la ligne (~9,90 s)
-  { text: "Le ballon le dépasse, et il termine au fond des filets, juste à l'intérieur du poteau. But du numéro dix-huit!",
-    segs: [{ k: 'freeze', t: 9.52, fdur: 2.2, cx: 1000, g: 'Z' }, { k: 'clip', a: 9.52, b: 9.90, speed: 0.1557, cx: 1000, cx1: 1150, g: 'Z', interp: true },
-      { k: 'clip', a: 9.90, b: 10.8, cx: 1150, g: 'Z', interp: true }],
-    stickers: [{ type: 'circle', at: { seg: 0, off: 0.1 }, until: { seg: 0 }, x: 518, y: 826, r: 55 }] },
+  // 1 Accroche : l'élan de Raphinha, coupé avant la frappe
+  { text: "Ce coup franc de Raphinha devrait être considéré comme l'un des plus beaux buts de la saison.",
+    segs: [{ k: 'clip', a: 6.9, b: 8.0, cx: 760, g: 'K', interp: true }] },
+  // 2 Contexte : gros plan du capitaine, puis plan large
+  { text: "Cinquième minute, en Liga. Barcelone mène déjà un à zéro contre la Real Sociedad, et il y a coup franc pour Barcelone.",
+    segs: [{ k: 'clip', a: 0.0, b: 2.6, speed: 0.75, cx: 250, g: 'E' }, { k: 'clip', a: 4.95, b: 5.9, cx: 350, g: 'E', interp: true }] },
+  // 3 Arrêt : la position du ballon, loin du but
+  { text: "Regardez la position du ballon: il est loin du but, bien en dehors de la surface. Depuis cette distance, on s'attend plutôt à un centre.",
+    segs: [{ k: 'clip', a: 5.4, b: 6.0, speed: 0.5, cx: 350, g: 'E', interp: true }, { k: 'freeze', t: 6.0, cx: 350, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 4 }, x: 864, y: 1437, r: 45 },
+      { type: 'dash', at: { word: 7 }, p0: [830, 1400], c: [600, 1100], p2: [300, 880] }] },
+  // 4 Arrêt : la surface remplie de joueurs
+  { text: "Et c'est ce que tout le monde prépare: la surface est remplie de joueurs des deux équipes, alignés pour attaquer le ballon.",
+    segs: [{ k: 'freeze', t: 6.0, cx: 700, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 8 }, x: 597, y: 880, r: 290 }] },
+  // 5 Arrêt : un mur de deux joueurs
+  { text: "Devant le ballon, la Real Sociedad ne met que deux joueurs dans le mur.",
+    segs: [{ k: 'freeze', t: 6.0, cx: 760, g: 'K' }],
+    stickers: [{ type: 'circle', at: { word: 9 }, x: 184, y: 918, r: 110 }] },
+  // 6 Arrêt : le n°20 et Raphinha à côté du ballon
+  { text: "À côté du ballon, il y a deux joueurs de Barcelone: le numéro vingt, et le capitaine, Raphinha.",
+    segs: [{ k: 'freeze', t: 6.0, cx: 760, g: 'K' }],
+    stickers: [{ type: 'circle', at: { seg: 0, off: 0.1 }, x: 616, y: 1355, r: 45 },
+      { type: 'tri', at: { word: 13 }, x: 346, tip: 1286 },
+      { type: 'tri', at: { word: 16 }, x: 954, tip: 1205 }] },
+  // 7 L'élan : le n°20 ne touche pas le ballon
+  { text: "Le numéro vingt ne touche pas le ballon. C'est Raphinha qui prend son élan.",
+    segs: [{ k: 'clip', a: 6.0, b: 7.95, cx: 760, g: 'K', interp: true }] },
+  // 8 Plan large : les joueurs courent vers le but (avant que le ballon arrive)
+  { text: "Au moment de la frappe, les joueurs dans la surface courent vers le but, comme pour reprendre un centre.",
+    segs: [{ k: 'clip', a: 7.6, b: 8.6, cx: 450, g: 'E', interp: true }] },
+  // 9 La frappe au ralenti (zoom)
+  { text: "Mais Raphinha ne centre pas. Il frappe directement au but.",
+    segs: [{ k: 'clip', a: 7.85, b: 8.25, cx: 760, g: 'K', interp: true }] },
+  // 10 Arrêt : le ballon passe devant tout le monde
+  { text: "Le ballon passe devant tous les joueurs, et personne ne le touche.",
+    segs: [{ k: 'clip', a: 8.25, b: 8.44, speed: 0.12, cx: 450, g: 'E', interp: true }, { k: 'freeze', t: 8.44, cx: 450, g: 'E' }],
+    stickers: [{ type: 'circle', at: { seg: 1, off: 0.05 }, x: 396, y: 1093, r: 45 },
+      { type: 'circle', at: { word: 5 }, x: 781, y: 886, r: 260 }] },
+  // 11 Révélation : « But » quand le ballon franchit la ligne (~9,24 s)
+  { text: "Le gardien de la Real Sociedad plonge de tout son long... mais le ballon est juste trop loin pour lui, et il rentre juste à côté du poteau. But de Raphinha!",
+    segs: [{ k: 'clip', a: 8.44, b: 8.86, speed: 0.12, cx: 300, g: 'G', interp: true }, { k: 'freeze', t: 8.86, fdur: 1.9, cx: 300, g: 'G' },
+      { k: 'clip', a: 8.86, b: 9.24, speed: 0.2, cx: 300, cx1: 330, g: 'G', interp: true }, { k: 'clip', a: 9.24, b: 10.0, cx: 330, g: 'G', interp: true }],
+    stickers: [{ type: 'circle', at: { seg: 1, off: 0.1 }, until: { seg: 1 }, x: 630, y: 858, r: 45 }] },
 ];
 // ====================================================================
 
