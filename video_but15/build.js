@@ -7,102 +7,97 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'deportivo_realmadrid_bellingham';             // nom de sortie
+const OUT_NAME = 'deportivo_realmadrid_mbappe';                 // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {
   E: { cw: 940, ch: 1080, cy: 0 },     // plan large (x1,149)
-  K: { cw: 600, ch: 689, cy: 200 },    // zoom Bellingham (x1,8)
-  C: { cw: 600, ch: 689, cy: 200 },    // accroche (x1,8)
-  G: { cw: 600, ch: 689, cy: 200 },    // zoom zone du but (x1,8)
+  K: { cw: 600, ch: 689, cy: 150 },    // zoom (x1,8)
+  C: { cw: 600, ch: 689, cy: 150 },    // accroche (x1,8)
+  G: { cw: 600, ch: 689, cy: 150 },    // zoom zone du but (x1,8)
 };
 const BLUR = { E: [], K: [], C: [], G: [] };  // score, beIN, x.com/marfawe (mobile), hashtag floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : la percée, coupée avant la frappe
-  { text: "Ce but de Bellingham devrait être considéré comme l'un des plus beaux buts de la saison.",
-    segs: [{ k: 'clip', a: 0.0, b: 1.6, cx: 500, cx1: 650, g: 'C', interp: true }] },
+  // 1 Accroche : Mbappé lancé, coupé avant le contact avec le gardien
+  { text: "Ce but de Mbappé devrait être considéré comme l'un des plus beaux buts de la saison.",
+    segs: [{ k: 'clip', a: 6.0, b: 7.3, cx: 400, cx1: 560, g: 'C', interp: true }] },
   // 2
-  { text: "Et pourtant, au départ, l'action semble complètement bloquée.",
-    segs: [{ k: 'freeze', t: 0.0, cx: 500, g: 'K' }] },
+  { text: "Et pourtant, tout part d'une simple relance.",
+    segs: [{ k: 'freeze', t: 0.0, cx: 200, g: 'E' }] },
   // 3 Contexte
-  { text: "Soixante-dix-huitième minute, le Real Madrid mène déjà deux à zéro sur le terrain du Deportivo.",
-    segs: [{ k: 'freeze', t: 0.0, cx: 300, g: 'E' }] },
-  // 4 Défense regroupée
-  { text: "La défense du Deportivo est regroupée devant sa surface.",
-    segs: [{ k: 'freeze', t: 0.0, cx: 300, g: 'E' }],
-    stickers: [{ type: 'circle', at: { word: 1 }, x: 460, y: 846, r: 270 }] },
-  // 5 Bellingham entouré
-  { text: "Bellingham a le ballon, entouré de plusieurs adversaires.",
-    segs: [{ k: 'freeze', t: 0.0, cx: 500, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 0 }, until: { word: 6 }, x: 526, tip: 699 },
-      { type: 'circle', at: { word: 6 }, x: 468, y: 772, r: 250 }] },
-  // 6 Défenseur collé (#6)
-  { text: "Regardez bien, un défenseur est collé à lui, et d'autres arrivent autour.",
-    segs: [{ k: 'freeze', t: 0.0, cx: 500, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 3 }, x: 590, tip: 717 }] },
-  // 7
-  { text: "Sur le papier, il n'a aucune solution.",
-    segs: [{ k: 'freeze', t: 0.1, cx: 500, g: 'K' }] },
-  // 8 Option retrait
-  { text: "Le plus simple serait de jouer en retrait.",
-    segs: [{ k: 'freeze', t: 0.1, cx: 500, g: 'K' }],
-    stickers: [{ type: 'dash', at: { word: 7 }, p0: [500, 870], c: [700, 860], p2: [880, 1010] }] },
-  // 9 Il se retourne
-  { text: "Mais il se retourne, protège le ballon avec son corps, et sort du pressing.",
-    segs: [{ k: 'clip', a: 0.1, b: 0.6, cx: 500, g: 'K', interp: true }] },
+  { text: "Soixante-cinquième minute, le Real Madrid mène déjà un à zéro sur le terrain du Deportivo.",
+    segs: [{ k: 'freeze', t: 0.0, fdur: 2.5, cx: 200, g: 'E' }, { k: 'clip', a: 0.0, b: 0.6, cx: 200, g: 'E', interp: true }] },
+  // 4
+  { text: "Le Deportivo veut ressortir proprement depuis sa surface.",
+    segs: [{ k: 'clip', a: 0.6, b: 1.0, cx: 200, g: 'E', interp: true }] },
+  // 5
+  { text: "Regardez bien, le Real ne laisse aucun temps.",
+    segs: [{ k: 'freeze', t: 1.0, cx: 380, g: 'K' }] },
+  // 6 Le pressing
+  { text: "Un joueur madrilène vient presser le porteur du ballon.",
+    segs: [{ k: 'freeze', t: 1.0, cx: 380, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 628, tip: 791 }, { type: 'tri', at: { word: 6 }, x: 452, tip: 749 }] },
+  // 7 Passe sur le côté
+  { text: "Le défenseur temporise, puis donne le ballon sur le côté.",
+    segs: [{ k: 'clip', a: 1.0, b: 2.0, cx: 380, cx1: 330, g: 'K', interp: true }, { k: 'freeze', t: 2.0, fdur: 1.2, cx: 330, g: 'K' }],
+    stickers: [{ type: 'dash', at: { seg: 1 }, p0: [439, 916], c: [330, 1010], p2: [275, 1150] }] },
+  // 8
+  { text: "La passe arrive, mais le pressing continue.",
+    segs: [{ k: 'clip', a: 2.0, b: 3.4, cx: 150, g: 'E', interp: true }] },
+  // 9 Le tacle au coin de la surface
+  { text: "Au coin de la surface, un joueur du Real se jette dans les pieds du défenseur.",
+    segs: [{ k: 'clip', a: 3.4, b: 4.0, speed: 0.3, cx: 200, g: 'K', interp: true }, { k: 'freeze', t: 4.0, cx: 200, g: 'K' }],
+    stickers: [{ type: 'tri', at: { seg: 1 }, x: 545, tip: 967 }] },
   // 10
-  { text: "Premier défenseur éliminé.",
-    segs: [{ k: 'freeze', t: 0.6, cx: 500, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 329, tip: 744 }] },
+  { text: "Le ballon lui échappe et file vers le milieu.",
+    segs: [{ k: 'clip', a: 4.0, b: 4.7, cx: 250, cx1: 300, g: 'E', interp: true }] },
   // 11
-  { text: "Il accélère tout de suite.",
-    segs: [{ k: 'clip', a: 0.6, b: 0.9, cx: 500, cx1: 550, g: 'K', interp: true }] },
-  // 12 Le numéro six
-  { text: "Devant lui, le numéro six tente de lui couper la route.",
-    segs: [{ k: 'freeze', t: 0.9, cx: 550, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 4 }, x: 567, tip: 776 }] },
+  { text: "À ce moment-là, personne ne contrôle vraiment le ballon.",
+    segs: [{ k: 'clip', a: 4.7, b: 5.3, cx: 300, g: 'E', interp: true }] },
+  // 12 Mbappé placé
+  { text: "Mais regardez qui est placé juste devant la surface.",
+    segs: [{ k: 'freeze', t: 5.3, cx: 300, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 4 }, x: 465, y: 771, r: 90 }] },
   // 13
-  { text: "Bellingham pousse le ballon et le dépasse.",
-    segs: [{ k: 'clip', a: 0.9, b: 1.3, cx: 550, cx1: 650, g: 'K', interp: true }] },
+  { text: "Mbappé n'a pas bougé.",
+    segs: [{ k: 'freeze', t: 5.3, cx: 450, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 0 }, x: 459, tip: 699 }] },
   // 14
-  { text: "Deuxième défenseur éliminé.",
-    segs: [{ k: 'freeze', t: 1.3, cx: 650, g: 'K' }] },
-  // 15 Le numéro vingt-cinq
-  { text: "À sa droite, le numéro vingt-cinq est disponible, et la passe semble évidente.",
-    segs: [{ k: 'freeze', t: 1.3, cx: 650, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 5 }, x: 630, tip: 879 },
-      { type: 'dash', at: { word: 10 }, p0: [486, 889], c: [540, 960], p2: [603, 979] }] },
+  { text: "Il attend, à l'affût.",
+    segs: [{ k: 'freeze', t: 5.3, cx: 450, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 0 }, x: 459, tip: 699 }] },
+  // 15 Le joueur du Deportivo
+  { text: "Un joueur du Deportivo arrive sur le ballon, mais Mbappé est plus rapide.",
+    segs: [{ k: 'freeze', t: 5.3, fdur: 2.0, cx: 450, g: 'K' }, { k: 'clip', a: 5.3, b: 6.5, cx: 450, g: 'K', interp: true }],
+    stickers: [{ type: 'tri', at: { word: 1 }, until: { seg: 1 }, x: 779, tip: 780 }] },
   // 16
-  { text: "Bellingham ne la fait pas.",
-    segs: [{ k: 'clip', a: 1.3, b: 1.5, cx: 650, g: 'K', interp: true }] },
-  // 17
-  { text: "Il veut finir l'action lui-même.",
-    segs: [{ k: 'clip', a: 1.5, b: 1.7, cx: 650, g: 'K', interp: true }] },
-  // 18 Troisième défenseur (#15)
-  { text: "Il continue sa course vers la surface, avec un troisième défenseur qui revient sur lui.",
-    segs: [{ k: 'freeze', t: 1.7, cx: 650, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 9 }, x: 410, tip: 748 }] },
-  // 19
-  { text: "Ce défenseur se jette au sol pour contrer.",
-    segs: [{ k: 'clip', a: 1.7, b: 1.92, cx: 650, g: 'K', interp: true }] },
-  // 20
-  { text: "Trop tard.",
-    segs: [{ k: 'freeze', t: 1.92, cx: 650, g: 'K' }] },
-  // 21 La frappe
-  { text: "Bellingham frappe juste avant.",
-    segs: [{ k: 'clip', a: 1.92, b: 2.1, cx: 650, g: 'K', interp: true }] },
-  // 22
-  { text: "La frappe part à ras de terre.",
-    segs: [{ k: 'clip', a: 2.1, b: 2.3, cx: 200, cx1: 0, g: 'E', interp: true }] },
-  // 23 Croisée
-  { text: "Elle est croisée, loin du gardien.",
-    segs: [{ k: 'freeze', t: 2.3, cx: 0, g: 'E' }],
-    stickers: [{ type: 'dash', at: { word: 2 }, p0: [893, 919], c: [560, 975], p2: [215, 905] }] },
-  // 24 Révélation : « But » quand le ballon entre au second poteau (~2,84 s)
-  { text: "Le gardien plonge de tout son long… mais le ballon passe hors de sa portée et file vers le poteau opposé. But!",
-    segs: [{ k: 'clip', a: 2.3, b: 2.58, speed: 0.2, cx: 250, cx1: 0, g: 'G', interp: true }, { k: 'freeze', t: 2.58, fdur: 1.6, cx: 0, g: 'G' },
-      { k: 'clip', a: 2.58, b: 2.84, speed: 0.125, cx: 0, cx1: 50, g: 'G', interp: true }, { k: 'clip', a: 2.84, b: 3.6, cx: 50, cx1: 100, g: 'G', interp: true }],
-    stickers: [{ type: 'circle', at: { seg: 1, off: 0.1 }, until: { seg: 1 }, x: 846, y: 866, r: 45 }] },
+  { text: "Il lui prend le ballon et se retrouve lancé vers le but.",
+    segs: [{ k: 'clip', a: 6.5, b: 7.0, cx: 450, g: 'K', interp: true }] },
+  // 17 Le gardien sort
+  { text: "Le gardien comprend le danger et sort à toute vitesse.",
+    segs: [{ k: 'freeze', t: 7.0, fdur: 1.6, cx: 450, g: 'K' }, { k: 'clip', a: 7.0, b: 7.2, cx: 450, g: 'K', interp: true }],
+    stickers: [{ type: 'tri', at: { word: 1 }, until: { seg: 1 }, x: 239, tip: 749 }] },
+  // 18
+  { text: "Il se jette dans les pieds de Mbappé",
+    segs: [{ k: 'clip', a: 7.2, b: 7.42, cx: 450, cx1: 500, g: 'K', interp: true }] },
+  // 19 Une fraction de seconde
+  { text: "mais Mbappé arrive une fraction de seconde avant lui.",
+    segs: [{ k: 'freeze', t: 7.42, cx: 500, g: 'K' }],
+    stickers: [{ type: 'circle', at: { word: 3 }, x: 819, y: 988, r: 45 }] },
+  // 20 La touche
+  { text: "Il glisse et touche le ballon du bout du pied.",
+    segs: [{ k: 'clip', a: 7.42, b: 7.66, cx: 500, cx1: 400, g: 'K', interp: true }] },
+  // 21
+  { text: "Le ballon échappe au gardien.",
+    segs: [{ k: 'freeze', t: 7.66, cx: 400, g: 'K' }],
+    stickers: [{ type: 'circle', at: { word: 1 }, x: 774, y: 1006, r: 45 }] },
+  // 22 Le défenseur revient
+  { text: "Un défenseur revient à toute vitesse vers sa ligne",
+    segs: [{ k: 'freeze', t: 7.66, cx: 400, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 657, tip: 951 }] },
+  // 23 Révélation : « But » quand le ballon franchit la ligne (~8,0 s)
+  { text: "mais le ballon roule vers le but vide, trop loin de lui. But!",
+    segs: [{ k: 'clip', a: 7.66, b: 8.0, speed: 0.126, cx: 400, cx1: 330, g: 'G', interp: true }, { k: 'clip', a: 8.0, b: 8.6, cx: 330, cx1: 300, g: 'G', interp: true }] },
 ];
 // ====================================================================
 
