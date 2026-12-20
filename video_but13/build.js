@@ -7,89 +7,87 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'barcelone_realsociedad_cancelo';             // nom de sortie
+const OUT_NAME = 'arsenal_manutd_tzolis';                      // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {
   E: { cw: 940, ch: 1080, cy: 0 },     // plan large (x1,149)
-  K: { cw: 600, ch: 689, cy: 100 },    // zoom porteur / Cancelo (x1,8)
-  C: { cw: 600, ch: 689, cy: 200 },    // zoom Cancelo avant la frappe (x1,8)
-  G: { cw: 600, ch: 689, cy: 150 },    // zoom zone du but (x1,8)
+  K: { cw: 600, ch: 689, cy: 150 },    // zoom côté touche (x1,8)
+  C: { cw: 600, ch: 689, cy: 250 },    // zoom Tzolis avant la frappe (x1,8)
+  G: { cw: 600, ch: 689, cy: 250 },    // zoom zone du but (x1,8)
 };
-const BLUR = { E: [], K: [], C: [], G: [] };  // score, beIN, x.com/marfawe (mobile) et hashtag floutés dans src_clean.mp4
+const BLUR = { E: [], K: [], C: [], G: [] };  // score, beIN, x.com/marfawe (mobile), Premier League floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : Cancelo conduit, coupé avant la frappe
-  { text: "Ce but de João Cancelo devrait être considéré comme l'un des plus beaux buts de la saison.",
-    segs: [{ k: 'clip', a: 4.9, b: 6.2, cx: 250, g: 'C', interp: true }] },
-  // 2 Plan large : début de l'action
-  { text: "Et pourtant, tout part d'une action qui semble anodine.",
-    segs: [{ k: 'clip', a: 0.0, b: 1.9, cx: 650, cx1: 420, g: 'E', interp: true }] },
-  // 3 Contexte
-  { text: "Cinquante et unième minute, le Barça mène deux à zéro face à la Real Sociedad.",
-    segs: [{ k: 'clip', a: 1.9, b: 3.0, speed: 0.5, cx: 420, cx1: 450, g: 'E', interp: true }, { k: 'freeze', t: 3.0, cx: 450, g: 'E' }] },
-  // 4 Arrêt : le porteur
-  { text: "Un joueur catalan remonte le terrain ballon au pied, près de la ligne de touche opposée.",
-    segs: [{ k: 'freeze', t: 3.0, cx: 450, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 312, tip: 631 },
-      { type: 'dash', at: { word: 4 }, p0: [360, 700], c: [580, 640], p2: [800, 715] }] },
-  // 5 Arrêt : Cancelo dans son dos
-  { text: "Regardez bien qui arrive dans son dos João Cancelo, lancé à pleine vitesse, et aucun défenseur ne le suit vraiment.",
-    segs: [{ k: 'freeze', t: 3.0, fdur: 2.4, cx: 450, g: 'E' }, { k: 'clip', a: 3.0, b: 4.0, cx: 450, cx1: 350, g: 'E', interp: true }],
-    stickers: [{ type: 'tri', at: { word: 7 }, until: { seg: 0 }, x: 152, tip: 703 }] },
-  // 6 Arrêt : les défenseurs reculent
-  { text: "Les Basques reculent, ils protègent leur surface, personne ne sort presser.",
-    segs: [{ k: 'freeze', t: 4.0, cx: 350, g: 'E' }],
-    stickers: [{ type: 'circle', at: { word: 1 }, x: 632, y: 840, r: 230 }] },
+  // 1 Accroche : Tzolis conduit, coupé avant la frappe
+  { text: "Ce but de Tzolis devrait être considéré comme l'un des plus beaux buts de la saison.",
+    segs: [{ k: 'clip', a: 3.6, b: 5.6, cx: 550, cx1: 450, g: 'C', interp: true }] },
+  // 2 Contexte
+  { text: "Septième minute, Arsenal reçoit Manchester United, et le score est toujours de zéro à zéro.",
+    segs: [{ k: 'freeze', t: 0.0, cx: 200, g: 'E' }] },
+  // 3 Ballon au milieu
+  { text: "Tout part d'un ballon anodin au milieu du terrain.",
+    segs: [{ k: 'freeze', t: 0.0, cx: 200, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 3 }, x: 372, y: 885, r: 40 }] },
+  // 4
+  { text: "Au départ, rien ne laisse imaginer ce qui va suivre.",
+    segs: [{ k: 'clip', a: 0.0, b: 0.6, cx: 200, cx1: 300, g: 'E', interp: true }] },
+  // 5 Long ballon
+  { text: "Un long ballon est envoyé vers le côté opposé, très haut, au-dessus de tout le monde.",
+    segs: [{ k: 'clip', a: 0.6, b: 1.4, speed: 0.5, cx: 300, cx1: 400, g: 'E', interp: true }, { k: 'freeze', t: 1.4, cx: 400, g: 'E' }],
+    stickers: [{ type: 'dash', at: { word: 9 }, p0: [460, 579], c: [600, 560], p2: [689, 788] }] },
+  // 6 Retombée, deux défenseurs
+  { text: "Il retombe près de la ligne de touche, là où deux défenseurs de Manchester United sont déjà en place.",
+    segs: [{ k: 'clip', a: 1.4, b: 2.8, speed: 0.7, cx: 400, cx1: 450, g: 'E', interp: true }, { k: 'freeze', t: 2.8, cx: 650, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 10 }, x: 508, tip: 758 }, { type: 'tri', at: { word: 10 }, x: 684, tip: 821 }] },
   // 7
-  { text: "Sur le papier, la situation est sous contrôle.",
-    segs: [{ k: 'clip', a: 4.0, b: 4.4, cx: 350, cx1: 300, g: 'E', interp: true }] },
-  // 8 Zoom
-  { text: "Et là, le détail qui change tout.",
-    segs: [{ k: 'freeze', t: 4.4, cx: 300, g: 'K' }] },
-  // 9 Le porteur
-  { text: "Le porteur ne fait pas de passe.",
-    segs: [{ k: 'freeze', t: 4.4, cx: 300, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 490, tip: 681 }] },
-  // 10 Il laisse le ballon
-  { text: "Il continue sa course et abandonne simplement le ballon derrière lui.",
-    segs: [{ k: 'clip', a: 4.4, b: 4.62, speed: 0.15, cx: 300, g: 'K', interp: true }, { k: 'freeze', t: 4.62, cx: 300, g: 'K' }],
-    stickers: [{ type: 'circle', at: { word: 8 }, x: 513, y: 839, r: 42 }] },
-  // 11 Cancelo récupère
-  { text: "Cancelo le récupère sans casser son élan.",
-    segs: [{ k: 'clip', a: 4.62, b: 5.3, cx: 300, g: 'K', interp: true }] },
-  // 12 Arrêt : le n°22
-  { text: "Devant lui, le numéro vingt-deux reste planté, il attend.",
-    segs: [{ k: 'freeze', t: 5.3, cx: 300, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 4 }, x: 450, tip: 702 }] },
-  // 13 Le n°21 au contact
-  { text: "Cancelo pousse le ballon vers l'axe, et le numéro vingt et un revient au contact dans son dos, épaule contre épaule.",
-    segs: [{ k: 'clip', a: 5.3, b: 6.2, speed: 0.5, cx: 300, g: 'E', interp: true }, { k: 'freeze', t: 6.2, cx: 300, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 10 }, until: { word: 18 }, x: 240, tip: 857 },
-      { type: 'circle', at: { word: 18 }, x: 259, y: 880, r: 120 }] },
-  // 14 Zoom
-  { text: "Il n'a qu'une fraction de seconde.",
-    segs: [{ k: 'freeze', t: 6.2, cx: 250, g: 'C' }] },
-  // 15 Arrêt : hors de la surface
-  { text: "Il est encore à l'extérieur de la surface, avec un adversaire collé à lui.",
-    segs: [{ k: 'freeze', t: 6.4, cx: 300, g: 'E' }],
-    stickers: [{ type: 'down', at: { word: 6 }, x: 523, tip: 880 },
-      { type: 'circle', at: { word: 10 }, x: 240, y: 914, r: 75 }] },
-  // 16 Armé
-  { text: "Il arme quand même.",
-    segs: [{ k: 'clip', a: 6.2, b: 6.5, cx: 250, g: 'C', interp: true }] },
+  { text: "Sur le papier, l'action est terminée.",
+    segs: [{ k: 'freeze', t: 2.8, cx: 650, g: 'K' }] },
+  // 8
+  { text: "À ce moment-là, personne ne voit le danger arriver.",
+    segs: [{ k: 'clip', a: 2.8, b: 3.3, cx: 650, cx1: 600, g: 'K', interp: true }] },
+  // 9 Pas d'espace
+  { text: "Il n'y a pas d'espace, et le but est encore loin.",
+    segs: [{ k: 'freeze', t: 3.3, cx: 600, g: 'K' }],
+    stickers: [{ type: 'circle', at: { word: 4 }, x: 504, y: 808, r: 170 }] },
+  // 10 Tzolis récupère
+  { text: "Mais Tzolis récupère le ballon et refuse de reculer.",
+    segs: [{ k: 'freeze', t: 3.3, fdur: 1.2, cx: 600, g: 'K' }, { k: 'clip', a: 3.3, b: 4.0, cx: 600, cx1: 560, g: 'K', interp: true }],
+    stickers: [{ type: 'tri', at: { word: 1 }, until: { seg: 0 }, x: 450, tip: 753 }] },
+  // 11
+  { text: "Il avance balle au pied, avec un défenseur sur le dos.",
+    segs: [{ k: 'clip', a: 4.0, b: 5.0, cx: 450, g: 'E', interp: true }] },
+  // 12 Le défenseur collé
+  { text: "Regardez bien, ce défenseur le suit à la trace, collé à son épaule.",
+    segs: [{ k: 'freeze', t: 5.0, cx: 550, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 3 }, until: { word: 9 }, x: 439, tip: 789 },
+      { type: 'circle', at: { word: 9 }, x: 468, y: 862, r: 110 }] },
+  // 13
+  { text: "Tzolis ne cherche pas la passe.",
+    segs: [{ k: 'clip', a: 5.0, b: 5.6, cx: 550, cx1: 500, g: 'K', interp: true }] },
+  // 14 Il repique
+  { text: "Il repique vers l'intérieur, en direction de l'angle de la surface.",
+    segs: [{ k: 'clip', a: 5.6, b: 6.0, speed: 0.4, cx: 560, g: 'E', interp: true }, { k: 'freeze', t: 6.0, cx: 560, g: 'E' }],
+    stickers: [{ type: 'dash', at: { word: 7 }, p0: [172, 903], c: [280, 900], p2: [391, 983] }] },
+  // 15 La défense repliée
+  { text: "Devant lui, la défense de Manchester United est repliée, plusieurs joueurs bouchent l'axe.",
+    segs: [{ k: 'freeze', t: 6.0, cx: 560, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 3 }, x: 620, y: 1029, r: 200 }] },
+  // 16
+  { text: "Il n'a qu'une demi-seconde.",
+    segs: [{ k: 'freeze', t: 6.2, cx: 450, g: 'C' }] },
   // 17 La frappe
-  { text: "La frappe part, tendue, vers le côté opposé du but.",
-    segs: [{ k: 'clip', a: 6.5, b: 6.9, speed: 0.4, cx: 300, cx1: 940, g: 'E', interp: true }, { k: 'freeze', t: 6.9, cx: 940, g: 'E' }],
-    stickers: [{ type: 'dash', at: { word: 4 }, p0: [299, 833], c: [660, 800], p2: [965, 914] }] },
-  // 18 Le gardien
-  { text: "Le gardien était placé près de son premier poteau.",
-    segs: [{ k: 'freeze', t: 6.9, cx: 1280, g: 'G' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 547, tip: 771 }] },
-  // 19 Révélation : « But » quand le ballon franchit la ligne (~7,22 s)
-  { text: "Il plonge de tout son long, le bras tendu… mais le ballon passe hors de portée. But!",
-    segs: [{ k: 'clip', a: 6.9, b: 7.12, speed: 0.12, cx: 1280, g: 'G', interp: true }, { k: 'freeze', t: 7.12, fdur: 1.5, cx: 1280, g: 'G' },
-      { k: 'clip', a: 7.12, b: 7.26, speed: 0.26, cx: 1280, g: 'G', interp: true }, { k: 'clip', a: 7.26, b: 7.96, cx: 1280, g: 'G', interp: true }],
-    stickers: [{ type: 'circle', at: { seg: 1, off: 0.1 }, until: { seg: 1 }, x: 419, y: 826, r: 45 }] },
+  { text: "Il ajuste son ballon, toujours avec le défenseur dans son dos. Et il frappe.",
+    segs: [{ k: 'clip', a: 6.2, b: 6.42, speed: 0.12, cx: 450, g: 'C', interp: true }, { k: 'freeze', t: 6.42, cx: 450, g: 'C' }],
+    stickers: [{ type: 'circle', at: { word: 13 }, x: 410, y: 880, r: 40 }] },
+  // 18 Trajectoire
+  { text: "Le ballon traverse la surface, au milieu des joueurs.",
+    segs: [{ k: 'clip', a: 6.42, b: 6.8, speed: 0.3, cx: 560, cx1: 940, g: 'E', interp: true }, { k: 'freeze', t: 6.8, cx: 940, g: 'E' }],
+    stickers: [{ type: 'dash', at: { word: 5 }, p0: [152, 929], c: [480, 870], p2: [790, 1005] }] },
+  // 19 Révélation : « But » quand le ballon franchit la ligne (~7,1 s)
+  { text: "Le gardien plonge de tout son long… mais le ballon file vers le poteau opposé. But!",
+    segs: [{ k: 'clip', a: 6.8, b: 7.0, speed: 0.12, cx: 1150, g: 'G', interp: true }, { k: 'freeze', t: 7.0, fdur: 1.3, cx: 1150, g: 'G' },
+      { k: 'clip', a: 7.0, b: 7.1, speed: 0.125, cx: 1150, g: 'G', interp: true }, { k: 'clip', a: 7.1, b: 7.8, cx: 1150, cx1: 1050, g: 'G', interp: true }],
+    stickers: [{ type: 'circle', at: { seg: 1, off: 0.1 }, until: { seg: 1 }, x: 306, y: 799, r: 42 }] },
 ];
 // ====================================================================
 
