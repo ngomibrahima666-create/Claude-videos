@@ -7,71 +7,74 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'barcelone_realsociedad_raphinha';             // nom de sortie
+const OUT_NAME = 'chelsea_astonvilla_alysson';                  // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
-const GEO = {                          // source 1120x624
-  E: { cw: 543, ch: 624, cy: 0 },      // plein cadre (x1,99)
-  K: { cw: 392, ch: 450, cy: 120 },    // zoom (x2,76)
-  C: { cw: 543, ch: 624, cy: 0 },
-  G: { cw: 543, ch: 624, cy: 0 },
+const GEO = {                          // source 1920x1080
+  E: { cw: 940, ch: 1080, cy: 0 },     // plan large (x1,149)
+  K: { cw: 600, ch: 689, cy: 150 },    // zoom (x1,8)
+  C: { cw: 600, ch: 689, cy: 150 },
+  G: { cw: 400, ch: 459, cy: 300 },    // zoom zone du but (x2,7)
 };
-const BLUR = { E: [], K: [], C: [], G: [] };  // score, logo RAMS PREMIUM, hashtag floutés dans src_clean.mp4
+const BLUR = { E: [], K: [], C: [], G: [] };  // score, beIN, x.com/marfawe, Premier League floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : élan au ras du sol, coupé avant la frappe
-  { text: "Ce but de Raphinha devrait être considéré comme l'un des plus beaux buts de la saison.",
-    segs: [{ k: 'clip', a: 56.45, b: 58.55, cx: 120, cx1: 260, g: 'C', interp: true }] },
-  // 2 Contexte, plan large
-  { text: "Cinquième minute au Camp Nou, le Barça mène déjà un à zéro face à la Real Sociedad.",
-    segs: [{ k: 'clip', a: 6.1, b: 7.7, cx: 380, g: 'E', interp: true }] },
-  // 3 Ballon loin du but
-  { text: "Coup franc excentré, loin du but.",
-    segs: [{ k: 'freeze', t: 7.7, cx: 380, g: 'E' }],
-    stickers: [{ type: 'down', at: { word: 1 }, x: 521, tip: 1405 }] },
-  // 4 Position du ballon, centre attendu
-  { text: "Regardez la position du ballon, à cette distance, presque tout le monde attend un centre.",
-    segs: [{ k: 'freeze', t: 7.7, cx: 380, g: 'E' }],
-    stickers: [{ type: 'circle', at: { word: 4 }, x: 521, y: 1439, r: 55 },
-      { type: 'dash', at: { word: 12 }, p0: [500, 1380], c: [300, 1150], p2: [190, 920] }] },
-  // 5 Mur et gardien (vue haute derrière le but)
-  { text: "La Real Sociedad installe son mur à l'entrée de la surface, et le gardien se place pour couvrir son côté.",
-    segs: [{ k: 'clip', a: 45.95, b: 46.3, speed: 0.5, cx: 360, g: 'E', interp: true }, { k: 'freeze', t: 46.3, cx: 360, g: 'E' }],
-    stickers: [{ type: 'circle', at: { word: 5 }, x: 968, y: 1055, r: 80 },
-      { type: 'tri', at: { word: 13 }, x: 153, tip: 1204 }] },
-  // 6 Raphinha, brassard
-  { text: "Raphinha prend son élan, le brassard de capitaine autour du bras.",
-    segs: [{ k: 'clip', a: 5.62, b: 5.95, speed: 0.5, cx: 220, g: 'E', interp: true }, { k: 'freeze', t: 5.95, cx: 220, g: 'E' }],
-    stickers: [{ type: 'circle', at: { word: 5 }, x: 884, y: 1433, r: 95 }] },
-  // 7 Course d'élan vue de derrière
-  { text: "Et là, regardez bien sa course, rien ne trahit son intention.",
-    segs: [{ k: 'clip', a: 63.75, b: 65.5, cx: 300, cx1: 250, g: 'E', interp: true }] },
-  // 8 Élan au ras du terrain
-  { text: "Personne ne s'attend à ce qui va suivre.",
-    segs: [{ k: 'clip', a: 50.15, b: 51.2, cx: 0, cx1: 150, g: 'E', interp: true }] },
-  // 9 La frappe
-  { text: "Le contact est franc, la frappe part fort.",
-    segs: [{ k: 'clip', a: 51.2, b: 51.9, cx: 150, cx1: 200, g: 'E', interp: true }] },
-  // 10 Par-dessus le mur
-  { text: "Le ballon passe au-dessus du mur, puis redescend brutalement.",
-    segs: [{ k: 'clip', a: 59.1, b: 61.4, cx: 400, cx1: 300, g: 'E', interp: true }] },
-  // 11 Le gardien
-  { text: "Regardez le gardien, il est surpris par la trajectoire, il se jette, mais il part trop tard.",
-    segs: [{ k: 'freeze', t: 9.7, cx: 250, g: 'E' }, { k: 'clip', a: 72.4, b: 73.15, speed: 0.4, cx: 290, g: 'E', interp: true }],
-    stickers: [{ type: 'tri', at: { word: 2 }, until: { seg: 0 }, x: 342, tip: 827 }] },
-  // 12 Vue de derrière
-  { text: "Vu de derrière, on comprend mieux, la balle file vers le poteau, basse en fin de course, là où personne ne peut l'atteindre.",
-    segs: [{ k: 'clip', a: 46.8, b: 48.7, cx: 360, cx1: 520, g: 'E', interp: true }] },
-  // 13 Le gardien s'étire
-  { text: "Le gardien a beau s'étirer de tout son long, le ballon lui échappe.",
-    segs: [{ k: 'clip', a: 52.9, b: 54.25, cx: 250, cx1: 577, g: 'E', interp: true }] },
-  // 14 Précision
-  { text: "Une frappe pareille, à cette distance, avec ce placement, c'est de la précision pure.",
-    segs: [{ k: 'clip', a: 65.5, b: 68.0, cx: 250, cx1: 400, g: 'E', interp: true }] },
-  // 15 Révélation : « But! » quand le ballon franchit la ligne (~10,14 s)
-  { text: "Et sur cette frappe du capitaine catalan, le ballon finit sa course au fond des filets. But!",
-    segs: [{ k: 'clip', a: 8.3, b: 9.9, speed: 0.5, cx: 380, cx1: 200, g: 'E', interp: true },
-      { k: 'clip', a: 9.9, b: 10.14, speed: 0.247, cx: 200, g: 'E', interp: true },
-      { k: 'clip', a: 10.14, b: 10.9, cx: 200, cx1: 150, g: 'E', interp: true }] },
+  // 1 Accroche : Villa devant la surface (avant le ballon aérien)
+  { text: "Ce but d'Alysson devrait être considéré comme l'un des plus beaux buts de la saison.",
+    segs: [{ k: 'clip', a: 0.0, b: 1.2, cx: 500, cx1: 700, g: 'E', interp: true }] },
+  // 2 La défense de Chelsea
+  { text: "Pas pour le geste, mais pour tout ce qu'il raconte sur la défense de Chelsea.",
+    segs: [{ k: 'freeze', t: 1.2, cx: 700, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 12 }, x: 213, tip: 841 }, { type: 'tri', at: { word: 12 }, x: 574, tip: 882 },
+      { type: 'tri', at: { word: 12 }, x: 850, tip: 933 }] },
+  // 3 Contexte
+  { text: "Neuvième minute à Stamford Bridge, zéro à zéro face à Aston Villa.",
+    segs: [{ k: 'clip', a: 0.0, b: 1.2, cx: 750, cx1: 950, g: 'K', interp: true }] },
+  // 4
+  { text: "Villa remonte le terrain, le ballon arrive devant la surface.",
+    segs: [{ k: 'clip', a: 1.2, b: 2.2, cx: 700, cx1: 640, g: 'E', interp: true }] },
+  // 5 Défenseurs nombreux
+  { text: "Regardez la défense de Chelsea, ils sont nombreux, bien replacés, et pourtant personne ne sort vraiment sur le porteur.",
+    segs: [{ k: 'freeze', t: 2.2, cx: 640, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 7 }, x: 218, tip: 893 }, { type: 'tri', at: { word: 7 }, x: 339, tip: 818 },
+      { type: 'tri', at: { word: 7 }, x: 695, tip: 887 }, { type: 'tri', at: { word: 7 }, x: 919, tip: 945 }] },
+  // 6
+  { text: "Le ballon file sur la gauche de la surface,",
+    segs: [{ k: 'clip', a: 2.2, b: 2.9, cx: 640, cx1: 600, g: 'E', interp: true }] },
+  // 7 Ballon envoyé très haut
+  { text: "et là, il est envoyé très haut, au-dessus de tout le monde.",
+    segs: [{ k: 'clip', a: 2.9, b: 4.4, cx: 600, cx1: 900, g: 'E', interp: true }] },
+  // 8 La surface
+  { text: "Regardez la surface, des maillots bleus partout, mais aucun ne suit vraiment la trajectoire.",
+    segs: [{ k: 'freeze', t: 4.4, cx: 900, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 5 }, x: 327, tip: 864 }, { type: 'tri', at: { word: 5 }, x: 557, tip: 876 },
+      { type: 'tri', at: { word: 5 }, x: 620, tip: 973 }, { type: 'circle', at: { word: 13 }, x: 368, y: 616, r: 45 }] },
+  // 9 Second poteau
+  { text: "Le ballon redescend au second poteau, au pire endroit pour une défense.",
+    segs: [{ k: 'clip', a: 4.4, b: 5.6, cx: 900, cx1: 1000, g: 'E', interp: true }] },
+  // 10 Gardien et numéro 29
+  { text: "Le gardien sort, le numéro vingt-neuf de Chelsea est là aussi, mais aucun des deux ne s'impose.",
+    segs: [{ k: 'freeze', t: 5.6, cx: 1300, g: 'G' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 405, tip: 789 }, { type: 'tri', at: { word: 4 }, x: 472, tip: 816 }] },
+  // 11 Ballon vivant
+  { text: "Ils sont l'un sur l'autre, et le ballon reste vivant.",
+    segs: [{ k: 'clip', a: 5.6, b: 5.9, speed: 0.25, cx: 1300, g: 'G', interp: true }, { k: 'freeze', t: 5.9, cx: 1300, g: 'G' }],
+    stickers: [{ type: 'circle', at: { word: 7 }, x: 567, y: 740, r: 45 }] },
+  // 12 Joueur de Villa
+  { text: "Un joueur de Villa surgit au milieu d'eux et met la pression.",
+    segs: [{ k: 'freeze', t: 5.9, cx: 1300, g: 'G' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 607, tip: 789 }] },
+  // 13 La pique
+  { text: "Franchement, sur un ballon aérien aussi simple, cette défense de Chelsea a encore laissé un boulevard.",
+    segs: [{ k: 'clip', a: 3.4, b: 5.3, cx: 860, cx1: 950, g: 'E', interp: true }] },
+  // 14
+  { text: "Pas de duel gagné, pas de dégagement, rien.",
+    segs: [{ k: 'freeze', t: 6.1, cx: 1300, g: 'G' }],
+    stickers: [{ type: 'circle', at: { word: 7 }, x: 527, y: 880, r: 230 }] },
+  // 15 Révélation : « But! » quand le ballon franchit la ligne (~6,4 s)
+  { text: "Et dans cette confusion totale, le ballon d'Alysson finit au fond des filets. But!",
+    segs: [{ k: 'clip', a: 5.3, b: 6.1, speed: 0.3, cx: 1150, g: 'K', interp: true },
+      { k: 'clip', a: 6.1, b: 6.4, speed: 0.25, cx: 1150, g: 'K', interp: true },
+      { k: 'clip', a: 6.4, b: 7.6, cx: 1150, cx1: 1250, g: 'K', interp: true }] },
 ];
 // ====================================================================
 
