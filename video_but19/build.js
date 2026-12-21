@@ -7,74 +7,77 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'chelsea_astonvilla_alysson';                  // nom de sortie
+const OUT_NAME = 'chelsea_astonvilla_alysson_2';                // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {                          // source 1920x1080
   E: { cw: 940, ch: 1080, cy: 0 },     // plan large (x1,149)
   K: { cw: 600, ch: 689, cy: 150 },    // zoom (x1,8)
   C: { cw: 600, ch: 689, cy: 150 },
-  G: { cw: 400, ch: 459, cy: 300 },    // zoom zone du but (x2,7)
+  G: { cw: 400, ch: 459, cy: 300 },    // gros zoom (x2,7)
 };
 const BLUR = { E: [], K: [], C: [], G: [] };  // score, beIN, x.com/marfawe, Premier League floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : Villa devant la surface (avant le ballon aérien)
-  { text: "Ce but d'Alysson devrait être considéré comme l'un des plus beaux buts de la saison.",
-    segs: [{ k: 'clip', a: 0.0, b: 1.2, cx: 500, cx1: 700, g: 'E', interp: true }] },
-  // 2 La défense de Chelsea
-  { text: "Pas pour le geste, mais pour tout ce qu'il raconte sur la défense de Chelsea.",
-    segs: [{ k: 'freeze', t: 1.2, cx: 700, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 12 }, x: 213, tip: 841 }, { type: 'tri', at: { word: 12 }, x: 574, tip: 882 },
-      { type: 'tri', at: { word: 12 }, x: 850, tip: 933 }] },
+  // 1 Accroche : célébration de Villa, joueurs de Chelsea au sol (le but n'est pas montré)
+  { text: "Les supporters de Chelsea devraient arrêter de supporter Chelsea.",
+    segs: [{ k: 'clip', a: 12.6, b: 14.2, cx: 500, cx1: 600, g: 'E', interp: true }] },
+  // 2
+  { text: "Et ce but d'Alysson en est la meilleure preuve.",
+    segs: [{ k: 'freeze', t: 0.0, cx: 600, g: 'E' }] },
   // 3 Contexte
-  { text: "Neuvième minute à Stamford Bridge, zéro à zéro face à Aston Villa.",
-    segs: [{ k: 'clip', a: 0.0, b: 1.2, cx: 750, cx1: 950, g: 'K', interp: true }] },
+  { text: "Trente-septième minute à Stamford Bridge, Aston Villa mène déjà un à zéro.",
+    segs: [{ k: 'clip', a: 0.0, b: 1.5, cx: 600, cx1: 520, g: 'E', interp: true }] },
   // 4
-  { text: "Villa remonte le terrain, le ballon arrive devant la surface.",
-    segs: [{ k: 'clip', a: 1.2, b: 2.2, cx: 700, cx1: 640, g: 'E', interp: true }] },
-  // 5 Défenseurs nombreux
-  { text: "Regardez la défense de Chelsea, ils sont nombreux, bien replacés, et pourtant personne ne sort vraiment sur le porteur.",
-    segs: [{ k: 'freeze', t: 2.2, cx: 640, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 7 }, x: 218, tip: 893 }, { type: 'tri', at: { word: 7 }, x: 339, tip: 818 },
-      { type: 'tri', at: { word: 7 }, x: 695, tip: 887 }, { type: 'tri', at: { word: 7 }, x: 919, tip: 945 }] },
+  { text: "Villa fait circuler le ballon devant la surface, et Chelsea recule.",
+    segs: [{ k: 'clip', a: 1.5, b: 3.0, cx: 520, cx1: 560, g: 'E', interp: true }] },
+  // 5 Le bloc des Blues
+  { text: "Regardez le bloc des Blues, tout le monde est derrière le ballon, et pourtant personne ne va vraiment le chercher.",
+    segs: [{ k: 'freeze', t: 3.0, cx: 560, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 4 }, x: 92, tip: 853 }, { type: 'tri', at: { word: 4 }, x: 190, tip: 956 },
+      { type: 'tri', at: { word: 4 }, x: 557, tip: 960 }, { type: 'tri', at: { word: 4 }, x: 793, tip: 1008 },
+      { type: 'tri', at: { word: 4 }, x: 655, tip: 1278 }] },
   // 6
-  { text: "Le ballon file sur la gauche de la surface,",
-    segs: [{ k: 'clip', a: 2.2, b: 2.9, cx: 640, cx1: 600, g: 'E', interp: true }] },
-  // 7 Ballon envoyé très haut
-  { text: "et là, il est envoyé très haut, au-dessus de tout le monde.",
-    segs: [{ k: 'clip', a: 2.9, b: 4.4, cx: 600, cx1: 900, g: 'E', interp: true }] },
-  // 8 La surface
-  { text: "Regardez la surface, des maillots bleus partout, mais aucun ne suit vraiment la trajectoire.",
-    segs: [{ k: 'freeze', t: 4.4, cx: 900, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 5 }, x: 327, tip: 864 }, { type: 'tri', at: { word: 5 }, x: 557, tip: 876 },
-      { type: 'tri', at: { word: 5 }, x: 620, tip: 973 }, { type: 'circle', at: { word: 13 }, x: 368, y: 616, r: 45 }] },
-  // 9 Second poteau
-  { text: "Le ballon redescend au second poteau, au pire endroit pour une défense.",
-    segs: [{ k: 'clip', a: 4.4, b: 5.6, cx: 900, cx1: 1000, g: 'E', interp: true }] },
-  // 10 Gardien et numéro 29
-  { text: "Le gardien sort, le numéro vingt-neuf de Chelsea est là aussi, mais aucun des deux ne s'impose.",
-    segs: [{ k: 'freeze', t: 5.6, cx: 1300, g: 'G' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 405, tip: 789 }, { type: 'tri', at: { word: 4 }, x: 472, tip: 816 }] },
-  // 11 Ballon vivant
-  { text: "Ils sont l'un sur l'autre, et le ballon reste vivant.",
-    segs: [{ k: 'clip', a: 5.6, b: 5.9, speed: 0.25, cx: 1300, g: 'G', interp: true }, { k: 'freeze', t: 5.9, cx: 1300, g: 'G' }],
-    stickers: [{ type: 'circle', at: { word: 7 }, x: 567, y: 740, r: 45 }] },
-  // 12 Joueur de Villa
-  { text: "Un joueur de Villa surgit au milieu d'eux et met la pression.",
-    segs: [{ k: 'freeze', t: 5.9, cx: 1300, g: 'G' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 607, tip: 789 }] },
-  // 13 La pique
-  { text: "Franchement, sur un ballon aérien aussi simple, cette défense de Chelsea a encore laissé un boulevard.",
-    segs: [{ k: 'clip', a: 3.4, b: 5.3, cx: 860, cx1: 950, g: 'E', interp: true }] },
-  // 14
+  { text: "Villa entre dans la surface, avec des maillots bleus partout autour.",
+    segs: [{ k: 'clip', a: 3.0, b: 5.6, cx: 560, cx1: 700, g: 'E', interp: true }] },
+  // 7 Le défenseur se jette
+  { text: "Un défenseur de Chelsea se jette au sol pour couper l'action.",
+    segs: [{ k: 'clip', a: 5.6, b: 7.0, cx: 700, g: 'E', interp: true }] },
+  // 8 Trop tard
+  { text: "Il arrive trop tard, et le ballon reste à Villa.",
+    segs: [{ k: 'clip', a: 7.0, b: 7.4, speed: 0.3, cx: 700, g: 'E', interp: true }, { k: 'freeze', t: 7.4, cx: 700, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 6 }, x: 221, y: 1067, r: 50 }] },
+  // 9 Le numéro 17
+  { text: "Regardez le numéro dix-sept de Chelsea, il est tout près, mais il ne ferme pas l'espace.",
+    segs: [{ k: 'freeze', t: 7.6, cx: 700, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 3 }, x: 506, tip: 1042 },
+      { type: 'dash', at: { word: 13 }, p0: [470, 1110], c: [360, 1160], p2: [240, 1090] }] },
+  // 10 Contrôle
+  { text: "Le joueur de Villa contrôle à l'entrée de la surface.",
+    segs: [{ k: 'clip', a: 7.6, b: 7.8, speed: 0.25, cx: 700, g: 'E', interp: true }, { k: 'freeze', t: 7.8, cx: 700, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 264, tip: 960 }] },
+  // 11 Duel perdu par Chelsea
+  { text: "Chelsea tente de revenir sur lui, sans gagner le duel.",
+    segs: [{ k: 'freeze', t: 7.8, cx: 650, g: 'K' }],
+    stickers: [{ type: 'circle', at: { word: 0 }, x: 504, y: 1100, r: 190 }] },
+  // 12 La frappe
+  { text: "Il enchaîne tout de suite avec la frappe.",
+    segs: [{ k: 'clip', a: 7.8, b: 8.1, cx: 650, cx1: 700, g: 'K', interp: true }] },
+  // 13 Le gardien
+  { text: "Le gardien plonge au sol pour fermer l'angle. Mais la frappe part en travers, loin de ses mains.",
+    segs: [{ k: 'freeze', t: 8.15, cx: 700, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 597, tip: 973 }, { type: 'circle', at: { word: 13 }, x: 385, y: 1018, r: 45 }] },
+  // 14 La pique
+  { text: "Franchement, c'est déjà le deuxième but de Villa dans ce match, et toujours la même passivité derrière.",
+    segs: [{ k: 'clip', a: 4.0, b: 7.0, cx: 600, cx1: 700, g: 'E', interp: true }] },
+  // 15
   { text: "Pas de duel gagné, pas de dégagement, rien.",
-    segs: [{ k: 'freeze', t: 6.1, cx: 1300, g: 'G' }],
-    stickers: [{ type: 'circle', at: { word: 7 }, x: 527, y: 880, r: 230 }] },
-  // 15 Révélation : « But! » quand le ballon franchit la ligne (~6,4 s)
-  { text: "Et dans cette confusion totale, le ballon d'Alysson finit au fond des filets. But!",
-    segs: [{ k: 'clip', a: 5.3, b: 6.1, speed: 0.3, cx: 1150, g: 'K', interp: true },
-      { k: 'clip', a: 6.1, b: 6.4, speed: 0.25, cx: 1150, g: 'K', interp: true },
-      { k: 'clip', a: 6.4, b: 7.6, cx: 1150, cx1: 1250, g: 'K', interp: true }] },
+    segs: [{ k: 'freeze', t: 7.8, cx: 750, g: 'G' }],
+    stickers: [{ type: 'circle', at: { word: 7 }, x: 486, y: 1100, r: 260 }] },
+  // 16 Révélation : « But! » quand le ballon franchit la ligne (~8,32 s)
+  { text: "Et dans cette défense grande ouverte, le ballon d'Alysson finit au fond des filets. But!",
+    segs: [{ k: 'clip', a: 7.0, b: 8.0, speed: 0.4, cx: 700, g: 'E', interp: true },
+      { k: 'clip', a: 8.0, b: 8.32, speed: 0.206, cx: 700, cx1: 760, g: 'E', interp: true },
+      { k: 'clip', a: 8.32, b: 9.6, cx: 760, cx1: 800, g: 'E', interp: true }] },
 ];
 // ====================================================================
 
