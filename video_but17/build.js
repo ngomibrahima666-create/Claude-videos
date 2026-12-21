@@ -7,10 +7,10 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'barcelone_realsociedad_cancelo_v2';            // nom de sortie
+const OUT_NAME = 'barcelone_realsociedad_raphinha';             // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
-const GEO = {                          // source 1104x624
+const GEO = {                          // source 1120x624
   E: { cw: 543, ch: 624, cy: 0 },      // plein cadre (x1,99)
   K: { cw: 392, ch: 450, cy: 120 },    // zoom (x2,76)
   C: { cw: 543, ch: 624, cy: 0 },
@@ -18,79 +18,60 @@ const GEO = {                          // source 1104x624
 };
 const BLUR = { E: [], K: [], C: [], G: [] };  // score, logo RAMS PREMIUM, hashtag floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : slalom vu de derrière, coupé avant la frappe
-  { text: "Ce but de João Cancelo devrait être considéré comme l'un des plus beaux buts de la saison.",
-    segs: [{ k: 'clip', a: 59.15, b: 61.4, cx: 561, cx1: 480, g: 'C', interp: true }] },
-  // 2
-  { text: "Et pourtant, pour vraiment le comprendre, il faut le revoir sous tous les angles.",
-    segs: [{ k: 'clip', a: 3.0, b: 5.0, cx: 150, cx1: 250, g: 'E', interp: true }] },
-  // 3 Contexte
-  { text: "Cinquante et unième minute, le Barça mène deux à zéro face à la Real Sociedad.",
-    segs: [{ k: 'clip', a: 5.0, b: 7.0, cx: 250, cx1: 100, g: 'E', interp: true }] },
-  // 4 Le ballon laissé à Cancelo
-  { text: "Un coéquipier lui laisse le ballon, et Cancelo lance sa course vers la surface.",
-    segs: [{ k: 'freeze', t: 7.0, fdur: 2.4, cx: 100, g: 'E' }, { k: 'clip', a: 7.0, b: 8.2, cx: 100, cx1: 150, g: 'E', interp: true }],
-    stickers: [{ type: 'tri', at: { word: 1 }, until: { word: 7 }, x: 463, tip: 658 },
-      { type: 'tri', at: { word: 7 }, until: { seg: 0 }, x: 384, tip: 738 }] },
-  // 5 Bloc basque
-  { text: "Les Basques reculent, ils sont nombreux devant lui.",
-    segs: [{ k: 'freeze', t: 8.2, cx: 150, g: 'E' }],
-    stickers: [{ type: 'circle', at: { word: 2 }, x: 597, y: 917, r: 300 }] },
-  // 6 Plan au ras du terrain
-  { text: "Regardez ce plan au ras du terrain.",
-    segs: [{ k: 'clip', a: 52.75, b: 53.25, cx: 300, cx1: 520, g: 'E', interp: true }] },
-  // 7 Le numéro six
-  { text: "Le numéro six sort sur lui et se place en face.",
-    segs: [{ k: 'freeze', t: 53.25, cx: 520, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 2 }, x: 829, tip: 608 }] },
-  // 8 Un autre défenseur
-  { text: "Un autre défenseur se rapproche.",
-    segs: [{ k: 'clip', a: 53.25, b: 53.75, speed: 0.5, cx: 520, cx1: 250, g: 'E', interp: true }, { k: 'freeze', t: 53.75, cx: 250, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1 }, x: 171, tip: 599 }] },
-  // 9
-  { text: "Cancelo garde le ballon tout près de son pied.",
-    segs: [{ k: 'clip', a: 53.75, b: 54.15, cx: 250, cx1: 300, g: 'E', interp: true }] },
-  // 10
-  { text: "Il ne ralentit pas, et il ne cherche pas la passe.",
-    segs: [{ k: 'clip', a: 54.15, b: 54.45, cx: 300, g: 'E', interp: true }] },
-  // 11 Caméra derrière lui
-  { text: "Maintenant, la caméra derrière lui.",
-    segs: [{ k: 'clip', a: 59.15, b: 59.5, cx: 561, cx1: 560, g: 'E', interp: true }] },
-  // 12 Le six et le quatorze
-  { text: "Le six est toujours devant, et le quatorze arrive sur le côté.",
-    segs: [{ k: 'freeze', t: 59.5, cx: 560, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 139, tip: 499 }, { type: 'tri', at: { word: 7 }, x: 839, tip: 851 }] },
-  // 13
-  { text: "Cancelo se faufile entre eux, à l'entrée de la surface.",
-    segs: [{ k: 'clip', a: 59.5, b: 61.0, cx: 560, cx1: 480, g: 'E', interp: true }] },
-  // 14 Le vingt et un
-  { text: "Et là, le numéro vingt et un vient fermer l'angle.",
-    segs: [{ k: 'clip', a: 61.0, b: 61.4, speed: 0.4, cx: 480, g: 'E', interp: true }, { k: 'freeze', t: 61.4, cx: 480, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1 }, x: 1040, tip: 718 }] },
-  // 15
-  { text: "Trois défenseurs autour de lui.",
-    segs: [{ k: 'freeze', t: 61.4, cx: 480, g: 'E' }],
-    stickers: [{ type: 'circle', at: { word: 0 }, x: 547, y: 857, r: 440 }] },
-  // 16
-  { text: "Il n'a presque pas d'espace pour armer.",
-    segs: [{ k: 'freeze', t: 61.4, cx: 450, g: 'K' }] },
-  // 17 La frappe
-  { text: "Il frappe quand même, entre deux adversaires.",
-    segs: [{ k: 'clip', a: 61.4, b: 62.0, cx: 480, cx1: 420, g: 'E', interp: true }] },
-  // 18 Trajectoire, plan latéral
-  { text: "Regardez la trajectoire depuis le côté du but.",
-    segs: [{ k: 'clip', a: 54.45, b: 55.3, cx: 300, cx1: 330, g: 'E', interp: true }] },
-  // 19
-  { text: "Le ballon monte, il passe au-dessus de tout le monde.",
-    segs: [{ k: 'clip', a: 55.3, b: 56.3, cx: 330, g: 'E', interp: true }] },
-  // 20 Le gardien s'envole
-  { text: "Le gardien s'envole, le bras tendu au maximum…",
-    segs: [{ k: 'clip', a: 62.9, b: 63.65, cx: 150, cx1: 200, g: 'E', interp: true }] },
-  // 21 Révélation : « But » quand le ballon entre (~63,85 s)
-  { text: "mais la frappe file dans le haut du but, près du poteau opposé. But!",
-    segs: [{ k: 'freeze', t: 63.65, fdur: 1.8, cx: 200, g: 'G' }, { k: 'clip', a: 63.65, b: 63.85, speed: 0.1277, cx: 200, g: 'G', interp: true },
-      { k: 'clip', a: 63.85, b: 64.6, cx: 200, cx1: 230, g: 'G', interp: true }],
-    stickers: [{ type: 'circle', at: { seg: 0, off: 0.1 }, until: { seg: 0 }, x: 507, y: 809, r: 50 }] },
+  // 1 Accroche : élan au ras du sol, coupé avant la frappe
+  { text: "Ce but de Raphinha devrait être considéré comme l'un des plus beaux buts de la saison.",
+    segs: [{ k: 'clip', a: 56.45, b: 58.55, cx: 120, cx1: 260, g: 'C', interp: true }] },
+  // 2 Contexte, plan large
+  { text: "Cinquième minute au Camp Nou, le Barça mène déjà un à zéro face à la Real Sociedad.",
+    segs: [{ k: 'clip', a: 6.1, b: 7.7, cx: 380, g: 'E', interp: true }] },
+  // 3 Ballon loin du but
+  { text: "Coup franc excentré, loin du but.",
+    segs: [{ k: 'freeze', t: 7.7, cx: 380, g: 'E' }],
+    stickers: [{ type: 'down', at: { word: 1 }, x: 521, tip: 1405 }] },
+  // 4 Position du ballon, centre attendu
+  { text: "Regardez la position du ballon, à cette distance, presque tout le monde attend un centre.",
+    segs: [{ k: 'freeze', t: 7.7, cx: 380, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 4 }, x: 521, y: 1439, r: 55 },
+      { type: 'dash', at: { word: 12 }, p0: [500, 1380], c: [300, 1150], p2: [190, 920] }] },
+  // 5 Mur et gardien (vue haute derrière le but)
+  { text: "La Real Sociedad installe son mur à l'entrée de la surface, et le gardien se place pour couvrir son côté.",
+    segs: [{ k: 'clip', a: 45.95, b: 46.3, speed: 0.5, cx: 360, g: 'E', interp: true }, { k: 'freeze', t: 46.3, cx: 360, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 5 }, x: 968, y: 1055, r: 80 },
+      { type: 'tri', at: { word: 13 }, x: 153, tip: 1204 }] },
+  // 6 Raphinha, brassard
+  { text: "Raphinha prend son élan, le brassard de capitaine autour du bras.",
+    segs: [{ k: 'clip', a: 5.62, b: 5.95, speed: 0.5, cx: 220, g: 'E', interp: true }, { k: 'freeze', t: 5.95, cx: 220, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 5 }, x: 884, y: 1433, r: 95 }] },
+  // 7 Course d'élan vue de derrière
+  { text: "Et là, regardez bien sa course, rien ne trahit son intention.",
+    segs: [{ k: 'clip', a: 63.75, b: 65.5, cx: 300, cx1: 250, g: 'E', interp: true }] },
+  // 8 Élan au ras du terrain
+  { text: "Personne ne s'attend à ce qui va suivre.",
+    segs: [{ k: 'clip', a: 50.15, b: 51.2, cx: 0, cx1: 150, g: 'E', interp: true }] },
+  // 9 La frappe
+  { text: "Le contact est franc, la frappe part fort.",
+    segs: [{ k: 'clip', a: 51.2, b: 51.9, cx: 150, cx1: 200, g: 'E', interp: true }] },
+  // 10 Par-dessus le mur
+  { text: "Le ballon passe au-dessus du mur, puis redescend brutalement.",
+    segs: [{ k: 'clip', a: 59.1, b: 61.4, cx: 400, cx1: 300, g: 'E', interp: true }] },
+  // 11 Le gardien
+  { text: "Regardez le gardien, il est surpris par la trajectoire, il se jette, mais il part trop tard.",
+    segs: [{ k: 'freeze', t: 9.7, cx: 250, g: 'E' }, { k: 'clip', a: 72.4, b: 73.15, speed: 0.4, cx: 290, g: 'E', interp: true }],
+    stickers: [{ type: 'tri', at: { word: 2 }, until: { seg: 0 }, x: 342, tip: 827 }] },
+  // 12 Vue de derrière
+  { text: "Vu de derrière, on comprend mieux, la balle file vers le poteau, basse en fin de course, là où personne ne peut l'atteindre.",
+    segs: [{ k: 'clip', a: 46.8, b: 48.7, cx: 360, cx1: 520, g: 'E', interp: true }] },
+  // 13 Le gardien s'étire
+  { text: "Le gardien a beau s'étirer de tout son long, le ballon lui échappe.",
+    segs: [{ k: 'clip', a: 52.9, b: 54.25, cx: 250, cx1: 577, g: 'E', interp: true }] },
+  // 14 Précision
+  { text: "Une frappe pareille, à cette distance, avec ce placement, c'est de la précision pure.",
+    segs: [{ k: 'clip', a: 65.5, b: 68.0, cx: 250, cx1: 400, g: 'E', interp: true }] },
+  // 15 Révélation : « But! » quand le ballon franchit la ligne (~10,14 s)
+  { text: "Et sur cette frappe du capitaine catalan, le ballon finit sa course au fond des filets. But!",
+    segs: [{ k: 'clip', a: 8.3, b: 9.9, speed: 0.5, cx: 380, cx1: 200, g: 'E', interp: true },
+      { k: 'clip', a: 9.9, b: 10.14, speed: 0.247, cx: 200, g: 'E', interp: true },
+      { k: 'clip', a: 10.14, b: 10.9, cx: 200, cx1: 150, g: 'E', interp: true }] },
 ];
 // ====================================================================
 
