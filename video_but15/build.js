@@ -69,14 +69,14 @@ const BLOCKS = [
   // 15 Le joueur du Deportivo
   { text: "Un joueur du Deportivo arrive sur le ballon, mais Mbappé est plus rapide.",
     segs: [{ k: 'freeze', t: 5.3, fdur: 2.0, cx: 450, g: 'K' }, { k: 'clip', a: 5.3, b: 6.5, cx: 450, g: 'K', interp: true }],
-    stickers: [{ type: 'tri', at: { word: 1 }, until: { seg: 1 }, x: 779, tip: 780 }] },
+    stickers: [{ type: 'tri', at: { word: 1 }, until: { seg: 0 }, x: 779, tip: 780 }] },
   // 16
   { text: "Il lui prend le ballon et se retrouve lancé vers le but.",
     segs: [{ k: 'clip', a: 6.5, b: 7.0, cx: 450, g: 'K', interp: true }] },
   // 17 Le gardien sort
   { text: "Le gardien comprend le danger et sort à toute vitesse.",
     segs: [{ k: 'freeze', t: 7.0, fdur: 1.6, cx: 450, g: 'K' }, { k: 'clip', a: 7.0, b: 7.2, cx: 450, g: 'K', interp: true }],
-    stickers: [{ type: 'tri', at: { word: 1 }, until: { seg: 1 }, x: 239, tip: 749 }] },
+    stickers: [{ type: 'tri', at: { word: 1 }, until: { seg: 0 }, x: 239, tip: 749 }] },
   // 18
   { text: "Il se jette dans les pieds de Mbappé",
     segs: [{ k: 'clip', a: 7.2, b: 7.42, cx: 450, cx1: 500, g: 'K', interp: true }] },
