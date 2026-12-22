@@ -7,7 +7,7 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'chelsea_astonvilla_alysson_2';                // nom de sortie
+const OUT_NAME = 'alnassr_mane';                               // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {                          // source 1920x1080
@@ -16,68 +16,76 @@ const GEO = {                          // source 1920x1080
   C: { cw: 600, ch: 689, cy: 150 },
   G: { cw: 400, ch: 459, cy: 300 },    // gros zoom (x2,7)
 };
-const BLUR = { E: [], K: [], C: [], G: [] };  // score, beIN, x.com/marfawe, Premier League floutés dans src_clean.mp4
+const BLUR = { E: [], K: [], C: [], G: [] };  // x.com/marfawe et logo floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : célébration de Villa, joueurs de Chelsea au sol (le but n'est pas montré)
-  { text: "Les supporters de Chelsea devraient arrêter de supporter Chelsea.",
-    segs: [{ k: 'clip', a: 12.6, b: 14.2, cx: 500, cx1: 600, g: 'E', interp: true }] },
+  // 1 Accroche : Mané lancé balle au pied (ralenti), sans le but
+  { text: "Sadio Mané n'a rien perdu de son sang-froid, et cette action avec Al-Nassr le prouve.",
+    segs: [{ k: 'clip', a: 6.0, b: 7.4, cx: 400, cx1: 100, g: 'K', interp: true }] },
   // 2
-  { text: "Et ce but d'Alysson en est la meilleure preuve.",
+  { text: "Regardez comment tout commence.",
     segs: [{ k: 'freeze', t: 0.0, cx: 600, g: 'E' }] },
-  // 3 Contexte
-  { text: "Trente-septième minute à Stamford Bridge, Aston Villa mène déjà un à zéro.",
-    segs: [{ k: 'clip', a: 0.0, b: 1.5, cx: 600, cx1: 520, g: 'E', interp: true }] },
-  // 4
-  { text: "Villa fait circuler le ballon devant la surface, et Chelsea recule.",
-    segs: [{ k: 'clip', a: 1.5, b: 3.0, cx: 520, cx1: 560, g: 'E', interp: true }] },
-  // 5 Le bloc des Blues
-  { text: "Regardez le bloc des Blues, tout le monde est derrière le ballon, et pourtant personne ne va vraiment le chercher.",
-    segs: [{ k: 'freeze', t: 3.0, cx: 560, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 4 }, x: 92, tip: 853 }, { type: 'tri', at: { word: 4 }, x: 190, tip: 956 },
-      { type: 'tri', at: { word: 4 }, x: 557, tip: 960 }, { type: 'tri', at: { word: 4 }, x: 793, tip: 1008 },
-      { type: 'tri', at: { word: 4 }, x: 655, tip: 1278 }] },
-  // 6
-  { text: "Villa entre dans la surface, avec des maillots bleus partout autour.",
-    segs: [{ k: 'clip', a: 3.0, b: 5.6, cx: 560, cx1: 700, g: 'E', interp: true }] },
-  // 7 Le défenseur se jette
-  { text: "Un défenseur de Chelsea se jette au sol pour couper l'action.",
-    segs: [{ k: 'clip', a: 5.6, b: 7.0, cx: 700, g: 'E', interp: true }] },
-  // 8 Trop tard
-  { text: "Il arrive trop tard, et le ballon reste à Villa.",
-    segs: [{ k: 'clip', a: 7.0, b: 7.4, speed: 0.3, cx: 700, g: 'E', interp: true }, { k: 'freeze', t: 7.4, cx: 700, g: 'E' }],
-    stickers: [{ type: 'circle', at: { word: 6 }, x: 221, y: 1067, r: 50 }] },
-  // 9 Le numéro 17
-  { text: "Regardez le numéro dix-sept de Chelsea, il est tout près, mais il ne ferme pas l'espace.",
-    segs: [{ k: 'freeze', t: 7.6, cx: 700, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 3 }, x: 506, tip: 1042 },
-      { type: 'dash', at: { word: 13 }, p0: [470, 1110], c: [360, 1160], p2: [240, 1090] }] },
-  // 10 Contrôle
-  { text: "Le joueur de Villa contrôle à l'entrée de la surface.",
-    segs: [{ k: 'clip', a: 7.6, b: 7.8, speed: 0.25, cx: 700, g: 'E', interp: true }, { k: 'freeze', t: 7.8, cx: 700, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 264, tip: 960 }] },
-  // 11 Duel perdu par Chelsea
-  { text: "Chelsea tente de revenir sur lui, sans gagner le duel.",
-    segs: [{ k: 'freeze', t: 7.8, cx: 650, g: 'K' }],
-    stickers: [{ type: 'circle', at: { word: 0 }, x: 504, y: 1100, r: 190 }] },
-  // 12 La frappe
-  { text: "Il enchaîne tout de suite avec la frappe.",
-    segs: [{ k: 'clip', a: 7.8, b: 8.1, cx: 650, cx1: 700, g: 'K', interp: true }] },
-  // 13 Le gardien
-  { text: "Le gardien plonge au sol pour fermer l'angle. Mais la frappe part en travers, loin de ses mains.",
-    segs: [{ k: 'freeze', t: 8.15, cx: 700, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 597, tip: 973 }, { type: 'circle', at: { word: 13 }, x: 385, y: 1018, r: 45 }] },
-  // 14 La pique
-  { text: "Franchement, c'est déjà le deuxième but de Villa dans ce match, et toujours la même passivité derrière.",
-    segs: [{ k: 'clip', a: 4.0, b: 7.0, cx: 600, cx1: 700, g: 'E', interp: true }] },
+  // 3 Mané face au défenseur
+  { text: "Mané conduit le ballon près de la surface, face à un défenseur.",
+    segs: [{ k: 'clip', a: 0.0, b: 1.4, speed: 0.6, cx: 600, g: 'E', interp: true }, { k: 'freeze', t: 1.4, cx: 600, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 781, tip: 744 }, { type: 'tri', at: { word: 11 }, x: 483, tip: 790 }] },
+  // 4 Provocation (ralenti de côté)
+  { text: "Il le provoque avec des appuis courts, sans jamais se précipiter.",
+    segs: [{ k: 'clip', a: 7.4, b: 8.4, cx: 100, cx1: 50, g: 'K', interp: true }] },
+  // 5 Le défenseur dans son dos
+  { text: "Derrière lui, un deuxième défenseur revient à toute vitesse.",
+    segs: [{ k: 'freeze', t: 7.8, cx: 0, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 3 }, x: 57, tip: 675 }] },
+  // 6 Le numéro 8 au contact
+  { text: "Regardez le numéro huit, il est au contact, épaule contre épaule.",
+    segs: [{ k: 'freeze', t: 8.8, cx: 150, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 3 }, x: 648, tip: 600 }, { type: 'circle', at: { word: 8 }, x: 450, y: 880, r: 170 }] },
+  // 7
+  { text: "Mané résiste, et le ballon ne lui échappe jamais.",
+    segs: [{ k: 'clip', a: 8.8, b: 9.4, cx: 150, cx1: 250, g: 'K', interp: true }] },
+  // 8 Le gardien sort
+  { text: "Et pendant ce temps, regardez le gardien, il quitte sa ligne et avance vers Mané.",
+    segs: [{ k: 'clip', a: 1.4, b: 2.0, speed: 0.3, cx: 300, g: 'E', interp: true }, { k: 'freeze', t: 2.0, cx: 300, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 253, tip: 939 }] },
+  // 9
+  { text: "Il se jette devant lui pour fermer l'angle.",
+    segs: [{ k: 'clip', a: 9.5, b: 10.0, cx: 400, cx1: 300, g: 'K', interp: true }] },
+  // 10 La glissade
+  { text: "Au même moment, le deuxième défenseur arrive en glissade.",
+    segs: [{ k: 'freeze', t: 10.0, cx: 0, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 4 }, x: 437, y: 983, r: 230 }] },
+  // 11 Trois adversaires
+  { text: "Trois adversaires autour de lui, et pourtant Mané reste calme.",
+    segs: [{ k: 'freeze', t: 2.2, cx: 480, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 69, tip: 916 }, { type: 'tri', at: { word: 1 }, x: 460, tip: 755 },
+      { type: 'tri', at: { word: 1 }, x: 950, tip: 927 }] },
+  // 12
+  { text: "Beaucoup d'attaquants auraient frappé tout de suite, lui préfère attendre le bon moment.",
+    segs: [{ k: 'clip', a: 1.0, b: 2.2, cx: 550, cx1: 480, g: 'E', interp: true }] },
+  // 13 La petite touche
+  { text: "D'une petite touche, il fait passer le ballon au-delà du gardien.",
+    segs: [{ k: 'clip', a: 9.9, b: 10.5, cx: 300, cx1: 350, g: 'K', interp: true }] },
+  // 14 But vide
+  { text: "Maintenant, regardez le but, il est complètement vide.",
+    segs: [{ k: 'freeze', t: 2.5, cx: 50, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 0 }, x: 896, y: 1243, r: 40 }, { type: 'down', at: { word: 3 }, x: 172, tip: 1029 }] },
   // 15
-  { text: "Pas de duel gagné, pas de dégagement, rien.",
-    segs: [{ k: 'freeze', t: 7.8, cx: 750, g: 'G' }],
-    stickers: [{ type: 'circle', at: { word: 7 }, x: 486, y: 1100, r: 260 }] },
-  // 16 Révélation : « But! » quand le ballon franchit la ligne (~8,32 s)
-  { text: "Et dans cette défense grande ouverte, le ballon d'Alysson finit au fond des filets. But!",
-    segs: [{ k: 'clip', a: 7.0, b: 8.0, speed: 0.4, cx: 700, g: 'E', interp: true },
-      { k: 'clip', a: 8.0, b: 8.32, speed: 0.206, cx: 700, cx1: 760, g: 'E', interp: true },
-      { k: 'clip', a: 8.32, b: 9.6, cx: 760, cx1: 800, g: 'E', interp: true }] },
+  { text: "Le ballon roule doucement vers la ligne, et personne ne l'arrête.",
+    segs: [{ k: 'clip', a: 10.5, b: 10.95, cx: 200, g: 'K', interp: true }] },
+  // 16
+  { text: "C'est ça, Mané, de la patience, de la vitesse, et beaucoup de lucidité.",
+    segs: [{ k: 'clip', a: 7.4, b: 9.0, cx: 0, g: 'E', interp: true }] },
+  // 17
+  { text: "Pas besoin de frapper fort quand on a déjà éliminé tout le monde.",
+    segs: [{ k: 'clip', a: 9.0, b: 9.9, cx: 150, cx1: 300, g: 'K', interp: true }] },
+  // 18 Le ballon passe sous le gardien
+  { text: "Une action simple, mais parfaitement exécutée.",
+    segs: [{ k: 'freeze', t: 2.44, cx: 560, g: 'K' }],
+    stickers: [{ type: 'circle', at: { word: 0 }, x: 576, y: 1413, r: 70 }] },
+  // 19 Révélation : « But! » quand le ballon franchit la ligne (~2,72 s)
+  { text: "Et ce ballon qui roule tranquillement finit au fond des filets. But!",
+    segs: [{ k: 'clip', a: 1.6, b: 2.4, speed: 0.4, cx: 450, cx1: 150, g: 'E', interp: true },
+      { k: 'clip', a: 2.4, b: 2.72, speed: 0.432, cx: 150, cx1: 50, g: 'E', interp: true },
+      { k: 'clip', a: 2.72, b: 3.4, cx: 50, g: 'E', interp: true }] },
 ];
 // ====================================================================
 
