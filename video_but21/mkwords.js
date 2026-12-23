@@ -2,7 +2,7 @@
 const fs = require('fs');
 const segs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')).segments;
 const SPLIT = { 'But': ['But!'] };
-const MERGE = [['sang', 'froid'], ['al', 'nassr'], ['au', 'delà']];
+const MERGE = [];
 const out = [];
 for (let i = 0; i < segs.length; i++) {
   const s = segs[i];
