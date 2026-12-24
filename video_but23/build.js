@@ -7,7 +7,7 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'alnassr_mane_coman';                        // nom de sortie
+const OUT_NAME = 'racing_real_diomande';                      // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {                          // source 1920x1080
@@ -16,75 +16,57 @@ const GEO = {                          // source 1920x1080
   C: { cw: 600, ch: 689, cy: 150 },
   G: { cw: 400, ch: 459, cy: 300 },    // gros zoom (x2,7)
 };
-const BLUR = { E: [], K: [], C: [], G: [] };  // score, logo, remplacement, x.com/marfawe floutés dans src_clean.mp4
+const BLUR = { E: [], K: [], C: [], G: [] };  // score, beIN, x.com/marfawe, hashtag floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : Mané célèbre (le but n'est pas montré)
-  { text: "Sadio Mané et Kingsley Coman viennent de prouver qu'ils parlent le même football.",
-    segs: [{ k: 'clip', a: 9.0, b: 11.0, cx: 650, cx1: 500, g: 'E', interp: true }] },
-  // 2
-  { text: "Regardez cette action d'Al-Nassr face à Al-Ahli.",
-    segs: [{ k: 'freeze', t: 0.0, cx: 500, g: 'E' }] },
-  // 3
-  { text: "Quatre-vingt-huitième minute, et Al-Nassr attaque encore.",
-    segs: [{ k: 'clip', a: 0.0, b: 1.5, cx: 500, cx1: 600, g: 'E', interp: true }] },
-  // 4
-  { text: "Les joueurs en jaune remontent le terrain, pendant qu'Al-Ahli recule devant sa surface.",
-    segs: [{ k: 'clip', a: 1.5, b: 3.0, cx: 600, cx1: 700, g: 'E', interp: true }] },
-  // 5 Coman à droite
-  { text: "Regardez Coman, côté droit, il a le ballon à l'entrée de la surface.",
-    segs: [{ k: 'clip', a: 3.0, b: 3.4, speed: 0.3, cx: 700, g: 'E', interp: true }, { k: 'freeze', t: 3.4, cx: 700, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 602, tip: 1047 }] },
-  // 6 Trois défenseurs
-  { text: "Trois défenseurs en vert sont autour de lui, prêts à fermer l'axe.",
-    segs: [{ k: 'freeze', t: 3.4, cx: 700, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 0 }, x: 391, tip: 1015 }, { type: 'tri', at: { word: 0 }, x: 264, tip: 1118 },
-      { type: 'tri', at: { word: 0 }, x: 575, tip: 1100 }] },
-  // 7
-  { text: "Coman ne force pas. Il lève la tête et cherche la solution de l'autre côté.",
-    segs: [{ k: 'freeze', t: 3.4, cx: 900, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 0 }, x: 583, tip: 1183 }] },
-  // 8 Mané seul à gauche
-  { text: "Et regardez qui attend à gauche, Sadio Mané, seul.",
-    segs: [{ k: 'freeze', t: 3.4, cx: 0, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 6 }, x: 149, tip: 881 }] },
-  // 9 La passe
-  { text: "Coman glisse le ballon vers lui, et la défense d'Al-Ahli doit tout de suite basculer.",
-    segs: [{ k: 'clip', a: 3.4, b: 4.4, cx: 700, cx1: 250, g: 'E', interp: true }] },
-  // 10 Le contrôle
-  { text: "Mané contrôle, il a de l'espace et du temps.",
-    segs: [{ k: 'clip', a: 4.4, b: 4.75, cx: 0, g: 'K', interp: true }] },
-  // 11 Le défenseur trop tard
-  { text: "Un défenseur revient sur lui, mais il arrive trop tard.",
-    segs: [{ k: 'freeze', t: 4.75, cx: 100, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 666, tip: 1134 }] },
-  // 12 La frappe
-  { text: "Mané ajuste sa frappe, à ras de terre, vers le premier poteau.",
-    segs: [{ k: 'clip', a: 4.75, b: 5.15, cx: 300, cx1: 500, g: 'E', interp: true }] },
-  // 13 Le gardien
-  { text: "Le gardien plonge, mais il est battu.",
-    segs: [{ k: 'freeze', t: 5.3, cx: 600, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 643, tip: 893 }] },
-  // 14
-  { text: "Franchement, c'est une action simple, mais parfaitement lue.",
-    segs: [{ k: 'clip', a: 1.5, b: 3.4, cx: 650, cx1: 700, g: 'E', interp: true }] },
-  // 15 Le choix de Coman
-  { text: "Coman aurait pu tenter sa chance lui-même, mais il a fait le choix du collectif.",
-    segs: [{ k: 'freeze', t: 3.4, cx: 1050, g: 'G' }],
-    stickers: [{ type: 'tri', at: { word: 0 }, x: 470, tip: 1205 }] },
-  // 16
-  { text: "Une passe intelligente, un appel bien placé, et une frappe propre.",
-    segs: [{ k: 'clip', a: 3.4, b: 4.9, cx: 700, cx1: 250, g: 'E', interp: true }] },
-  // 17 Célébration
-  { text: "C'est exactement ce qu'on attend de deux joueurs de ce niveau.",
-    segs: [{ k: 'clip', a: 11.3, b: 12.7, cx: 600, g: 'E', interp: true }] },
-  // 18
-  { text: "Avec eux, Al-Nassr a de quoi faire très mal en fin de match.",
-    segs: [{ k: 'clip', a: 10.0, b: 11.3, cx: 600, cx1: 700, g: 'E', interp: true }] },
-  // 19 Révélation : « But! » quand le ballon franchit la ligne (~5,48 s)
-  { text: "Et ce ballon de Mané finit au fond des filets. But!",
-    segs: [{ k: 'clip', a: 4.7, b: 5.2, speed: 0.3, cx: 300, cx1: 600, g: 'E', interp: true },
-      { k: 'clip', a: 5.2, b: 5.48, speed: 0.475, cx: 600, g: 'E', interp: true },
-      { k: 'clip', a: 5.48, b: 6.2, cx: 600, cx1: 650, g: 'E', interp: true }] },
+  // 1 Accroche : Diomandé sourit (le but n'est pas montré)
+  { text: "Pour moi, Yan Diomandé est le meilleur joueur africain en ce moment.",
+    segs: [{ k: 'clip', a: 10.3, b: 11.6, cx: 650, cx1: 800, g: 'E', interp: true }] },
+  { text: "Et cette action face au Racing en est la preuve.",
+    segs: [{ k: 'freeze', t: 0.8, cx: 400, g: 'E' }] },
+  { text: "Trente-sixième minute, le Real Madrid mène déjà deux à zéro.",
+    segs: [{ k: 'clip', a: 0.8, b: 2.3, cx: 350, cx1: 450, g: 'E', interp: true }] },
+  { text: "Les joueurs en rose sont installés dans la surface du Racing.",
+    segs: [{ k: 'clip', a: 2.3, b: 3.8, cx: 400, cx1: 350, g: 'E', interp: true }] },
+  { text: "Il y a du monde partout, et la défense en blanc s'accroche comme elle peut.",
+    segs: [{ k: 'freeze', t: 4.0, cx: 450, g: 'K' }] },
+  { text: "Les joueurs se bousculent devant le but, l'action dure, le Racing souffre.",
+    segs: [{ k: 'clip', a: 4.0, b: 6.0, cx: 350, cx1: 450, g: 'E', interp: true }] },
+  { text: "Puis le ballon ressort, vers l'entrée de la surface.",
+    segs: [{ k: 'clip', a: 6.0, b: 7.0, cx: 500, cx1: 950, g: 'E', interp: true }] },
+  // 8 Diomandé arrive
+  { text: "Et regardez qui arrive, Yan Diomandé, le numéro vingt-cinq.",
+    segs: [{ k: 'clip', a: 7.0, b: 7.3, speed: 0.3, cx: 950, cx1: 1000, g: 'E', interp: true }, { k: 'freeze', t: 7.3, cx: 1000, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 4 }, x: 661, tip: 1008 }] },
+  { text: "Il est lancé vers le ballon.",
+    segs: [{ k: 'freeze', t: 7.3, cx: 1150, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 0 }, x: 765, tip: 1122 }, { type: 'circle', at: { word: 5 }, x: 441, y: 1082, r: 40 }] },
+  { text: "Un défenseur en blanc est tout près, mais Diomandé est le premier dessus.",
+    segs: [{ k: 'freeze', t: 7.3, cx: 1150, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 355, tip: 1113 }, { type: 'tri', at: { word: 8 }, x: 765, tip: 1122 }] },
+  // 11 La frappe directe
+  { text: "Il ne prend pas le temps de contrôler. Il frappe directement.",
+    segs: [{ k: 'clip', a: 7.3, b: 7.75, cx: 1150, g: 'K', interp: true }] },
+  // 12 Le gardien
+  { text: "Le gardien du Racing plonge, il s'étire au maximum, mais il est battu.",
+    segs: [{ k: 'clip', a: 7.75, b: 8.2, speed: 0.4, cx: 1000, cx1: 150, g: 'E', interp: true }, { k: 'freeze', t: 8.2, cx: 150, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 437, tip: 853 }] },
+  { text: "Franchement, c'est le genre de geste qui fait la différence.",
+    segs: [{ k: 'clip', a: 6.3, b: 7.3, cx: 800, cx1: 1000, g: 'E', interp: true }] },
+  { text: "Pas de contrôle, pas d'hésitation, juste une lecture parfaite du jeu.",
+    segs: [{ k: 'clip', a: 7.1, b: 7.75, cx: 1150, g: 'K', interp: true }] },
+  { text: "C'est ça, le niveau de Diomandé en ce moment.",
+    segs: [{ k: 'clip', a: 11.6, b: 12.6, cx: 700, g: 'E', interp: true }] },
+  { text: "Il est au bon endroit, au bon moment, et il ne tremble pas.",
+    segs: [{ k: 'clip', a: 14.45, b: 15.85, cx: 500, cx1: 600, g: 'E', interp: true }] },
+  { text: "Regardez sa joie avec ses coéquipiers, il sait ce qu'il vient de faire.",
+    segs: [{ k: 'clip', a: 12.6, b: 14.4, cx: 450, cx1: 500, g: 'E', interp: true }] },
+  { text: "Le Real tient là un joueur capable de tuer un match.",
+    segs: [{ k: 'clip', a: 6.6, b: 7.5, cx: 900, cx1: 1000, g: 'E', interp: true }] },
+  // 19 Révélation : « But! » quand le ballon franchit la ligne (~8,28 s)
+  { text: "Et cette frappe de Diomandé finit au fond des filets. But!",
+    segs: [{ k: 'clip', a: 7.4, b: 7.8, speed: 0.4, cx: 1000, cx1: 800, g: 'E', interp: true },
+      { k: 'clip', a: 7.8, b: 8.28, speed: 0.324, cx: 800, cx1: 150, g: 'E', interp: true },
+      { k: 'clip', a: 8.28, b: 9.2, cx: 150, cx1: 200, g: 'E', interp: true }] },
 ];
 // ====================================================================
 
