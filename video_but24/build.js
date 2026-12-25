@@ -7,7 +7,7 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'racing_real_diomande';                      // nom de sortie
+const OUT_NAME = 'atleti_barca_fermin';                      // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {                          // source 1920x1080
@@ -16,57 +16,59 @@ const GEO = {                          // source 1920x1080
   C: { cw: 600, ch: 689, cy: 150 },
   G: { cw: 400, ch: 459, cy: 300 },    // gros zoom (x2,7)
 };
-const BLUR = { E: [], K: [], C: [], G: [] };  // score, beIN, x.com/marfawe, hashtag floutés dans src_clean.mp4
+const BLUR = { E: [], K: [], C: [], G: [] };  // score, LIVE, x.com/marfawe, hashtag floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : Diomandé sourit (le but n'est pas montré)
-  { text: "Pour moi, Yan Diomandé est le meilleur joueur africain en ce moment.",
-    segs: [{ k: 'clip', a: 10.3, b: 11.6, cx: 650, cx1: 800, g: 'E', interp: true }] },
-  { text: "Et cette action face au Racing en est la preuve.",
-    segs: [{ k: 'freeze', t: 0.8, cx: 400, g: 'E' }] },
-  { text: "Trente-sixième minute, le Real Madrid mène déjà deux à zéro.",
-    segs: [{ k: 'clip', a: 0.8, b: 2.3, cx: 350, cx1: 450, g: 'E', interp: true }] },
-  { text: "Les joueurs en rose sont installés dans la surface du Racing.",
-    segs: [{ k: 'clip', a: 2.3, b: 3.8, cx: 400, cx1: 350, g: 'E', interp: true }] },
-  { text: "Il y a du monde partout, et la défense en blanc s'accroche comme elle peut.",
-    segs: [{ k: 'freeze', t: 4.0, cx: 450, g: 'K' }] },
-  { text: "Les joueurs se bousculent devant le but, l'action dure, le Racing souffre.",
-    segs: [{ k: 'clip', a: 4.0, b: 6.0, cx: 350, cx1: 450, g: 'E', interp: true }] },
-  { text: "Puis le ballon ressort, vers l'entrée de la surface.",
-    segs: [{ k: 'clip', a: 6.0, b: 7.0, cx: 500, cx1: 950, g: 'E', interp: true }] },
-  // 8 Diomandé arrive
-  { text: "Et regardez qui arrive, Yan Diomandé, le numéro vingt-cinq.",
-    segs: [{ k: 'clip', a: 7.0, b: 7.3, speed: 0.3, cx: 950, cx1: 1000, g: 'E', interp: true }, { k: 'freeze', t: 7.3, cx: 1000, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 4 }, x: 661, tip: 1008 }] },
-  { text: "Il est lancé vers le ballon.",
-    segs: [{ k: 'freeze', t: 7.3, cx: 1150, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 0 }, x: 765, tip: 1122 }, { type: 'circle', at: { word: 5 }, x: 441, y: 1082, r: 40 }] },
-  { text: "Un défenseur en blanc est tout près, mais Diomandé est le premier dessus.",
-    segs: [{ k: 'freeze', t: 7.3, cx: 1150, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 355, tip: 1113 }, { type: 'tri', at: { word: 8 }, x: 765, tip: 1122 }] },
-  // 11 La frappe directe
-  { text: "Il ne prend pas le temps de contrôler. Il frappe directement.",
-    segs: [{ k: 'clip', a: 7.3, b: 7.75, cx: 1150, g: 'K', interp: true }] },
-  // 12 Le gardien
-  { text: "Le gardien du Racing plonge, il s'étire au maximum, mais il est battu.",
-    segs: [{ k: 'clip', a: 7.75, b: 8.2, speed: 0.4, cx: 1000, cx1: 150, g: 'E', interp: true }, { k: 'freeze', t: 8.2, cx: 150, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 437, tip: 853 }] },
-  { text: "Franchement, c'est le genre de geste qui fait la différence.",
-    segs: [{ k: 'clip', a: 6.3, b: 7.3, cx: 800, cx1: 1000, g: 'E', interp: true }] },
-  { text: "Pas de contrôle, pas d'hésitation, juste une lecture parfaite du jeu.",
-    segs: [{ k: 'clip', a: 7.1, b: 7.75, cx: 1150, g: 'K', interp: true }] },
-  { text: "C'est ça, le niveau de Diomandé en ce moment.",
-    segs: [{ k: 'clip', a: 11.6, b: 12.6, cx: 700, g: 'E', interp: true }] },
-  { text: "Il est au bon endroit, au bon moment, et il ne tremble pas.",
-    segs: [{ k: 'clip', a: 14.45, b: 15.85, cx: 500, cx1: 600, g: 'E', interp: true }] },
-  { text: "Regardez sa joie avec ses coéquipiers, il sait ce qu'il vient de faire.",
-    segs: [{ k: 'clip', a: 12.6, b: 14.4, cx: 450, cx1: 500, g: 'E', interp: true }] },
-  { text: "Le Real tient là un joueur capable de tuer un match.",
-    segs: [{ k: 'clip', a: 6.6, b: 7.5, cx: 900, cx1: 1000, g: 'E', interp: true }] },
-  // 19 Révélation : « But! » quand le ballon franchit la ligne (~8,28 s)
-  { text: "Et cette frappe de Diomandé finit au fond des filets. But!",
-    segs: [{ k: 'clip', a: 7.4, b: 7.8, speed: 0.4, cx: 1000, cx1: 800, g: 'E', interp: true },
-      { k: 'clip', a: 7.8, b: 8.28, speed: 0.324, cx: 800, cx1: 150, g: 'E', interp: true },
-      { k: 'clip', a: 8.28, b: 9.2, cx: 150, cx1: 200, g: 'E', interp: true }] },
+  // 1 Accroche : Fermín célèbre (le but n'est pas montré)
+  { text: "Lamine Yamal et Fermín López viennent de faire très mal à l'Atlético, chez lui, au Metropolitano.",
+    segs: [{ k: 'clip', a: 10.6, b: 13.0, cx: 400, cx1: 550, g: 'E', interp: true }] },
+  { text: "Regardez bien cette action.",
+    segs: [{ k: 'freeze', t: 0.5, cx: 500, g: 'E' }] },
+  { text: "Soixante-sixième minute, et le score est de un partout.",
+    segs: [{ k: 'clip', a: 0.5, b: 2.0, cx: 500, cx1: 600, g: 'E', interp: true }] },
+  { text: "Le Barça attaque et remonte le terrain.",
+    segs: [{ k: 'clip', a: 2.0, b: 3.6, cx: 600, cx1: 800, g: 'E', interp: true }] },
+  // 5 Lamine côté droit
+  { text: "Regardez Lamine Yamal, côté droit, il a le ballon, et un défenseur de l'Atlético est sur lui.",
+    segs: [{ k: 'clip', a: 3.6, b: 3.9, speed: 0.3, cx: 1000, g: 'K', interp: true }, { k: 'freeze', t: 3.9, cx: 1000, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 641, tip: 708 }, { type: 'tri', at: { word: 11 }, x: 414, tip: 798 }] },
+  { text: "Lamine ne se précipite pas.",
+    segs: [{ k: 'clip', a: 3.9, b: 4.3, cx: 1000, g: 'K', interp: true }] },
+  { text: "Il garde le ballon, il attend le bon moment.",
+    segs: [{ k: 'clip', a: 4.3, b: 4.8, cx: 900, cx1: 500, g: 'E', interp: true }] },
+  // 8 Fermín lance sa course
+  { text: "Pendant ce temps, regardez Fermín López, il lance sa course vers l'axe.",
+    segs: [{ k: 'freeze', t: 4.8, cx: 500, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 4 }, x: 409, tip: 882 }] },
+  { text: "Et là, Lamine glisse le ballon dans l'espace, pile dans sa course.",
+    segs: [{ k: 'clip', a: 4.8, b: 5.7, cx: 500, cx1: 400, g: 'E', interp: true }] },
+  { text: "Fermín récupère le ballon lancé, face au but.",
+    segs: [{ k: 'clip', a: 5.7, b: 6.05, cx: 400, cx1: 300, g: 'E', interp: true }] },
+  // 11 Le gardien
+  { text: "Le gardien de l'Atlético sort à sa rencontre et se jette au sol.",
+    segs: [{ k: 'freeze', t: 6.05, cx: 300, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 322, tip: 882 }] },
+  { text: "Mais Fermín est plus rapide, il pousse le ballon à côté de lui.",
+    segs: [{ k: 'clip', a: 6.05, b: 6.38, cx: 300, cx1: 350, g: 'E', interp: true }] },
+  { text: "Le ballon roule vers le but vide.",
+    segs: [{ k: 'freeze', t: 6.38, cx: 350, g: 'E' }],
+    stickers: [{ type: 'circle', at: { word: 1 }, x: 437, y: 960, r: 35 }] },
+  { text: "Un défenseur de l'Atlético revient comme il peut, mais il arrive trop tard.",
+    segs: [{ k: 'freeze', t: 6.38, cx: 350, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 345, tip: 985 }] },
+  { text: "Franchement, c'est une action simple, mais parfaitement exécutée.",
+    segs: [{ k: 'clip', a: 3.6, b: 4.8, cx: 900, cx1: 600, g: 'E', interp: true }] },
+  { text: "Une passe au bon moment, une course au bon endroit, et beaucoup de sang-froid.",
+    segs: [{ k: 'clip', a: 4.8, b: 6.2, cx: 500, cx1: 300, g: 'E', interp: true }] },
+  { text: "C'est exactement ce que le Barça attend de ses jeunes joueurs.",
+    segs: [{ k: 'clip', a: 16.0, b: 18.3, cx: 600, g: 'E', interp: true }] },
+  // 18 Célébration : Fermín puis Lamine pointent du doigt
+  { text: "Regardez la célébration, Fermín pointe du doigt, et Lamine fait le même geste.",
+    segs: [{ k: 'clip', a: 13.1, b: 13.8, speed: 0.5, cx: 500, g: 'E', interp: true }, { k: 'clip', a: 13.95, b: 15.4, cx: 700, g: 'E', interp: true }] },
+  // 19 Révélation : « But! » quand le ballon franchit la ligne (~6,68 s)
+  { text: "Et ce ballon de Fermín López finit au fond des filets. But!",
+    segs: [{ k: 'clip', a: 5.8, b: 6.3, speed: 0.4, cx: 400, cx1: 330, g: 'E', interp: true },
+      { k: 'clip', a: 6.3, b: 6.68, speed: 0.273, cx: 330, cx1: 300, g: 'E', interp: true },
+      { k: 'clip', a: 6.68, b: 7.4, cx: 300, cx1: 250, g: 'E', interp: true }] },
 ];
 // ====================================================================
 
