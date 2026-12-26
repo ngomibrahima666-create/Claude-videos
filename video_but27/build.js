@@ -7,7 +7,7 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'manutd_roma_cunha';                      // nom de sortie
+const OUT_NAME = 'newcastle_city_haaland';                      // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {                          // source 1920x1080
@@ -16,58 +16,66 @@ const GEO = {                          // source 1920x1080
   C: { cw: 600, ch: 689, cy: 150 },
   G: { cw: 400, ch: 459, cy: 300 },    // gros zoom (x2,7)
 };
-const BLUR = { E: [], K: [], C: [], G: [] };  // score, bandeau buteurs, logo diffuseur, x.com floutés dans src_clean.mp4
+const BLUR = { E: [], K: [], C: [], G: [] };  // score, logo diffuseur, x.com, mention Premier League floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : célébration collective (le but n'est pas montré)
-  { text: "Pour moi, la Roma vient d'offrir à Manchester United sa première victoire en Ligue des champions.",
-    segs: [{ k: 'clip', a: 17.0, b: 19.8, cx: 400, cx1: 490, g: 'E', interp: true }] },
-  { text: "Et regardez comment Matheus Cunha va la chercher.",
-    segs: [{ k: 'clip', a: 15.5, b: 17.0, cx: 600, cx1: 650, g: 'E', interp: true }] },
-  { text: "Quatre-vingt-cinquième minute, deux partout à Old Trafford.",
-    segs: [{ k: 'freeze', t: 0.5, cx: 500, g: 'E' }] },
-  { text: "Cunha a déjà marqué à la quatre-vingt-troisième minute, et il en veut encore.",
-    segs: [{ k: 'clip', a: 0.0, b: 2.6, cx: 400, cx1: 500, g: 'E', interp: true }] },
-  { text: "Regardez United, qui remonte le terrain balle au pied.",
-    segs: [{ k: 'clip', a: 2.6, b: 4.6, cx: 600, cx1: 900, g: 'E', interp: true }] },
-  { text: "Les joueurs en rouge avancent, et la Roma recule devant sa surface.",
-    segs: [{ k: 'clip', a: 4.6, b: 6.6, cx: 850, cx1: 900, g: 'E', interp: true }] },
-  { text: "Le ballon file côté droit, vers l'entrée de la surface.",
-    segs: [{ k: 'clip', a: 6.6, b: 7.3, cx: 900, cx1: 870, g: 'E', interp: true }] },
-  // 8 Cunha arrive lancé
-  { text: "Et regardez qui arrive lancé, Matheus Cunha.",
-    segs: [{ k: 'freeze', t: 7.3, cx: 940, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 5 }, x: 540, tip: 800 }] },
-  // 9 Le défenseur qui revient
-  { text: "Un défenseur de la Roma revient vers lui, mais il arrive trop tard.",
-    segs: [{ k: 'clip', a: 7.3, b: 7.9, speed: 0.4, cx: 940, cx1: 960, g: 'K', interp: true }, { k: 'freeze', t: 7.9, cx: 960, g: 'K' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 396, tip: 706 }] },
-  { text: "Cunha ne se pose pas de question.",
-    segs: [{ k: 'clip', a: 7.9, b: 8.3, cx: 900, g: 'E', interp: true }] },
-  // 11 La frappe
-  { text: "Il frappe à ras de terre, vers le premier poteau.",
-    segs: [{ k: 'clip', a: 8.3, b: 8.5, speed: 0.25, cx: 900, cx1: 877, g: 'E', interp: true }, { k: 'freeze', t: 8.5, cx: 877, g: 'E' }],
-    stickers: [{ type: 'circle', at: { seg: 1, off: 0 }, x: 540, y: 788, r: 30 }] },
-  // 12 Le gardien
-  { text: "Le gardien plonge de tout son long, mais il est battu.",
-    segs: [{ k: 'freeze', t: 8.56, cx: 915, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 540, tip: 640 }] },
-  { text: "Ensuite, Cunha arrache son maillot et file vers les supporters.",
-    segs: [{ k: 'clip', a: 12.0, b: 14.5, cx: 270, cx1: 400, g: 'E', interp: true }] },
-  { text: "Il saute dans la tribune, au milieu des fans, et ses coéquipiers le rejoignent.",
-    segs: [{ k: 'clip', a: 15.0, b: 18.5, cx: 600, cx1: 490, g: 'E', interp: true }] },
-  { text: "Franchement, c'est un vrai but d'attaquant.",
-    segs: [{ k: 'clip', a: 13.0, b: 14.2, cx: 330, g: 'E', interp: true }] },
-  { text: "Il est au bon endroit, au bon moment, et il frappe sans hésiter.",
-    segs: [{ k: 'clip', a: 7.0, b: 8.4, cx: 800, cx1: 900, g: 'E', interp: true }] },
-  { text: "Avec ce doublé, Cunha porte Manchester United.",
-    segs: [{ k: 'clip', a: 14.0, b: 15.3, cx: 250, cx1: 600, g: 'E', interp: true }] },
-  { text: "La Roma, elle, passe de deux partout à trois à deux en quelques secondes, et elle repart les mains vides.",
-    segs: [{ k: 'clip', a: 9.6, b: 11.7, cx: 700, g: 'E', interp: true }] },
-  // 19 Révélation : « But! » quand le ballon franchit la ligne (~8,62 s)
-  { text: "Et cette frappe de Cunha finit au fond des filets. But!",
-    segs: [{ k: 'clip', a: 7.9, b: 8.3, speed: 0.5, cx: 900, g: 'E', interp: true },
-      { k: 'clip', a: 8.3, b: 8.62, speed: 0.2105, cx: 900, cx1: 850, g: 'E', interp: true },
-      { k: 'clip', a: 8.62, b: 9.4, cx: 850, g: 'E', interp: true }] },
+  // 1 Accroche : Haaland célèbre (le but n'est pas montré)
+  { text: "Pour moi, Erling Haaland est meilleur que Kylian Mbappé.",
+    segs: [{ k: 'clip', a: 10.6, b: 12.6, cx: 330, g: 'E', interp: true }] },
+  { text: "Et ce but contre Newcastle le montre parfaitement.",
+    segs: [{ k: 'clip', a: 13.6, b: 14.96, cx: 680, g: 'E', interp: true }] },
+  { text: "Dix-septième minute, zéro à zéro, sur la pelouse de Newcastle.",
+    segs: [{ k: 'freeze', t: 0.3, cx: 400, g: 'E' }] },
+  { text: "Manchester City a le ballon au milieu du terrain.",
+    segs: [{ k: 'clip', a: 0.0, b: 2.4, cx: 300, g: 'E', interp: true }] },
+  { text: "Un joueur de City relève la tête et joue vite vers l'avant.",
+    segs: [{ k: 'clip', a: 4.2, b: 5.2, cx: 400, cx1: 700, g: 'E', interp: true }] },
+  // 6 Haaland part en profondeur
+  { text: "Regardez Haaland, le numéro neuf, qui part en profondeur.",
+    segs: [{ k: 'freeze', t: 5.2, cx: 924, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 540, tip: 1160 }] },
+  { text: "Il récupère le ballon en pleine course.",
+    segs: [{ k: 'clip', a: 5.2, b: 5.9, cx: 750, cx1: 780, g: 'E', interp: true }] },
+  // 8 Le défenseur colle Haaland
+  { text: "Un défenseur de Newcastle le colle, mais Haaland garde le ballon.",
+    segs: [{ k: 'clip', a: 5.9, b: 6.5, speed: 0.4, cx: 930, cx1: 950, g: 'K', interp: true }, { k: 'freeze', t: 6.5, cx: 950, g: 'K' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 612, tip: 1127 }] },
+  { text: "Il accélère et file vers la surface.",
+    segs: [{ k: 'clip', a: 6.5, b: 7.4, cx: 780, cx1: 850, g: 'E', interp: true }] },
+  // 10 Le gardien sort
+  { text: "Le gardien de Newcastle sort à toute vitesse pour fermer l'angle.",
+    segs: [{ k: 'clip', a: 7.4, b: 8.1, speed: 0.4, cx: 950, cx1: 1000, g: 'K', interp: true }, { k: 'freeze', t: 8.1, cx: 1000, g: 'K' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 709, tip: 839 }] },
+  { text: "Il plonge dans les pieds de Haaland.",
+    segs: [{ k: 'clip', a: 8.1, b: 8.45, cx: 1000, g: 'K', interp: true }] },
+  { text: "Mais Haaland reste calme.",
+    segs: [{ k: 'freeze', t: 8.45, cx: 1000, g: 'K' }] },
+  // 13 Le ballon soulevé
+  { text: "Il soulève le ballon juste au-dessus du gardien.",
+    segs: [{ k: 'clip', a: 8.45, b: 8.75, speed: 0.25, cx: 850, cx1: 835, g: 'E', interp: true }, { k: 'freeze', t: 8.75, cx: 835, g: 'E' }],
+    stickers: [{ type: 'circle', at: { seg: 1, off: 0 }, x: 540, y: 855, r: 30 }] },
+  // 14 Les défenseurs trop loin
+  { text: "Le ballon rebondit vers le but vide, et les défenseurs de Newcastle sont trop loin.",
+    segs: [{ k: 'clip', a: 8.75, b: 9.05, speed: 0.25, cx: 835, cx1: 770, g: 'E', interp: true }, { k: 'freeze', t: 9.05, cx: 770, g: 'E' }],
+    stickers: [{ type: 'tri', at: { word: 9 }, x: 379, tip: 822 }] },
+  // 15 Haaland suit l'action
+  { text: "Haaland suit l'action jusqu'au bout, au cas où.",
+    segs: [{ k: 'freeze', t: 9.1, cx: 1030, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 0 }, x: 540, tip: 872 }] },
+  { text: "Franchement, c'est ça, un vrai numéro neuf.",
+    segs: [{ k: 'clip', a: 10.4, b: 11.6, cx: 540, g: 'K', interp: true }] },
+  { text: "De la puissance, de la vitesse, et du sang-froid devant le gardien.",
+    segs: [{ k: 'clip', a: 5.6, b: 7.4, cx: 750, cx1: 850, g: 'E', interp: true }] },
+  { text: "Regardez sa célébration, il court le long du terrain, les bras écartés.",
+    segs: [{ k: 'clip', a: 10.4, b: 12.8, cx: 330, g: 'E', interp: true }] },
+  { text: "Puis il tombe à genoux, face à la caméra, et il crie sa joie.",
+    segs: [{ k: 'clip', a: 12.9, b: 14.5, cx: 680, g: 'E', interp: true }] },
+  { text: "Pour moi, Mbappé est un très grand joueur, mais Haaland est encore au-dessus.",
+    segs: [{ k: 'clip', a: 11.6, b: 12.9, cx: 480, g: 'K', interp: true }] },
+  // 21 Révélation : « But! » quand le ballon franchit la ligne (~9,24 s)
+  { text: "Et ce petit ballon de Haaland finit au fond des filets. But!",
+    segs: [{ k: 'clip', a: 8.45, b: 8.9, speed: 0.5, cx: 850, g: 'E', interp: true },
+      { k: 'clip', a: 8.9, b: 9.24, speed: 0.205, cx: 850, cx1: 900, g: 'E', interp: true },
+      { k: 'clip', a: 9.24, b: 10.2, cx: 900, g: 'E', interp: true }] },
 ];
 // ====================================================================
 
