@@ -7,7 +7,7 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'villa_leeds_jackson';                      // nom de sortie
+const OUT_NAME = 'manutd_roma_cunha';                      // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {                          // source 1920x1080
@@ -16,58 +16,58 @@ const GEO = {                          // source 1920x1080
   C: { cw: 600, ch: 689, cy: 150 },
   G: { cw: 400, ch: 459, cy: 300 },    // gros zoom (x2,7)
 };
-const BLUR = { E: [], K: [], C: [], G: [] };  // score, bandeau buteur, logo RAMS, icône floutés dans src_clean.mp4
+const BLUR = { E: [], K: [], C: [], G: [] };  // score, bandeau buteurs, logo diffuseur, x.com floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : Jackson et Manzambi célèbrent (le but n'est pas montré)
-  { text: "Pour moi, Chelsea a fait une énorme erreur en laissant partir Nicolas Jackson.",
-    segs: [{ k: 'clip', a: 81.0, b: 84.0, cx: 560, g: 'E', interp: true }] },
-  { text: "Et cette action avec Aston Villa, face à Leeds, le prouve.",
-    segs: [{ k: 'clip', a: 22.5, b: 24.3, cx: 620, g: 'E', interp: true }] },
-  { text: "Seizième minute, zéro à zéro à Villa Park.",
-    segs: [{ k: 'freeze', t: 0.1, cx: 400, g: 'E' }] },
-  { text: "Regardez Manzambi, le numéro quarante-quatre, côté droit.",
-    segs: [{ k: 'clip', a: 0.5, b: 2.0, cx: 100, cx1: 250, g: 'E', interp: true }] },
-  { text: "Il prend le couloir et il accélère, ballon au pied.",
-    segs: [{ k: 'clip', a: 2.1, b: 3.6, cx: 500, cx1: 600, g: 'E', interp: true }] },
-  { text: "Les joueurs de Leeds courent vers leur but pour se replacer.",
-    segs: [{ k: 'clip', a: 3.6, b: 4.3, cx: 600, cx1: 700, g: 'E', interp: true }] },
-  // 7 Jackson fonce vers la surface
-  { text: "Pendant ce temps, regardez Jackson, le numéro onze, il fonce vers la surface.",
-    segs: [{ k: 'freeze', t: 4.3, cx: 850, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 3 }, x: 515, tip: 827 }] },
-  { text: "Manzambi relève la tête et glisse le ballon vers l'axe.",
-    segs: [{ k: 'clip', a: 4.3, b: 5.0, cx: 700, cx1: 900, g: 'E', interp: true }] },
-  // 9 Jackson récupère, un défenseur à côté
-  { text: "Jackson le récupère, avec un défenseur de Leeds juste à côté de lui.",
-    segs: [{ k: 'freeze', t: 5.0, cx: 900, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 0 }, x: 612, tip: 780 }, { type: 'tri', at: { word: 4 }, x: 414, tip: 751 }] },
-  // 10 Le gardien sort
-  { text: "Le gardien de Leeds sort à toute vitesse pour fermer l'angle.",
-    segs: [{ k: 'clip', a: 5.0, b: 5.4, speed: 0.4, cx: 900, cx1: 960, g: 'E', interp: true }, { k: 'freeze', t: 5.4, cx: 960, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 850, tip: 767 }] },
-  { text: "Mais Jackson est le premier sur le ballon.",
-    segs: [{ k: 'clip', a: 5.4, b: 5.75, cx: 960, g: 'E', interp: true }] },
-  { text: "Il le pousse juste avant l'arrivée du gardien.",
-    segs: [{ k: 'clip', a: 60.4, b: 61.4, cx: 800, g: 'E', interp: true }] },
-  // 13 Le ballon roule vers le but vide
-  { text: "Le ballon roule vers le but vide, et plus personne ne peut le rattraper.",
-    segs: [{ k: 'clip', a: 5.75, b: 6.05, speed: 0.25, cx: 960, cx1: 900, g: 'E', interp: true }, { k: 'freeze', t: 6.05, cx: 900, g: 'E' }],
-    stickers: [{ type: 'circle', at: { seg: 1, off: 0 }, x: 666, y: 834, r: 32 }] },
-  { text: "Franchement, c'est exactement le profil de Jackson.",
-    segs: [{ k: 'clip', a: 76.5, b: 78.0, cx: 750, g: 'E', interp: true }] },
-  { text: "Il ne lâche rien, il attaque chaque ballon, et il met la pression sur les gardiens.",
-    segs: [{ k: 'clip', a: 63.6, b: 66.3, cx: 200, g: 'E', interp: true }] },
-  { text: "Regardez sa réaction après l'action, le pouce levé, il savoure.",
-    segs: [{ k: 'clip', a: 24.4, b: 26.6, cx: 420, g: 'E', interp: true }] },
-  { text: "Et sur le bord du terrain, son entraîneur explose de joie.",
-    segs: [{ k: 'clip', a: 72.0, b: 74.0, cx: 700, g: 'E', interp: true }] },
-  { text: "Chelsea l'a laissé partir, et aujourd'hui, c'est Aston Villa qui en profite.",
-    segs: [{ k: 'clip', a: 84.0, b: 88.0, cx: 450, g: 'E', interp: true }] },
-  // 19 Révélation : « But! » quand le ballon franchit la ligne (~6,22 s)
-  { text: "Et ce ballon de Jackson finit au fond des filets. But!",
-    segs: [{ k: 'clip', a: 5.5, b: 5.95, speed: 0.4, cx: 960, cx1: 920, g: 'E', interp: true },
-      { k: 'clip', a: 5.95, b: 6.22, speed: 0.261, cx: 920, cx1: 900, g: 'E', interp: true },
-      { k: 'clip', a: 6.22, b: 6.9, cx: 900, cx1: 950, g: 'E', interp: true }] },
+  // 1 Accroche : célébration collective (le but n'est pas montré)
+  { text: "Pour moi, la Roma vient d'offrir à Manchester United sa première victoire en Ligue des champions.",
+    segs: [{ k: 'clip', a: 17.0, b: 19.8, cx: 400, cx1: 490, g: 'E', interp: true }] },
+  { text: "Et regardez comment Matheus Cunha va la chercher.",
+    segs: [{ k: 'clip', a: 15.5, b: 17.0, cx: 600, cx1: 650, g: 'E', interp: true }] },
+  { text: "Quatre-vingt-cinquième minute, deux partout à Old Trafford.",
+    segs: [{ k: 'freeze', t: 0.5, cx: 500, g: 'E' }] },
+  { text: "Cunha a déjà marqué à la quatre-vingt-troisième minute, et il en veut encore.",
+    segs: [{ k: 'clip', a: 0.0, b: 2.6, cx: 400, cx1: 500, g: 'E', interp: true }] },
+  { text: "Regardez United, qui remonte le terrain balle au pied.",
+    segs: [{ k: 'clip', a: 2.6, b: 4.6, cx: 600, cx1: 900, g: 'E', interp: true }] },
+  { text: "Les joueurs en rouge avancent, et la Roma recule devant sa surface.",
+    segs: [{ k: 'clip', a: 4.6, b: 6.6, cx: 850, cx1: 900, g: 'E', interp: true }] },
+  { text: "Le ballon file côté droit, vers l'entrée de la surface.",
+    segs: [{ k: 'clip', a: 6.6, b: 7.3, cx: 900, cx1: 870, g: 'E', interp: true }] },
+  // 8 Cunha arrive lancé
+  { text: "Et regardez qui arrive lancé, Matheus Cunha.",
+    segs: [{ k: 'freeze', t: 7.3, cx: 940, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 5 }, x: 540, tip: 800 }] },
+  // 9 Le défenseur qui revient
+  { text: "Un défenseur de la Roma revient vers lui, mais il arrive trop tard.",
+    segs: [{ k: 'clip', a: 7.3, b: 7.9, speed: 0.4, cx: 940, cx1: 960, g: 'K', interp: true }, { k: 'freeze', t: 7.9, cx: 960, g: 'K' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 396, tip: 706 }] },
+  { text: "Cunha ne se pose pas de question.",
+    segs: [{ k: 'clip', a: 7.9, b: 8.3, cx: 900, g: 'E', interp: true }] },
+  // 11 La frappe
+  { text: "Il frappe à ras de terre, vers le premier poteau.",
+    segs: [{ k: 'clip', a: 8.3, b: 8.5, speed: 0.25, cx: 900, cx1: 877, g: 'E', interp: true }, { k: 'freeze', t: 8.5, cx: 877, g: 'E' }],
+    stickers: [{ type: 'circle', at: { seg: 1, off: 0 }, x: 540, y: 788, r: 30 }] },
+  // 12 Le gardien
+  { text: "Le gardien plonge de tout son long, mais il est battu.",
+    segs: [{ k: 'freeze', t: 8.56, cx: 915, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 540, tip: 640 }] },
+  { text: "Ensuite, Cunha arrache son maillot et file vers les supporters.",
+    segs: [{ k: 'clip', a: 12.0, b: 14.5, cx: 270, cx1: 400, g: 'E', interp: true }] },
+  { text: "Il saute dans la tribune, au milieu des fans, et ses coéquipiers le rejoignent.",
+    segs: [{ k: 'clip', a: 15.0, b: 18.5, cx: 600, cx1: 490, g: 'E', interp: true }] },
+  { text: "Franchement, c'est un vrai but d'attaquant.",
+    segs: [{ k: 'clip', a: 13.0, b: 14.2, cx: 330, g: 'E', interp: true }] },
+  { text: "Il est au bon endroit, au bon moment, et il frappe sans hésiter.",
+    segs: [{ k: 'clip', a: 7.0, b: 8.4, cx: 800, cx1: 900, g: 'E', interp: true }] },
+  { text: "Avec ce doublé, Cunha porte Manchester United.",
+    segs: [{ k: 'clip', a: 14.0, b: 15.3, cx: 250, cx1: 600, g: 'E', interp: true }] },
+  { text: "La Roma, elle, passe de deux partout à trois à deux en quelques secondes, et elle repart les mains vides.",
+    segs: [{ k: 'clip', a: 9.6, b: 11.7, cx: 700, g: 'E', interp: true }] },
+  // 19 Révélation : « But! » quand le ballon franchit la ligne (~8,62 s)
+  { text: "Et cette frappe de Cunha finit au fond des filets. But!",
+    segs: [{ k: 'clip', a: 7.9, b: 8.3, speed: 0.5, cx: 900, g: 'E', interp: true },
+      { k: 'clip', a: 8.3, b: 8.62, speed: 0.2105, cx: 900, cx1: 850, g: 'E', interp: true },
+      { k: 'clip', a: 8.62, b: 9.4, cx: 850, g: 'E', interp: true }] },
 ];
 // ====================================================================
 
