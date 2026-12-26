@@ -7,7 +7,7 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'atleti_barca_fermin';                      // nom de sortie
+const OUT_NAME = 'villa_leeds_jackson';                      // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {                          // source 1920x1080
@@ -16,59 +16,58 @@ const GEO = {                          // source 1920x1080
   C: { cw: 600, ch: 689, cy: 150 },
   G: { cw: 400, ch: 459, cy: 300 },    // gros zoom (x2,7)
 };
-const BLUR = { E: [], K: [], C: [], G: [] };  // score, LIVE, x.com/marfawe, hashtag floutés dans src_clean.mp4
+const BLUR = { E: [], K: [], C: [], G: [] };  // score, bandeau buteur, logo RAMS, icône floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : Fermín célèbre (le but n'est pas montré)
-  { text: "Lamine Yamal et Fermín López viennent de faire très mal à l'Atlético, chez lui, au Metropolitano.",
-    segs: [{ k: 'clip', a: 10.6, b: 13.0, cx: 400, cx1: 550, g: 'E', interp: true }] },
-  { text: "Regardez bien cette action.",
-    segs: [{ k: 'freeze', t: 0.5, cx: 500, g: 'E' }] },
-  { text: "Soixante-sixième minute, et le score est de un partout.",
-    segs: [{ k: 'clip', a: 0.5, b: 2.0, cx: 500, cx1: 600, g: 'E', interp: true }] },
-  { text: "Le Barça attaque et remonte le terrain.",
-    segs: [{ k: 'clip', a: 2.0, b: 3.6, cx: 600, cx1: 800, g: 'E', interp: true }] },
-  // 5 Lamine côté droit
-  { text: "Regardez Lamine Yamal, côté droit, il a le ballon, et un défenseur de l'Atlético est sur lui.",
-    segs: [{ k: 'clip', a: 3.6, b: 3.9, speed: 0.3, cx: 1000, g: 'K', interp: true }, { k: 'freeze', t: 3.9, cx: 1000, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 641, tip: 708 }, { type: 'tri', at: { word: 11 }, x: 414, tip: 798 }] },
-  { text: "Lamine ne se précipite pas.",
-    segs: [{ k: 'clip', a: 3.9, b: 4.3, cx: 1000, g: 'K', interp: true }] },
-  { text: "Il garde le ballon, il attend le bon moment.",
-    segs: [{ k: 'clip', a: 4.3, b: 4.8, cx: 900, cx1: 500, g: 'E', interp: true }] },
-  // 8 Fermín lance sa course
-  { text: "Pendant ce temps, regardez Fermín López, il lance sa course vers l'axe.",
-    segs: [{ k: 'freeze', t: 4.8, cx: 500, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 4 }, x: 409, tip: 882 }] },
-  { text: "Et là, Lamine glisse le ballon dans l'espace, pile dans sa course.",
-    segs: [{ k: 'clip', a: 4.8, b: 5.7, cx: 500, cx1: 400, g: 'E', interp: true }] },
-  { text: "Fermín récupère le ballon lancé, face au but.",
-    segs: [{ k: 'clip', a: 5.7, b: 6.05, cx: 400, cx1: 300, g: 'E', interp: true }] },
-  // 11 Le gardien
-  { text: "Le gardien de l'Atlético sort à sa rencontre et se jette au sol.",
-    segs: [{ k: 'freeze', t: 6.05, cx: 300, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 322, tip: 882 }] },
-  { text: "Mais Fermín est plus rapide, il pousse le ballon à côté de lui.",
-    segs: [{ k: 'clip', a: 6.05, b: 6.38, cx: 300, cx1: 350, g: 'E', interp: true }] },
-  { text: "Le ballon roule vers le but vide.",
-    segs: [{ k: 'freeze', t: 6.38, cx: 350, g: 'E' }],
-    stickers: [{ type: 'circle', at: { word: 1 }, x: 437, y: 960, r: 35 }] },
-  { text: "Un défenseur de l'Atlético revient comme il peut, mais il arrive trop tard.",
-    segs: [{ k: 'freeze', t: 6.38, cx: 350, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 345, tip: 985 }] },
-  { text: "Franchement, c'est une action simple, mais parfaitement exécutée.",
-    segs: [{ k: 'clip', a: 3.6, b: 4.8, cx: 900, cx1: 600, g: 'E', interp: true }] },
-  { text: "Une passe au bon moment, une course au bon endroit, et beaucoup de sang-froid.",
-    segs: [{ k: 'clip', a: 4.8, b: 6.2, cx: 500, cx1: 300, g: 'E', interp: true }] },
-  { text: "C'est exactement ce que le Barça attend de ses jeunes joueurs.",
-    segs: [{ k: 'clip', a: 16.0, b: 18.3, cx: 600, g: 'E', interp: true }] },
-  // 18 Célébration : Fermín puis Lamine pointent du doigt
-  { text: "Regardez la célébration, Fermín pointe du doigt, et Lamine fait le même geste.",
-    segs: [{ k: 'clip', a: 13.1, b: 13.8, speed: 0.5, cx: 500, g: 'E', interp: true }, { k: 'clip', a: 13.95, b: 15.4, cx: 700, g: 'E', interp: true }] },
-  // 19 Révélation : « But! » quand le ballon franchit la ligne (~6,68 s)
-  { text: "Et ce ballon de Fermín López finit au fond des filets. But!",
-    segs: [{ k: 'clip', a: 5.8, b: 6.3, speed: 0.4, cx: 400, cx1: 330, g: 'E', interp: true },
-      { k: 'clip', a: 6.3, b: 6.68, speed: 0.273, cx: 330, cx1: 300, g: 'E', interp: true },
-      { k: 'clip', a: 6.68, b: 7.4, cx: 300, cx1: 250, g: 'E', interp: true }] },
+  // 1 Accroche : Jackson et Manzambi célèbrent (le but n'est pas montré)
+  { text: "Pour moi, Chelsea a fait une énorme erreur en laissant partir Nicolas Jackson.",
+    segs: [{ k: 'clip', a: 81.0, b: 84.0, cx: 560, g: 'E', interp: true }] },
+  { text: "Et cette action avec Aston Villa, face à Leeds, le prouve.",
+    segs: [{ k: 'clip', a: 22.5, b: 24.3, cx: 620, g: 'E', interp: true }] },
+  { text: "Seizième minute, zéro à zéro à Villa Park.",
+    segs: [{ k: 'freeze', t: 0.1, cx: 400, g: 'E' }] },
+  { text: "Regardez Manzambi, le numéro quarante-quatre, côté droit.",
+    segs: [{ k: 'clip', a: 0.5, b: 2.0, cx: 100, cx1: 250, g: 'E', interp: true }] },
+  { text: "Il prend le couloir et il accélère, ballon au pied.",
+    segs: [{ k: 'clip', a: 2.1, b: 3.6, cx: 500, cx1: 600, g: 'E', interp: true }] },
+  { text: "Les joueurs de Leeds courent vers leur but pour se replacer.",
+    segs: [{ k: 'clip', a: 3.6, b: 4.3, cx: 600, cx1: 700, g: 'E', interp: true }] },
+  // 7 Jackson fonce vers la surface
+  { text: "Pendant ce temps, regardez Jackson, le numéro onze, il fonce vers la surface.",
+    segs: [{ k: 'freeze', t: 4.3, cx: 850, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 3 }, x: 515, tip: 827 }] },
+  { text: "Manzambi relève la tête et glisse le ballon vers l'axe.",
+    segs: [{ k: 'clip', a: 4.3, b: 5.0, cx: 700, cx1: 900, g: 'E', interp: true }] },
+  // 9 Jackson récupère, un défenseur à côté
+  { text: "Jackson le récupère, avec un défenseur de Leeds juste à côté de lui.",
+    segs: [{ k: 'freeze', t: 5.0, cx: 900, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 0 }, x: 612, tip: 780 }, { type: 'tri', at: { word: 4 }, x: 414, tip: 751 }] },
+  // 10 Le gardien sort
+  { text: "Le gardien de Leeds sort à toute vitesse pour fermer l'angle.",
+    segs: [{ k: 'clip', a: 5.0, b: 5.4, speed: 0.4, cx: 900, cx1: 960, g: 'E', interp: true }, { k: 'freeze', t: 5.4, cx: 960, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 850, tip: 767 }] },
+  { text: "Mais Jackson est le premier sur le ballon.",
+    segs: [{ k: 'clip', a: 5.4, b: 5.75, cx: 960, g: 'E', interp: true }] },
+  { text: "Il le pousse juste avant l'arrivée du gardien.",
+    segs: [{ k: 'clip', a: 60.4, b: 61.4, cx: 800, g: 'E', interp: true }] },
+  // 13 Le ballon roule vers le but vide
+  { text: "Le ballon roule vers le but vide, et plus personne ne peut le rattraper.",
+    segs: [{ k: 'clip', a: 5.75, b: 6.05, speed: 0.25, cx: 960, cx1: 900, g: 'E', interp: true }, { k: 'freeze', t: 6.05, cx: 900, g: 'E' }],
+    stickers: [{ type: 'circle', at: { seg: 1, off: 0 }, x: 666, y: 834, r: 32 }] },
+  { text: "Franchement, c'est exactement le profil de Jackson.",
+    segs: [{ k: 'clip', a: 76.5, b: 78.0, cx: 750, g: 'E', interp: true }] },
+  { text: "Il ne lâche rien, il attaque chaque ballon, et il met la pression sur les gardiens.",
+    segs: [{ k: 'clip', a: 63.6, b: 66.3, cx: 200, g: 'E', interp: true }] },
+  { text: "Regardez sa réaction après l'action, le pouce levé, il savoure.",
+    segs: [{ k: 'clip', a: 24.4, b: 26.6, cx: 420, g: 'E', interp: true }] },
+  { text: "Et sur le bord du terrain, son entraîneur explose de joie.",
+    segs: [{ k: 'clip', a: 72.0, b: 74.0, cx: 700, g: 'E', interp: true }] },
+  { text: "Chelsea l'a laissé partir, et aujourd'hui, c'est Aston Villa qui en profite.",
+    segs: [{ k: 'clip', a: 84.0, b: 88.0, cx: 450, g: 'E', interp: true }] },
+  // 19 Révélation : « But! » quand le ballon franchit la ligne (~6,22 s)
+  { text: "Et ce ballon de Jackson finit au fond des filets. But!",
+    segs: [{ k: 'clip', a: 5.5, b: 5.95, speed: 0.4, cx: 960, cx1: 920, g: 'E', interp: true },
+      { k: 'clip', a: 5.95, b: 6.22, speed: 0.261, cx: 920, cx1: 900, g: 'E', interp: true },
+      { k: 'clip', a: 6.22, b: 6.9, cx: 900, cx1: 950, g: 'E', interp: true }] },
 ];
 // ====================================================================
 
