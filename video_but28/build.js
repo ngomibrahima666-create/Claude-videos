@@ -7,7 +7,7 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'newcastle_city_haaland';                      // nom de sortie
+const OUT_NAME = 'newcastle_city_murphy';                      // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {                          // source 1920x1080
@@ -18,64 +18,61 @@ const GEO = {                          // source 1920x1080
 };
 const BLUR = { E: [], K: [], C: [], G: [] };  // score, logo diffuseur, x.com, mention Premier League floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : Haaland célèbre (le but n'est pas montré)
-  { text: "Pour moi, Erling Haaland est meilleur que Kylian Mbappé.",
-    segs: [{ k: 'clip', a: 10.6, b: 12.6, cx: 330, g: 'E', interp: true }] },
-  { text: "Et ce but contre Newcastle le montre parfaitement.",
-    segs: [{ k: 'clip', a: 13.6, b: 14.96, cx: 680, g: 'E', interp: true }] },
-  { text: "Dix-septième minute, zéro à zéro, sur la pelouse de Newcastle.",
-    segs: [{ k: 'freeze', t: 0.3, cx: 400, g: 'E' }] },
-  { text: "Manchester City a le ballon au milieu du terrain.",
-    segs: [{ k: 'clip', a: 0.0, b: 2.4, cx: 300, g: 'E', interp: true }] },
-  { text: "Un joueur de City relève la tête et joue vite vers l'avant.",
-    segs: [{ k: 'clip', a: 4.2, b: 5.2, cx: 400, cx1: 700, g: 'E', interp: true }] },
-  // 6 Haaland part en profondeur
-  { text: "Regardez Haaland, le numéro neuf, qui part en profondeur.",
-    segs: [{ k: 'freeze', t: 5.2, cx: 924, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 540, tip: 1160 }] },
-  { text: "Il récupère le ballon en pleine course.",
-    segs: [{ k: 'clip', a: 5.2, b: 5.9, cx: 750, cx1: 780, g: 'E', interp: true }] },
-  // 8 Le défenseur colle Haaland
-  { text: "Un défenseur de Newcastle le colle, mais Haaland garde le ballon.",
-    segs: [{ k: 'clip', a: 5.9, b: 6.5, speed: 0.4, cx: 930, cx1: 950, g: 'K', interp: true }, { k: 'freeze', t: 6.5, cx: 950, g: 'K' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 612, tip: 1127 }] },
-  { text: "Il accélère et file vers la surface.",
-    segs: [{ k: 'clip', a: 6.5, b: 7.4, cx: 780, cx1: 850, g: 'E', interp: true }] },
-  // 10 Le gardien sort
-  { text: "Le gardien de Newcastle sort à toute vitesse pour fermer l'angle.",
-    segs: [{ k: 'clip', a: 7.4, b: 8.1, speed: 0.4, cx: 950, cx1: 1000, g: 'K', interp: true }, { k: 'freeze', t: 8.1, cx: 1000, g: 'K' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 709, tip: 839 }] },
-  { text: "Il plonge dans les pieds de Haaland.",
-    segs: [{ k: 'clip', a: 8.1, b: 8.45, cx: 1000, g: 'K', interp: true }] },
-  { text: "Mais Haaland reste calme.",
-    segs: [{ k: 'freeze', t: 8.45, cx: 1000, g: 'K' }] },
-  // 13 Le ballon soulevé
-  { text: "Il soulève le ballon juste au-dessus du gardien.",
-    segs: [{ k: 'clip', a: 8.45, b: 8.75, speed: 0.25, cx: 850, cx1: 835, g: 'E', interp: true }, { k: 'freeze', t: 8.75, cx: 835, g: 'E' }],
-    stickers: [{ type: 'circle', at: { seg: 1, off: 0 }, x: 540, y: 855, r: 30 }] },
-  // 14 Les défenseurs trop loin
-  { text: "Le ballon rebondit vers le but vide, et les défenseurs de Newcastle sont trop loin.",
-    segs: [{ k: 'clip', a: 8.75, b: 9.05, speed: 0.25, cx: 835, cx1: 770, g: 'E', interp: true }, { k: 'freeze', t: 9.05, cx: 770, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 9 }, x: 379, tip: 822 }] },
-  // 15 Haaland suit l'action
-  { text: "Haaland suit l'action jusqu'au bout, au cas où.",
-    segs: [{ k: 'freeze', t: 9.1, cx: 1030, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 0 }, x: 540, tip: 872 }] },
-  { text: "Franchement, c'est ça, un vrai numéro neuf.",
-    segs: [{ k: 'clip', a: 10.4, b: 11.6, cx: 540, g: 'K', interp: true }] },
-  { text: "De la puissance, de la vitesse, et du sang-froid devant le gardien.",
-    segs: [{ k: 'clip', a: 5.6, b: 7.4, cx: 750, cx1: 850, g: 'E', interp: true }] },
-  { text: "Regardez sa célébration, il court le long du terrain, les bras écartés.",
-    segs: [{ k: 'clip', a: 10.4, b: 12.8, cx: 330, g: 'E', interp: true }] },
-  { text: "Puis il tombe à genoux, face à la caméra, et il crie sa joie.",
-    segs: [{ k: 'clip', a: 12.9, b: 14.5, cx: 680, g: 'E', interp: true }] },
-  { text: "Pour moi, Mbappé est un très grand joueur, mais Haaland est encore au-dessus.",
-    segs: [{ k: 'clip', a: 11.6, b: 12.9, cx: 480, g: 'K', interp: true }] },
-  // 21 Révélation : « But! » quand le ballon franchit la ligne (~9,24 s)
-  { text: "Et ce petit ballon de Haaland finit au fond des filets. But!",
-    segs: [{ k: 'clip', a: 8.45, b: 8.9, speed: 0.5, cx: 850, g: 'E', interp: true },
-      { k: 'clip', a: 8.9, b: 9.24, speed: 0.205, cx: 850, cx1: 900, g: 'E', interp: true },
-      { k: 'clip', a: 9.24, b: 10.2, cx: 900, g: 'E', interp: true }] },
+  // 1 Accroche : Murphy célèbre (le but n'est pas montré)
+  { text: "Ce but de Jacob Murphy contre Manchester City est tout simplement fou.",
+    segs: [{ k: 'clip', a: 11.5, b: 13.5, cx: 500, cx1: 650, g: 'E', interp: true }] },
+  { text: "Regardez bien, parce que tout se joue en quelques secondes.",
+    segs: [{ k: 'clip', a: 13.5, b: 14.9, cx: 730, cx1: 450, g: 'E', interp: true }] },
+  { text: "Quarante et unième minute, Newcastle est mené zéro à un, à domicile.",
+    segs: [{ k: 'freeze', t: 3.0, cx: 300, g: 'E' }] },
+  { text: "Le ballon arrive dans la surface de Manchester City.",
+    segs: [{ k: 'clip', a: 0.0, b: 0.8, cx: 100, g: 'E', interp: true }] },
+  { text: "Le gardien de City, en orange, sort de son but pour aller le chercher.",
+    segs: [{ k: 'clip', a: 0.6, b: 1.8, cx: 150, cx1: 400, g: 'E', interp: true }] },
+  // 6 Le gardien loin de sa ligne
+  { text: "Mais le ballon ressort, et le gardien est encore loin de sa ligne.",
+    segs: [{ k: 'clip', a: 1.8, b: 2.2, speed: 0.4, cx: 400, cx1: 486, g: 'E', interp: true }, { k: 'freeze', t: 2.2, cx: 486, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 540, tip: 730 }] },
+  { text: "Newcastle récupère le ballon, très loin de la surface.",
+    segs: [{ k: 'clip', a: 3.0, b: 4.5, cx: 500, cx1: 700, g: 'E', interp: true }] },
+  // 8 Murphy
+  { text: "Regardez Jacob Murphy, sur le côté droit.",
+    segs: [{ k: 'freeze', t: 4.6, cx: 790, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 540, tip: 697 }] },
+  { text: "Il contrôle et il avance, balle au pied.",
+    segs: [{ k: 'clip', a: 4.6, b: 5.1, cx: 650, g: 'E', interp: true }] },
+  { text: "Pendant ce temps, le gardien de City n'est toujours pas revenu dans ses cages.",
+    segs: [{ k: 'clip', a: 5.1, b: 5.38, speed: 0.4, cx: 650, cx1: 300, g: 'E', interp: true }, { k: 'freeze', t: 5.38, cx: 0, g: 'E' }] },
+  { text: "Et Murphy n'hésite pas une seconde.",
+    segs: [{ k: 'freeze', t: 5.36, cx: 820, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 540, tip: 733 }] },
+  { text: "Il frappe de très loin, avec beaucoup de hauteur.",
+    segs: [{ k: 'clip', a: 5.36, b: 6.3, cx: 700, cx1: 300, g: 'E', interp: true }] },
+  // 13 Le gardien revient
+  { text: "Le gardien court pour revenir, mais il est trop tard.",
+    segs: [{ k: 'clip', a: 6.3, b: 6.7, speed: 0.4, cx: 300, cx1: 270, g: 'E', interp: true }, { k: 'freeze', t: 6.7, cx: 270, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 540, tip: 707 }] },
+  // 14 Le ballon au-dessus
+  { text: "Le ballon passe au-dessus de tout le monde.",
+    segs: [{ k: 'clip', a: 6.7, b: 7.0, speed: 0.3, cx: 270, cx1: 300, g: 'E', interp: true }, { k: 'freeze', t: 7.0, cx: 300, g: 'E' }],
+    stickers: [{ type: 'circle', at: { seg: 1, off: 0 }, x: 421, y: 689, r: 30 }] },
+  // 15 Le défenseur devant le but
+  { text: "Un défenseur de City est devant le but, mais il ne peut rien faire.",
+    segs: [{ k: 'freeze', t: 7.0, cx: 450, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 540, tip: 724 }] },
+  { text: "Franchement, il faut un sacré culot pour tenter ça.",
+    segs: [{ k: 'clip', a: 9.5, b: 11.0, cx: 650, g: 'E', interp: true }] },
+  { text: "Il fallait voir le gardien, et surtout, il fallait oser.",
+    segs: [{ k: 'clip', a: 4.8, b: 5.6, cx: 650, cx1: 550, g: 'E', interp: true }] },
+  { text: "Regardez sa joie, il part en courant, les bras écartés, et un coéquipier vient le rejoindre.",
+    segs: [{ k: 'clip', a: 9.5, b: 12.0, cx: 600, cx1: 650, g: 'E', interp: true }] },
+  { text: "Newcastle égalise, un partout, juste avant la mi-temps.",
+    segs: [{ k: 'clip', a: 15.0, b: 16.5, cx: 600, g: 'E', interp: true }] },
+  // 20 Révélation : « But! » quand le ballon franchit la ligne (~7,14 s)
+  { text: "Et cette frappe de Murphy finit au fond des filets. But!",
+    segs: [{ k: 'clip', a: 6.3, b: 6.8, speed: 0.5, cx: 300, cx1: 280, g: 'E', interp: true },
+      { k: 'clip', a: 6.8, b: 7.14, speed: 0.243, cx: 280, cx1: 250, g: 'E', interp: true },
+      { k: 'clip', a: 7.14, b: 7.9, cx: 250, g: 'E', interp: true }] },
 ];
 // ====================================================================
 
