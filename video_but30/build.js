@@ -7,7 +7,7 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'coventry_chelsea_joao_pedro';                      // nom de sortie
+const OUT_NAME = 'manutd_forest_rashford';                      // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {                          // source 1920x1080
@@ -18,58 +18,60 @@ const GEO = {                          // source 1920x1080
 };
 const BLUR = { E: [], K: [], C: [], G: [] };  // score, logo diffuseur, mention Premier League floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : João Pedro de dos (le but n'est pas montré)
-  { text: "Franchement, João Pedro est trop fort.",
-    segs: [{ k: 'clip', a: 72.3, b: 73.9, cx: 390, cx1: 610, g: 'E', interp: true }] },
-  { text: "Et ce but contre Coventry en est la preuve.",
-    segs: [{ k: 'clip', a: 39.0, b: 41.2, cx: 470, cx1: 510, g: 'E', interp: true }] },
-  { text: "Septième minute, zéro à zéro, chez Coventry.",
-    segs: [{ k: 'freeze', t: 4.0, cx: 400, g: 'E' }] },
-  // 4 Le passeur de Chelsea
-  { text: "Tout part d'un ballon joué vers l'avant par un joueur de Chelsea.",
-    segs: [{ k: 'clip', a: 53.95, b: 54.3, speed: 0.5, cx: 100, g: 'E', interp: true }, { k: 'freeze', t: 54.3, cx: 100, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 437, tip: 523 }] },
-  // 5 Le joueur de Coventry n°12
-  { text: "Un joueur de Coventry essaie de le bloquer, mais le ballon passe.",
-    segs: [{ k: 'freeze', t: 54.9, cx: 650, g: 'E' }, { k: 'clip', a: 54.9, b: 55.7, speed: 0.6, cx: 650, cx1: 980, g: 'E', interp: true }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 529, tip: 466 }] },
-  { text: "Il file dans la profondeur, vers la surface.",
-    segs: [{ k: 'clip', a: 55.7, b: 56.8, cx: 980, cx1: 600, g: 'E', interp: true }] },
-  // 7 João Pedro
-  { text: "Et regardez João Pedro, le numéro neuf.",
-    segs: [{ k: 'freeze', t: 57.0, cx: 870, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 2 }, x: 540, tip: 400 }] },
-  { text: "Il démarre au bon moment et part à la course.",
-    segs: [{ k: 'clip', a: 56.4, b: 57.6, cx: 980, cx1: 650, g: 'E', interp: true }] },
-  // 9 Le défenseur qui revient
-  { text: "Un défenseur de Coventry essaie de revenir sur lui, mais João Pedro va plus vite.",
-    segs: [{ k: 'freeze', t: 57.0, cx: 300, g: 'E' }, { k: 'clip', a: 57.0, b: 58.2, cx: 300, cx1: 390, g: 'E', speed: 1 }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 207, tip: 673 }] },
-  { text: "Il récupère le ballon en pleine course et il entre dans la surface.",
-    segs: [{ k: 'clip', a: 57.9, b: 58.9, cx: 390, cx1: 200, g: 'E', interp: true }] },
-  // 11 Le gardien
-  { text: "Le gardien de Coventry sort à toute vitesse et plonge dans ses pieds.",
-    segs: [{ k: 'clip', a: 58.9, b: 59.2, speed: 0.5, cx: 600, cx1: 900, g: 'E', interp: true }, { k: 'freeze', t: 59.2, cx: 900, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 747, tip: 788 }] },
-  { text: "Mais João Pedro est le premier sur le ballon.",
-    segs: [{ k: 'clip', a: 58.2, b: 58.75, cx: 500, cx1: 400, g: 'K', interp: true }] },
-  { text: "Il le pousse juste à côté du gardien.",
-    segs: [{ k: 'clip', a: 59.0, b: 59.65, cx: 900, cx1: 980, g: 'E', interp: true }] },
-  { text: "Le ballon roule vers le but vide, et plus personne ne peut le rattraper.",
-    segs: [{ k: 'clip', a: 66.6, b: 68.15, cx: 820, cx1: 100, g: 'E', interp: true }] },
-  { text: "Pour moi, c'est exactement ça, un attaquant moderne, de la vitesse, du calme, et de l'efficacité.",
-    segs: [{ k: 'clip', a: 27.6, b: 30.6, cx: 650, g: 'E', interp: true }] },
-  { text: "Regardez sa réaction après le but, il pointe du doigt vers ses coéquipiers.",
-    segs: [{ k: 'clip', a: 18.0, b: 19.6, cx: 430, cx1: 630, g: 'E', interp: true }] },
-  { text: "Et ils viennent tous le féliciter, les uns après les autres.",
-    segs: [{ k: 'clip', a: 24.0, b: 27.0, cx: 550, cx1: 270, g: 'E', interp: true }] },
-  { text: "Avec ce but, Chelsea passe devant, zéro à un.",
-    segs: [{ k: 'clip', a: 32.0, b: 34.6, cx: 730, cx1: 490, g: 'E', interp: true }] },
-  // 19 Révélation : « But! » quand le ballon franchit la ligne (~15,66 s, plan large en direct)
-  { text: "Et ce ballon de João Pedro finit au fond des filets. But!",
-    segs: [{ k: 'clip', a: 14.0, b: 14.6, speed: 0.5, cx: 250, cx1: 230, g: 'E', interp: true },
-      { k: 'clip', a: 14.6, b: 15.66, speed: 0.736, cx: 230, cx1: 200, g: 'E', interp: true },
-      { k: 'clip', a: 15.66, b: 16.3, cx: 200, g: 'E', interp: true }] },
+  // 1 Accroche : Rashford qui sourit (le but n'est pas montré)
+  { text: "Franchement, Manchester United est de retour.",
+    segs: [{ k: 'clip', a: 73.3, b: 75.6, cx: 390, g: 'E', interp: true }] },
+  { text: "Et ce but contre Nottingham Forest le montre bien.",
+    segs: [{ k: 'clip', a: 46.4, b: 48.6, cx: 490, g: 'E', interp: true }] },
+  { text: "Cinquante et unième minute, United mène déjà un à zéro, à domicile.",
+    segs: [{ k: 'clip', a: 0.3, b: 2.3, cx: 430, cx1: 510, g: 'E', interp: true }] },
+  // 4 Bruno Fernandes au corner
+  { text: "Tout commence sur un corner tiré par Bruno Fernandes, le numéro huit.",
+    segs: [{ k: 'clip', a: 10.0, b: 11.7, speed: 1, cx: 300, cx1: 590, g: 'E' }, { k: 'freeze', t: 11.7, cx: 590, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 563, tip: 558 }] },
+  { text: "Le ballon arrive dans la surface, puis il ressort, loin du but.",
+    segs: [{ k: 'clip', a: 51.4, b: 53.0, cx: 490, cx1: 700, g: 'E', interp: true }] },
+  { text: "Il arrive à l'extérieur de la surface, sur la droite.",
+    segs: [{ k: 'clip', a: 12.2, b: 12.9, cx: 470, g: 'E', interp: true }] },
+  // 7 Rashford
+  { text: "Et là, regardez Marcus Rashford, le numéro neuf.",
+    segs: [{ k: 'freeze', t: 12.9, cx: 640, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 3 }, x: 540, tip: 1228 }] },
+  { text: "Personne ne le serre de près, alors il contrôle tranquillement.",
+    segs: [{ k: 'clip', a: 12.9, b: 13.6, cx: 470, cx1: 430, g: 'E', interp: true }] },
+  { text: "Il avance balle au pied, vers la surface.",
+    segs: [{ k: 'clip', a: 53.5, b: 54.0, cx: 980, cx1: 860, g: 'E', interp: true }] },
+  // 10 Le défenseur qui sort
+  { text: "Un défenseur de Nottingham sort vers lui pour le bloquer.",
+    segs: [{ k: 'clip', a: 13.6, b: 14.0, speed: 0.5, cx: 430, cx1: 490, g: 'E', interp: true }, { k: 'freeze', t: 14.0, cx: 490, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 678, tip: 994 }] },
+  { text: "Mais Rashford ne panique pas une seconde.",
+    segs: [{ k: 'clip', a: 57.0, b: 57.45, cx: 10, cx1: 200, g: 'E', interp: true }] },
+  { text: "Il prend le temps d'ajuster, et il frappe au ras du sol.",
+    segs: [{ k: 'clip', a: 57.45, b: 58.1, cx: 300, cx1: 450, g: 'E', interp: true }] },
+  // 13 Le gardien
+  { text: "Le gardien de Nottingham plonge, mais il ne peut pas l'atteindre.",
+    segs: [{ k: 'clip', a: 62.8, b: 63.3, speed: 0.5, cx: 850, g: 'E', interp: true }, { k: 'freeze', t: 63.3, cx: 850, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 528, tip: 1017 }] },
+  { text: "Le ballon file tout près du poteau.",
+    segs: [{ k: 'clip', a: 54.5, b: 55.0, cx: 520, cx1: 350, g: 'E', interp: true }] },
+  { text: "C'est simple, mais parfaitement placé.",
+    segs: [{ k: 'clip', a: 61.2, b: 62.8, cx: 850, g: 'E', interp: true }] },
+  { text: "Ensuite, Rashford court célébrer avec les remplaçants, et tout le banc lui saute dessus.",
+    segs: [{ k: 'clip', a: 18.3, b: 21.5, cx: 460, cx1: 500, g: 'E', interp: true }] },
+  { text: "Même au bord du terrain, l'entraîneur serre le poing.",
+    segs: [{ k: 'clip', a: 67.6, b: 69.4, cx: 450, cx1: 400, g: 'E', interp: true }] },
+  { text: "Puis Rashford s'avance vers les supporters et lève le bras.",
+    segs: [{ k: 'clip', a: 78.0, b: 80.3, cx: 650, cx1: 470, g: 'E', interp: true }] },
+  { text: "Pour moi, ce United-là a retrouvé de la confiance, de l'envie, et de l'efficacité.",
+    segs: [{ k: 'clip', a: 39.0, b: 43.0, cx: 390, cx1: 500, g: 'E', interp: true }] },
+  { text: "Avec ce but, Manchester United mène maintenant deux à zéro.",
+    segs: [{ k: 'clip', a: 81.0, b: 84.0, cx: 490, g: 'E', interp: true }] },
+  // 21 Révélation : « But! » quand le ballon franchit la ligne (~14,70 s, plan large en direct)
+  { text: "Et cette frappe de Rashford finit au fond des filets. But!",
+    segs: [{ k: 'clip', a: 13.8, b: 14.15, speed: 0.5, cx: 470, g: 'E', interp: true },
+      { k: 'clip', a: 14.15, b: 14.70, speed: 0.357, cx: 470, g: 'E', interp: true },
+      { k: 'clip', a: 14.70, b: 15.4, cx: 470, g: 'E', interp: true }] },
 ];
 // ====================================================================
 
