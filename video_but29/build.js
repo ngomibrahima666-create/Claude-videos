@@ -7,7 +7,7 @@ const { execFileSync } = require('child_process');
 
 // ============================== CONFIG ==============================
 const SRC = __dirname.replace(/\\/g, '/') + '/src_clean.mp4';  // clip source 16:9 (1920x1080, 50 i/s), incrustations déjà floutées
-const OUT_NAME = 'newcastle_city_murphy';                      // nom de sortie
+const OUT_NAME = 'coventry_chelsea_joao_pedro';                      // nom de sortie
 const LOGO = __dirname.replace(/\\/g, '/') + '/logo.png';      // filigrane
 const WM_W = 240, WM_ALPHA = 0.35;
 const GEO = {                          // source 1920x1080
@@ -16,63 +16,60 @@ const GEO = {                          // source 1920x1080
   C: { cw: 600, ch: 689, cy: 150 },
   G: { cw: 400, ch: 459, cy: 300 },    // gros zoom (x2,7)
 };
-const BLUR = { E: [], K: [], C: [], G: [] };  // score, logo diffuseur, x.com, mention Premier League floutés dans src_clean.mp4
+const BLUR = { E: [], K: [], C: [], G: [] };  // score, logo diffuseur, mention Premier League floutés dans src_clean.mp4
 const BLOCKS = [
-  // 1 Accroche : Murphy célèbre (le but n'est pas montré)
-  { text: "Ce but de Jacob Murphy contre Manchester City est tout simplement fou.",
-    segs: [{ k: 'clip', a: 11.5, b: 13.5, cx: 500, cx1: 650, g: 'E', interp: true }] },
-  { text: "Regardez bien, parce que tout se joue en quelques secondes.",
-    segs: [{ k: 'clip', a: 13.5, b: 14.9, cx: 730, cx1: 450, g: 'E', interp: true }] },
-  { text: "Quarante et unième minute, Newcastle est mené zéro à un, à domicile.",
-    segs: [{ k: 'freeze', t: 3.0, cx: 300, g: 'E' }] },
-  { text: "Le ballon arrive dans la surface de Manchester City.",
-    segs: [{ k: 'clip', a: 0.0, b: 0.8, cx: 100, g: 'E', interp: true }] },
-  { text: "Le gardien de City, en orange, sort de son but pour aller le chercher.",
-    segs: [{ k: 'clip', a: 0.6, b: 1.8, cx: 150, cx1: 400, g: 'E', interp: true }] },
-  // 6 Le gardien loin de sa ligne
-  { text: "Mais le ballon ressort, et le gardien est encore loin de sa ligne.",
-    segs: [{ k: 'clip', a: 1.8, b: 2.2, speed: 0.4, cx: 400, cx1: 486, g: 'E', interp: true }, { k: 'freeze', t: 2.2, cx: 486, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 540, tip: 730 }] },
-  { text: "Newcastle récupère le ballon, très loin de la surface.",
-    segs: [{ k: 'clip', a: 3.0, b: 4.5, cx: 500, cx1: 700, g: 'E', interp: true }] },
-  // 8 Murphy
-  { text: "Regardez Jacob Murphy, sur le côté droit.",
-    segs: [{ k: 'freeze', t: 4.6, cx: 790, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 540, tip: 697 }] },
-  { text: "Il contrôle et il avance, balle au pied.",
-    segs: [{ k: 'clip', a: 4.6, b: 5.1, cx: 650, g: 'E', interp: true }] },
-  { text: "Pendant ce temps, le gardien de City n'est toujours pas revenu dans ses cages.",
-    segs: [{ k: 'clip', a: 5.1, b: 5.38, speed: 0.4, cx: 650, cx1: 300, g: 'E', interp: true }, { k: 'freeze', t: 5.38, cx: 0, g: 'E' }] },
-  { text: "Et Murphy n'hésite pas une seconde.",
-    segs: [{ k: 'freeze', t: 5.36, cx: 820, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 540, tip: 733 }] },
-  { text: "Il frappe de très loin, avec beaucoup de hauteur.",
-    segs: [{ k: 'clip', a: 5.36, b: 6.3, cx: 700, cx1: 300, g: 'E', interp: true }] },
-  // 13 Le gardien revient
-  { text: "Le gardien court pour revenir, mais il est trop tard.",
-    segs: [{ k: 'clip', a: 6.3, b: 6.7, speed: 0.4, cx: 300, cx1: 270, g: 'E', interp: true }, { k: 'freeze', t: 6.7, cx: 270, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 540, tip: 707 }] },
-  // 14 Le ballon au-dessus
-  { text: "Le ballon passe au-dessus de tout le monde.",
-    segs: [{ k: 'clip', a: 6.7, b: 7.0, speed: 0.3, cx: 270, cx1: 300, g: 'E', interp: true }, { k: 'freeze', t: 7.0, cx: 300, g: 'E' }],
-    stickers: [{ type: 'circle', at: { seg: 1, off: 0 }, x: 421, y: 689, r: 30 }] },
-  // 15 Le défenseur devant le but
-  { text: "Un défenseur de City est devant le but, mais il ne peut rien faire.",
-    segs: [{ k: 'freeze', t: 7.0, cx: 450, g: 'K' }],
-    stickers: [{ type: 'tri', at: { word: 1 }, x: 540, tip: 724 }] },
-  { text: "Franchement, il faut un sacré culot pour tenter ça.",
-    segs: [{ k: 'clip', a: 9.5, b: 11.0, cx: 650, g: 'E', interp: true }] },
-  { text: "Il fallait voir le gardien, et surtout, il fallait oser.",
-    segs: [{ k: 'clip', a: 4.8, b: 5.6, cx: 650, cx1: 550, g: 'E', interp: true }] },
-  { text: "Regardez sa joie, il part en courant, les bras écartés, et un coéquipier vient le rejoindre.",
-    segs: [{ k: 'clip', a: 9.5, b: 12.0, cx: 600, cx1: 650, g: 'E', interp: true }] },
-  { text: "Newcastle égalise, un partout, juste avant la mi-temps.",
-    segs: [{ k: 'clip', a: 15.0, b: 16.5, cx: 600, g: 'E', interp: true }] },
-  // 20 Révélation : « But! » quand le ballon franchit la ligne (~7,14 s)
-  { text: "Et cette frappe de Murphy finit au fond des filets. But!",
-    segs: [{ k: 'clip', a: 6.3, b: 6.8, speed: 0.5, cx: 300, cx1: 280, g: 'E', interp: true },
-      { k: 'clip', a: 6.8, b: 7.14, speed: 0.243, cx: 280, cx1: 250, g: 'E', interp: true },
-      { k: 'clip', a: 7.14, b: 7.9, cx: 250, g: 'E', interp: true }] },
+  // 1 Accroche : João Pedro de dos (le but n'est pas montré)
+  { text: "Franchement, João Pedro est trop fort.",
+    segs: [{ k: 'clip', a: 72.3, b: 73.9, cx: 390, cx1: 610, g: 'E', interp: true }] },
+  { text: "Et ce but contre Coventry en est la preuve.",
+    segs: [{ k: 'clip', a: 39.0, b: 41.2, cx: 470, cx1: 510, g: 'E', interp: true }] },
+  { text: "Septième minute, zéro à zéro, chez Coventry.",
+    segs: [{ k: 'freeze', t: 4.0, cx: 400, g: 'E' }] },
+  // 4 Le passeur de Chelsea
+  { text: "Tout part d'un ballon joué vers l'avant par un joueur de Chelsea.",
+    segs: [{ k: 'clip', a: 53.95, b: 54.3, speed: 0.5, cx: 100, g: 'E', interp: true }, { k: 'freeze', t: 54.3, cx: 100, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 437, tip: 523 }] },
+  // 5 Le joueur de Coventry n°12
+  { text: "Un joueur de Coventry essaie de le bloquer, mais le ballon passe.",
+    segs: [{ k: 'freeze', t: 54.9, cx: 650, g: 'E' }, { k: 'clip', a: 54.9, b: 55.7, speed: 0.6, cx: 650, cx1: 980, g: 'E', interp: true }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 529, tip: 466 }] },
+  { text: "Il file dans la profondeur, vers la surface.",
+    segs: [{ k: 'clip', a: 55.7, b: 56.8, cx: 980, cx1: 600, g: 'E', interp: true }] },
+  // 7 João Pedro
+  { text: "Et regardez João Pedro, le numéro neuf.",
+    segs: [{ k: 'freeze', t: 57.0, cx: 870, g: 'K' }],
+    stickers: [{ type: 'tri', at: { word: 2 }, x: 540, tip: 400 }] },
+  { text: "Il démarre au bon moment et part à la course.",
+    segs: [{ k: 'clip', a: 56.4, b: 57.6, cx: 980, cx1: 650, g: 'E', interp: true }] },
+  // 9 Le défenseur qui revient
+  { text: "Un défenseur de Coventry essaie de revenir sur lui, mais João Pedro va plus vite.",
+    segs: [{ k: 'freeze', t: 57.0, cx: 300, g: 'E' }, { k: 'clip', a: 57.0, b: 58.2, cx: 300, cx1: 390, g: 'E', speed: 1 }],
+    stickers: [{ type: 'tri', at: { word: 1 }, x: 207, tip: 673 }] },
+  { text: "Il récupère le ballon en pleine course et il entre dans la surface.",
+    segs: [{ k: 'clip', a: 57.9, b: 58.9, cx: 390, cx1: 200, g: 'E', interp: true }] },
+  // 11 Le gardien
+  { text: "Le gardien de Coventry sort à toute vitesse et plonge dans ses pieds.",
+    segs: [{ k: 'clip', a: 58.9, b: 59.2, speed: 0.5, cx: 600, cx1: 900, g: 'E', interp: true }, { k: 'freeze', t: 59.2, cx: 900, g: 'E' }],
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0 }, x: 747, tip: 788 }] },
+  { text: "Mais João Pedro est le premier sur le ballon.",
+    segs: [{ k: 'clip', a: 58.2, b: 58.75, cx: 500, cx1: 400, g: 'K', interp: true }] },
+  { text: "Il le pousse juste à côté du gardien.",
+    segs: [{ k: 'clip', a: 59.0, b: 59.65, cx: 900, cx1: 980, g: 'E', interp: true }] },
+  { text: "Le ballon roule vers le but vide, et plus personne ne peut le rattraper.",
+    segs: [{ k: 'clip', a: 66.6, b: 68.15, cx: 820, cx1: 100, g: 'E', interp: true }] },
+  { text: "Pour moi, c'est exactement ça, un attaquant moderne, de la vitesse, du calme, et de l'efficacité.",
+    segs: [{ k: 'clip', a: 27.6, b: 30.6, cx: 650, g: 'E', interp: true }] },
+  { text: "Regardez sa réaction après le but, il pointe du doigt vers ses coéquipiers.",
+    segs: [{ k: 'clip', a: 18.0, b: 19.6, cx: 430, cx1: 630, g: 'E', interp: true }] },
+  { text: "Et ils viennent tous le féliciter, les uns après les autres.",
+    segs: [{ k: 'clip', a: 24.0, b: 27.0, cx: 550, cx1: 270, g: 'E', interp: true }] },
+  { text: "Avec ce but, Chelsea passe devant, zéro à un.",
+    segs: [{ k: 'clip', a: 32.0, b: 34.6, cx: 730, cx1: 490, g: 'E', interp: true }] },
+  // 19 Révélation : « But! » quand le ballon franchit la ligne (~15,66 s, plan large en direct)
+  { text: "Et ce ballon de João Pedro finit au fond des filets. But!",
+    segs: [{ k: 'clip', a: 14.0, b: 14.6, speed: 0.5, cx: 250, cx1: 230, g: 'E', interp: true },
+      { k: 'clip', a: 14.6, b: 15.66, speed: 0.736, cx: 230, cx1: 200, g: 'E', interp: true },
+      { k: 'clip', a: 15.66, b: 16.3, cx: 200, g: 'E', interp: true }] },
 ];
 // ====================================================================
 
